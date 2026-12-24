@@ -1,8 +1,10 @@
-# Motion Resolve for DaVinci Resolve Studio
+# Motion Resolve `v3.0.0` for DaVinci Resolve Studio
 
-**Motion Resolve** is an advanced companion application for DaVinci Resolve Studio dedicated to animated viral captions, declarative typography motion templates, and procedural physics animations.
+**Motion Resolve** is a DaVinci Resolve Studio companion application for broadcast-grade animated captions, declarative Fusion motion templates, and studio typography presets — engineered with a **DaVinci Studio Obsidian Dark** PyQt6 interface and native Resolve Fusion spline compilation.
 
-Engineered with a modern **PyQt6** interface (`ui_qt/`), Motion Resolve delivers native **Text+** editability in DaVinci Resolve, real-time two-way timeline sync, open JSON styling presets, an interactive TikTok/Reels Safe Zone canvas, **73 declarative motion graphic templates** (including the ★ Signature and Trend 2026 packs) and **45 typography presets**, every one verified by rendering in DaVinci Resolve Studio 21.
+All **73 declarative motion graphic templates** and **45 individually art-directed typography presets** use bundled cross-platform OFL studio fonts (`Syne`, `Barlow`, `Playfair Display`, `DM Serif Display`, `Pinyon Script`, `JetBrains Mono`, `Hind Siliguri`, `Noto Sans Bengali`), real Fusion `BezierSpline`/`PolyPath`/`SoftGlow` nodes, vertical/horizontal gradient glass plates, and Bengali conjunct protection.
+
+> **Standalone Releases:** Download pre-built **macOS (`.app`)** and **Windows (`.exe`)** archives directly from [GitHub Releases](https://github.com/zabid-coder/motion-resolve/releases), or run from source below.
 
 ---
 
@@ -142,34 +144,32 @@ JetBrains Mono / Barlow so presets look the same on Mac and PC.
 - Resolve → *Preferences → System → General → External scripting using: **Local***.
 - Python 3.10+ with PyQt6 (`pip install PyQt6`).
 
-### Installation
+### Installation (From Source)
 ```bash
+pip install -r requirements.txt
 python3 install.py
 ```
-On Windows use `py -3.12 install.py`. The installer registers native launchers in:
-- **macOS**: `~/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts/Comp/` and `Edit/`
-- **Windows User**: `%APPDATA%\Blackmagic Design\DaVinci Resolve\Support\Fusion\Scripts\Comp\` and `Edit\`
-- **Windows System-Wide**: `%PROGRAMDATA%\Blackmagic Design\DaVinci Resolve\Fusion\Scripts\Utility\`
-- **Desktop Shortcut** (Windows): `Launch Motion Resolve.bat` for 1-click startup.
+To remove installed Resolve script launchers cleanly:
+```bash
+python3 install.py --uninstall
+```
+On Windows use `py -3.12 install.py`. The installer registers OS-specific launchers in:
+- **macOS**: `~/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts/{Comp,Edit,Utility}/Motion Resolve.py`
+- **Windows**: `%APPDATA%\Blackmagic Design\DaVinci Resolve\Support\Fusion\Scripts\{Comp,Edit,Utility}\` + portable `Launch Motion Resolve.bat` Desktop shortcut.
 
-It also installs the bundled fonts into your user font folder (no admin rights). Restart Resolve once afterwards.
+It also installs the bundled OFL fonts into your user font folder (no admin rights). Restart Resolve once afterwards.
 
-### Launching in DaVinci Resolve Studio
-1. Open DaVinci Resolve Studio.
-2. Top menu: **`Workspace > Scripts > Motion Resolve`**.
-3. The companion panel opens beside your viewer as an independent, non-blocking process.
-
-### Running Standalone
+### Running Standalone & Headless Smoke Check
 ```bash
 python3 main.py
+python3 main.py --smoke-test
 ```
 
 ### Running the Test Suite
 ```bash
-python3 -m pytest -q
+python3 -m pytest -q tests
 ```
-**127 tests** cover easing and spline handles, keyframe writing against a Fusion stand-in that reproduces Resolve 21
-behaviour, short-clip timing, per-letter stagger, count-up formatting, layout, presets and the UI.
+**159+ automated tests** cover `01:00:00:00` & Drop-Frame frame coordinates, Resolve 18–21 setting compatibility, Fusion splines, `SoftGlow`/gradient primitives, Bengali conjunct protection, design quality gates, UI workflows, and cross-platform installation.
 
 ## 🛠 Troubleshooting
 

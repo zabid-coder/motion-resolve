@@ -1,4 +1,19 @@
 @echo off
-cd /d "G:\Zabid\Motion Resolve"
-start "" "C:\Users\zabid\AppData\Local\Programs\Python\Python312\pythonw.exe" "G:\Zabid\Motion Resolve\main.py"
-exit
+setlocal
+set "APP_DIR=%~dp0"
+cd /d "%APP_DIR%"
+
+where pythonw >nul 2>&1
+if %errorlevel%==0 (
+    start "" pythonw "%APP_DIR%main.py"
+    exit /b 0
+)
+
+where py >nul 2>&1
+if %errorlevel%==0 (
+    start "" pyw -3 "%APP_DIR%main.py"
+    exit /b 0
+)
+
+start "" python "%APP_DIR%main.py"
+exit /b 0
