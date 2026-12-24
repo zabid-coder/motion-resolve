@@ -5,17 +5,20 @@ Integrates Workspace, Titles, Auto tabs, floating Convert drawer,
 and collapsible mini-playback bar.
 """
 
+import platform
 import sys
 from PyQt6.QtWidgets import (
     QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QLabel,
     QPushButton, QTabBar, QStackedWidget, QMenu, QMessageBox
 )
-from PyQt6.QtCore import Qt, QPoint
+from PyQt6.QtCore import Qt, QPoint, QThread
 from PyQt6.QtGui import QAction, QFont, QIcon
 
+import config
 from core.resolve_api import ResolveBridge
 from core.text_plus_builder import TextPlusBuilder
 from core.animation_engine import AnimationEngine
+from ui_qt.resolve_worker import ResolveDiagnosticsWorker, detect_resolve_port_conflict, detect_resolve_process_running
 from ui_qt.theme import (
     GLOBAL_QSS, COLOR_BG, COLOR_CARD, COLOR_BORDER, COLOR_BORDER_LIGHT,
     COLOR_ORANGE, COLOR_ORANGE_HOVER, COLOR_TEXT, COLOR_MUTED,
@@ -48,6 +51,8 @@ class MainWindow(QMainWindow):
         # Apply Global Dark Purple/Neon Orange Theme
         self.setStyleSheet(GLOBAL_QSS)
 
+        self._diag_thread = None
+        self._diag_worker = None
         self._build_ui()
         self._wire_signals()
         self._check_resolve_connection()
@@ -78,12 +83,12 @@ class MainWindow(QMainWindow):
         self.root_layout.setContentsMargins(6, 6, 6, 6)
         self.root_layout.setSpacing(4)
 
-        # 1. Custom Header Bar
+        # 1. Custom Header Bar (DaVinci Studio Obsidian Dark)
         self.header_bar = QWidget()
         self.header_bar.setFixedHeight(38)
         self.header_bar.setStyleSheet(f"""
             QWidget {{
-                background-color: #110e1e;
+                background-color: {COLOR_CARD};
                 border: 1px solid {COLOR_BORDER};
                 border-radius: 8px;
             }}
@@ -95,8 +100,8 @@ class MainWindow(QMainWindow):
         # App Brand Logo & Live Status Dot
         logo_layout = QHBoxLayout()
         logo_layout.setSpacing(6)
-        self.lbl_logo = QLabel("<b>motion<span style='color:#ff5500;'>resolve</span></b>")
-        self.lbl_logo.setStyleSheet("font-size: 13px; color: #ffffff; letter-spacing: 0.5px;")
+        self.lbl_logo = QLabel(f"<b>motion<span style='color:{COLOR_ORANGE};'>resolve</span></b>")
+        self.lbl_logo.setStyleSheet("font-size: 13px; color: #f3f4f6; letter-spacing: 0.5px; border: none; background: transparent;")
         logo_layout.addWidget(self.lbl_logo)
 
         self.lbl_live_badge = QLabel("● LIVE")
@@ -124,15 +129,15 @@ class MainWindow(QMainWindow):
         self.btn_minimize.setFixedSize(26, 26)
         self.btn_minimize.setStyleSheet(f"""
             QPushButton {{
-                background-color: #1a152d;
+                background-color: #20232A;
                 border: 1px solid {COLOR_BORDER};
                 border-radius: 6px;
-                color: #ffffff;
+                color: #f3f4f6;
                 font-size: 13px;
                 font-weight: bold;
             }}
             QPushButton:hover {{
-                background-color: #272044;
+                background-color: #2A2E37;
                 border-color: {COLOR_ORANGE};
             }}
         """)
@@ -143,15 +148,15 @@ class MainWindow(QMainWindow):
         self.btn_more.setFixedSize(26, 26)
         self.btn_more.setStyleSheet(f"""
             QPushButton {{
-                background-color: #1a152d;
+                background-color: #20232A;
                 border: 1px solid {COLOR_BORDER};
                 border-radius: 6px;
-                color: #ffffff;
+                color: #f3f4f6;
                 font-size: 11px;
                 font-weight: bold;
             }}
             QPushButton:hover {{
-                background-color: #272044;
+                background-color: #2A2E37;
                 border-color: {COLOR_ORANGE};
             }}
         """)
@@ -188,8 +193,8 @@ class MainWindow(QMainWindow):
         self.status_bar_frame.setFixedHeight(24)
         self.status_bar_frame.setStyleSheet(f"""
             QWidget {{
-                background-color: #0c0916;
-                border: 1px solid #1a142c;
+                background-color: #14161B;
+                border: 1px solid {COLOR_BORDER};
                 border-radius: 6px;
             }}
         """)
@@ -197,12 +202,13 @@ class MainWindow(QMainWindow):
         s_layout.setContentsMargins(8, 2, 8, 2)
 
         self.lbl_status = QLabel("SAMPLE · 1080×1920 · 0 captions at playhead")
-        self.lbl_status.setStyleSheet("color: #726b8b; font-size: 10px; font-weight: 500;")
+        self.lbl_status.setStyleSheet(f"color: {COLOR_MUTED}; font-size: 10px; font-weight: 500; border: none; background: transparent;")
         s_layout.addWidget(self.lbl_status)
         s_layout.addStretch()
 
-        lbl_undo = QLabel("⌘Z · undo title batch")
-        lbl_undo.setStyleSheet("color: #4a4460; font-size: 9px;")
+        shortcut_hint = "⌘Z / ⇧⌘Z · undo/redo" if platform.system() == "Darwin" else "Ctrl+Z / Ctrl+Y · undo/redo"
+        lbl_undo = QLabel(shortcut_hint)
+        lbl_undo.setStyleSheet("color: #6B7280; font-size: 9px; border: none; background: transparent;")
         s_layout.addWidget(lbl_undo)
 
         self.root_layout.addWidget(self.status_bar_frame)
@@ -229,19 +235,21 @@ class MainWindow(QMainWindow):
         self.tab_auto.statusMessage.connect(self.set_status)
 
     def _on_sync_timer_tick(self):
-        """Periodic sync callback: Syncs timeline title with canvas if Resolve is connected."""
+        """Periodic sync callback: queries Resolve metadata ONCE per tick (no duplicate IPC)."""
         if not self.bridge.is_connected():
             return
         try:
-            # Poll canvas sync if Workspace tab is visible
-            if self.tab_bar.currentIndex() == 0 and not self.is_minimized_bar:
-                self.tab_workspace.sync_from_timeline()
-
-            # Refresh playhead status in status bar
             tl = self.bridge.get_current_timeline()
+            meta = self.bridge.get_active_caption_metadata() if tl else None
+
+            if self.tab_bar.currentIndex() == 0 and not self.is_minimized_bar:
+                if hasattr(self.tab_workspace, "sync_from_metadata"):
+                    self.tab_workspace.sync_from_metadata(meta)
+                else:
+                    self.tab_workspace.sync_from_timeline()
+
             if tl:
                 tc = tl.GetCurrentTimecode()
-                meta = self.bridge.get_active_caption_metadata()
                 if meta:
                     title_preview = meta.get("text", "").replace("\n", " ")
                     if len(title_preview) > 28:
@@ -298,67 +306,87 @@ class MainWindow(QMainWindow):
             self.lbl_live_badge.setText("○ PREVIEW")
             self.lbl_live_badge.setStyleSheet("""
                 background-color: #2b1f0d;
-                color: #ffaa00;
+                color: #f59e0b;
                 border: 1px solid #4d381b;
                 border-radius: 4px;
                 font-size: 9px;
                 font-weight: 800;
                 padding: 2px 5px;
             """)
-            conflict = self._resolve_port_conflict()
-            if conflict:
-                self.set_status(f"Resolve's scripting port {conflict[0]} is taken by '{conflict[1]}'. "
-                                f"Quit and reopen {conflict[1]} - Motion Resolve reconnects automatically.")
-            elif self._resolve_process_running():
-                self.set_status("Resolve is open but refuses scripts: Preferences > System > General > "
-                                "External scripting using = Local (needs DaVinci Resolve Studio), then restart Resolve.")
-            else:
-                self.set_status("DaVinci Resolve is not running. Running in preview mode.")
+            self.set_status("Checking DaVinci Resolve connection...")
+            self._run_async_diagnostics()
+
+    def _run_async_diagnostics(self):
+        """Run pgrep / lsof / tasklist off the GUI thread so the window never freezes."""
+        if self._diag_thread is not None:
+            try:
+                if self._diag_thread.isRunning():
+                    return
+            except RuntimeError:
+                self._diag_thread = None
+
+        thread = QThread(self)
+        worker = ResolveDiagnosticsWorker()
+        worker.moveToThread(thread)
+        thread.started.connect(worker.run_check)
+        worker.diagnosticsReady.connect(self._on_diagnostics_ready)
+        worker.diagnosticsReady.connect(thread.quit)
+        thread.finished.connect(worker.deleteLater)
+        thread.finished.connect(thread.deleteLater)
+        thread.finished.connect(self._clear_diag_thread)
+        self._diag_thread = thread
+        self._diag_worker = worker
+        thread.start()
+
+    def _clear_diag_thread(self):
+        self._diag_thread = None
+        self._diag_worker = None
+
+    def _on_diagnostics_ready(self, message):
+        if not self.bridge.is_connected():
+            self.set_status(message)
+
+    def closeEvent(self, event):
+        try:
+            self.sync_timer.stop()
+            self.conn_timer.stop()
+        except Exception:
+            pass
+        if self._diag_thread is not None:
+            try:
+                if self._diag_thread.isRunning():
+                    self._diag_thread.quit()
+                    self._diag_thread.wait(1500)
+            except RuntimeError:
+                pass
+        super().closeEvent(event)
 
     @staticmethod
     def _resolve_port_conflict():
-        """macOS/Linux: another app bound to 127.0.0.1 on Resolve's scripting port
-        steals every script connection (seen with the Ollama menu-bar app).
-        Returns (port, app_name) or None."""
-        import subprocess, platform
-        if platform.system() == "Windows":
-            return None
-        try:
-            pid = subprocess.run(["pgrep", "-x", "Resolve"], capture_output=True, text=True, timeout=3).stdout.split()
-            if not pid:
-                return None
-            out = subprocess.run(["lsof", "-nP", "-a", "-p", pid[0], "-iTCP", "-sTCP:LISTEN"],
-                                 capture_output=True, text=True, timeout=5).stdout
-            ports = {line.split()[8].rsplit(":", 1)[-1] for line in out.splitlines()[1:] if len(line.split()) > 8}
-            for port in ports:
-                out = subprocess.run(["lsof", "-nP", f"-iTCP@127.0.0.1:{port}", "-sTCP:LISTEN"],
-                                     capture_output=True, text=True, timeout=5).stdout
-                for line in out.splitlines()[1:]:
-                    cols = line.split()
-                    if cols and cols[0] not in ("Resolve", "fuscript"):
-                        return port, cols[0]
-        except Exception:
-            return None
-        return None
+        return detect_resolve_port_conflict()
 
     @staticmethod
     def _resolve_process_running():
-        import subprocess, platform
-        try:
-            if platform.system() == "Windows":
-                out = subprocess.run(["tasklist", "/FI", "IMAGENAME eq Resolve.exe"], capture_output=True, text=True, timeout=3).stdout
-                return "Resolve.exe" in out
-            return subprocess.run(["pgrep", "-x", "Resolve"], capture_output=True, timeout=3).returncode == 0
-        except Exception:
-            return False
+        return detect_resolve_process_running()
 
     def keyPressEvent(self, event):
         from PyQt6.QtGui import QKeySequence
-        if event.matches(QKeySequence.StandardKey.Undo):
+        if event.matches(QKeySequence.StandardKey.Redo):
+            self._redo_batch()
+            event.accept()
+        elif event.matches(QKeySequence.StandardKey.Undo):
             self._undo_batch()
             event.accept()
         else:
             super().keyPressEvent(event)
+
+    def refresh_undo_redo_ui(self):
+        """Keep Workspace Undo/Redo buttons synchronized after operations in any tab."""
+        if hasattr(self, "tab_workspace") and hasattr(self.tab_workspace, "_update_undo_redo_state"):
+            try:
+                self.tab_workspace._update_undo_redo_state()
+            except Exception:
+                pass
 
     def set_status(self, message):
         self.lbl_status.setText(message)
@@ -400,10 +428,10 @@ class MainWindow(QMainWindow):
         menu = QMenu(self)
         menu.setStyleSheet(f"""
             QMenu {{
-                background-color: #17132a;
+                background-color: {COLOR_CARD};
                 border: 1px solid {COLOR_BORDER};
                 border-radius: 6px;
-                color: #ffffff;
+                color: {COLOR_TEXT};
                 padding: 4px;
             }}
             QMenu::item {{
@@ -423,9 +451,13 @@ class MainWindow(QMainWindow):
         act_render_cache.triggered.connect(self._show_render_cache_info)
         menu.addAction(act_render_cache)
 
-        act_undo = QAction("↶ Undo Last Caption Batch", self)
+        act_undo = QAction("↶ Undo Last Batch", self)
         act_undo.triggered.connect(self._undo_batch)
         menu.addAction(act_undo)
+
+        act_redo = QAction("↷ Redo Last Batch", self)
+        act_redo.triggered.connect(self._redo_batch)
+        menu.addAction(act_redo)
 
         menu.addSeparator()
 
@@ -436,10 +468,15 @@ class MainWindow(QMainWindow):
         menu.exec(self.btn_more.mapToGlobal(QPoint(0, self.btn_more.height())))
 
     def _reconnect_resolve(self):
-        old_undo = getattr(self.bridge, "_undo_history", []) if hasattr(self, "bridge") and self.bridge else []
+        old_undo = getattr(self.bridge, "_undo_history", []) if getattr(self, "bridge", None) else []
+        old_redo = getattr(self.bridge, "_redo_history", []) if getattr(self, "bridge", None) else []
+        if getattr(self, "bridge", None) and hasattr(self.bridge, "reconnect"):
+            self.bridge.reconnect()
         self.bridge = ResolveBridge()
         if old_undo:
             self.bridge._undo_history = old_undo
+        if old_redo:
+            self.bridge._redo_history = old_redo
         self.builder = TextPlusBuilder(self.bridge)
         self.animator = AnimationEngine()
 
@@ -494,16 +531,22 @@ class MainWindow(QMainWindow):
 
     def _undo_batch(self):
         ok, msg = self.bridge.undo_last_batch()
+        self.refresh_undo_redo_ui()
+        self.set_status(msg)
+
+    def _redo_batch(self):
+        ok, msg = self.bridge.redo_last_batch()
+        self.refresh_undo_redo_ui()
         self.set_status(msg)
 
     def _show_about(self):
         QMessageBox.about(
             self,
-            "About Motion Resolve",
-            "<b>Motion Resolve for DaVinci Resolve Studio</b><br>"
-            "Version 2.1.0 (Premium Motion Engine)<br><br>"
+            f"About {config.APP_NAME}",
+            f"<b>{config.APP_NAME} for DaVinci Resolve Studio</b><br>"
+            f"Version {config.APP_VERSION} ({config.APP_TAGLINE})<br><br>"
             "A high-performance desktop companion app for DaVinci Resolve Studio.<br>"
-            "Automate animated viral subtitles, customize typography, and apply procedural motion physics."
+            "Automate animated captions, customize After Effects-grade typography, and apply real Fusion spline motion."
         )
 
 
@@ -527,10 +570,7 @@ def launch():
         print(f"[Motion Resolve] Bundled font setup skipped: {exc}")
     window = MainWindow()
     if fonts_note:
-        try:
-            window.statusBar().showMessage(fonts_note, 15000)
-        except Exception:
-            pass
+        window.set_status(fonts_note)
 
     # Position on right side of primary screen near Resolve viewer
     screen = app.primaryScreen()

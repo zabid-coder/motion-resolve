@@ -28,43 +28,43 @@ class TestThemeTokens(unittest.TestCase):
             cls.app = QApplication(sys.argv)
 
     def test_easymotion_exact_color_palette(self):
-        self.assertEqual(COLOR_BG_BASE.lower(), "#0d0b14")
-        self.assertEqual(COLOR_SURFACE_CARD.lower(), "#13101d")
-        self.assertEqual(COLOR_SURFACE_ELEVATED.lower(), "#181426")
-        self.assertEqual(COLOR_BORDER_SUBTLE.lower(), "#26203a")
-        self.assertEqual(COLOR_BORDER_CARD.lower(), "#1e1930")
-        self.assertEqual(COLOR_ACCENT_ORANGE.lower(), "#ff5500")
-        self.assertEqual(COLOR_ACCENT_HOVER.lower(), "#ff6a1a")
-        self.assertEqual(COLOR_ACCENT_ACTIVE.lower(), "#e04a00")
-        self.assertEqual(COLOR_TEXT_PRIMARY.lower(), "#f3f1fa")
-        self.assertEqual(COLOR_TEXT_SECONDARY.lower(), "#9d93b8")
-        self.assertEqual(COLOR_TEXT_MUTED.lower(), "#635b7b")
+        self.assertEqual(COLOR_BG_BASE.lower(), "#111215")
+        self.assertEqual(COLOR_SURFACE_CARD.lower(), "#181a1f")
+        self.assertEqual(COLOR_SURFACE_ELEVATED.lower(), "#20232a")
+        self.assertEqual(COLOR_BORDER_SUBTLE.lower(), "#2a2e37")
+        self.assertEqual(COLOR_BORDER_CARD.lower(), "#23262e")
+        self.assertEqual(COLOR_ACCENT_ORANGE.lower(), "#e8402c")
+        self.assertEqual(COLOR_ACCENT_HOVER.lower(), "#ff543f")
+        self.assertEqual(COLOR_ACCENT_ACTIVE.lower(), "#c62e1c")
+        self.assertEqual(COLOR_TEXT_PRIMARY.lower(), "#f3f4f6")
+        self.assertEqual(COLOR_TEXT_SECONDARY.lower(), "#9ca3af")
+        self.assertEqual(COLOR_TEXT_MUTED.lower(), "#6b7280")
 
     def test_pill_stylesheets_contain_palette(self):
-        self.assertIn("#ff5500", STYLE_PILL_ACTIVE)
-        self.assertIn("#ff7722", STYLE_PILL_ACTIVE)
-        self.assertIn("#171325", STYLE_PILL_INACTIVE)
-        self.assertIn("#282140", STYLE_PILL_INACTIVE)
-        self.assertIn("#9d93b8", STYLE_PILL_INACTIVE)
-        self.assertIn("border: 1.5px solid #ff5500", STYLE_DRAWER_CONTAINER)
-        self.assertIn("#171225", STYLE_DRAWER_CONTAINER)
+        self.assertIn(COLOR_ACCENT_ORANGE, STYLE_PILL_ACTIVE)
+        self.assertIn(COLOR_ACCENT_HOVER, STYLE_PILL_ACTIVE)
+        self.assertIn(COLOR_SURFACE_CARD, STYLE_PILL_INACTIVE)
+        self.assertIn(COLOR_BORDER_SUBTLE, STYLE_PILL_INACTIVE)
+        self.assertIn(COLOR_TEXT_SECONDARY, STYLE_PILL_INACTIVE)
+        self.assertIn(f"border: 1.5px solid {COLOR_ACCENT_ORANGE}", STYLE_DRAWER_CONTAINER)
+        self.assertIn(COLOR_SURFACE_CARD, STYLE_DRAWER_CONTAINER)
 
     def test_main_style_and_obsidian_sheet(self):
-        self.assertIn("#0d0b14", MAIN_STYLE)
-        self.assertIn("#13101d", MAIN_STYLE)
-        self.assertIn("#26203a", MAIN_STYLE)
-        self.assertIn("#f3f1fa", MAIN_STYLE)
+        self.assertIn(COLOR_BG_BASE, MAIN_STYLE)
+        self.assertIn(COLOR_SURFACE_CARD, MAIN_STYLE)
+        self.assertIn(COLOR_BORDER_SUBTLE, MAIN_STYLE)
+        self.assertIn(COLOR_TEXT_PRIMARY, MAIN_STYLE)
         self.assertEqual(MAIN_STYLE, STYLE_OBSIDIAN_SHEET)
 
     def test_effect_active_and_auto_button(self):
-        self.assertIn("#ff5500", STYLE_EFFECT_ACTIVE)
+        self.assertIn(COLOR_ACCENT_ORANGE, STYLE_EFFECT_ACTIVE)
         self.assertIn("#ffffff", STYLE_EFFECT_ACTIVE)
-        self.assertIn("#13101d", STYLE_BTN_AUTO)
-        self.assertIn("1.5px solid #ff5500", STYLE_BTN_AUTO)
+        self.assertIn(COLOR_SURFACE_CARD, STYLE_BTN_AUTO)
+        self.assertIn(f"1.5px solid {COLOR_ACCENT_ORANGE}", STYLE_BTN_AUTO)
 
     def test_canvas_viewport_style(self):
         self.assertIn("#000000", STYLE_CANVAS_VIEWPORT)
-        self.assertIn("#26203a", STYLE_CANVAS_VIEWPORT)
+        self.assertIn(COLOR_BORDER_SUBTLE, STYLE_CANVAS_VIEWPORT)
 
     def test_convert_drawer_styling(self):
         from ui_qt.widgets.convert_drawer import ConvertCaptionsDrawer
@@ -115,10 +115,10 @@ class TestThemeTokens(unittest.TestCase):
         self.assertEqual(panel.btn_in_slide.styleSheet(), STYLE_PILL_ACTIVE)
         self.assertEqual(panel.btn_in_bounce.styleSheet(), STYLE_PILL_INACTIVE)
 
-        # Effect active styling glowing orange
+        # Effect active styling glowing studio accent
         panel._toggle_effect("shake")
         self.assertTrue(panel.shake_enabled)
-        self.assertIn("#ff5500", panel.btn_shake.styleSheet())
+        self.assertIn(COLOR_ACCENT_ORANGE, panel.btn_shake.styleSheet())
         self.assertIn("#ffffff", panel.btn_shake.styleSheet())
 
         # Auto button styling

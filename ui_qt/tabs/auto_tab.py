@@ -43,10 +43,12 @@ class AutoTab(QWidget):
         self.animator = animator
         self.generator = AutoGenerator(bridge)
 
-        self.active_style = self.builder.DEFAULT_STYLE
+        self.active_style = dict(self.builder.DEFAULT_STYLE)
+        self.active_style.setdefault("name", "Default Studio Style")
         self.raw_cues = []
         self.plan_cues = []
         self.is_sample_cues = False
+        self._cancel_requested = False
 
         self._build_ui()
         self._wire_signals()
@@ -74,10 +76,13 @@ class AutoTab(QWidget):
 
         style_info = QVBoxLayout()
         style_info.setSpacing(1)
-        self.lbl_style_name = QLabel("Hormozi Bold Yellow")
-        self.lbl_style_name.setStyleSheet("font-weight: 800; font-size: 12px; color: #ffffff;")
-        self.lbl_style_meta = QLabel("Impact · Yellow · Bounce Up")
-        self.lbl_style_meta.setStyleSheet("font-size: 10px; color: #8a83a4;")
+        init_name = str(self.active_style.get("name") or "Default Studio Style")
+        init_font = str(self.active_style.get("font") or "Barlow")
+        init_anim = str(self.active_style.get("animation_in") or "bounce_up").replace("_", " ").title()
+        self.lbl_style_name = QLabel(init_name)
+        self.lbl_style_name.setStyleSheet("font-weight: 800; font-size: 12px; color: #F3F4F6;")
+        self.lbl_style_meta = QLabel(f"{init_font} · {init_anim}")
+        self.lbl_style_meta.setStyleSheet(f"font-size: 10px; color: {COLOR_MUTED};")
         style_info.addWidget(self.lbl_style_name)
         style_info.addWidget(self.lbl_style_meta)
         card_layout.addLayout(style_info)
@@ -343,24 +348,34 @@ class AutoTab(QWidget):
         self.progress_bar.hide()
         layout.addWidget(self.progress_bar)
 
-        # 5. Main Action Button: Create Captions
+        # 5. Main Action Row: Create Captions + Cancel (shown during batch)
+        action_row = QHBoxLayout()
+        action_row.setSpacing(6)
         self.btn_create_captions = QPushButton("★ CREATE CAPTIONS")
         self.btn_create_captions.setFixedHeight(38)
-        self.btn_create_captions.setStyleSheet("""
-            QPushButton {
-                background-color: #ff5500;
+        self.btn_create_captions.setStyleSheet(f"""
+            QPushButton {{
+                background-color: {COLOR_ORANGE};
                 color: #ffffff;
                 border: none;
                 border-radius: 8px;
                 font-weight: 800;
                 font-size: 12px;
                 letter-spacing: 1px;
-            }
-            QPushButton:hover {
-                background-color: #ff6a1a;
-            }
+            }}
+            QPushButton:hover {{
+                background-color: {COLOR_ORANGE_HOVER};
+            }}
         """)
-        layout.addWidget(self.btn_create_captions)
+        action_row.addWidget(self.btn_create_captions, stretch=1)
+
+        self.btn_cancel_captions = QPushButton("Cancel")
+        self.btn_cancel_captions.setFixedHeight(38)
+        self.btn_cancel_captions.setStyleSheet(STYLE_PILL_INACTIVE)
+        self.btn_cancel_captions.clicked.connect(self._on_cancel_captions_clicked)
+        self.btn_cancel_captions.hide()
+        action_row.addWidget(self.btn_cancel_captions)
+        layout.addLayout(action_row)
 
     def _wire_signals(self):
         self.btn_change_style.clicked.connect(self.requestStyleChange.emit)
@@ -581,9 +596,14 @@ class AutoTab(QWidget):
         if not from_cue.words:
             return
         last_word_idx = len(from_cue.words) - 1
-        SubtitleParser.move_word(self.plan_cues, from_idx=idx, to_idx=idx + 1, word_idx=last_word_idx)
+        SubtitleParser.move_word(self.plan_cues, from_idx=idx, to_idx=idx + 1, word_idx=last_word_idx, position="start")
         self._update_tree_from_plan()
         self.statusMessage.emit(f"Shifted word right to group #{idx + 2}")
+
+    def _on_cancel_captions_clicked(self):
+        self._cancel_requested = True
+        self.btn_cancel_captions.setEnabled(False)
+        self.statusMessage.emit("Cancelling caption batch...")
 
     def _update_tree_from_plan(self):
         self.tree_plan.blockSignals(True)
@@ -638,14 +658,18 @@ class AutoTab(QWidget):
                 QMessageBox.information(self, "No Captions", "Please import an SRT file or ensure a subtitle track with cues exists.")
                 return
 
+        self._cancel_requested = False
         self.progress_bar.show()
         self.progress_bar.setValue(0)
         self.btn_create_captions.setEnabled(False)
+        self.btn_cancel_captions.setEnabled(True)
+        self.btn_cancel_captions.show()
 
         layouts_only = self.chk_layouts_only.isChecked()
 
         # Motion mode selection
         mode_text = self.combo_anim_mode.currentText()
+        out_effect = "slide_down"
         if mode_text == "AUTO Alternating":
             in_effect = "auto"
         elif mode_text == "Bounce Up":
@@ -656,15 +680,17 @@ class AutoTab(QWidget):
             in_effect = "slide_up"
         elif mode_text == "From Style":
             in_effect = self.active_style.get("animation_in", "bounce_up")
+            out_effect = self.active_style.get("animation_out", "blur_out")
         else:
             in_effect = "off"
+            out_effect = "off"
 
         shake_val = self.slider_shake.value()
         flicker_val = self.slider_flicker.value()
 
         anim_opts = {
             "in": in_effect,
-            "out": "slide_down" if in_effect != "off" else "off",
+            "out": out_effect if in_effect != "off" else "off",
             "motion_blur": self.chk_motion_blur.isChecked(),
             "shake": (shake_val > 0),
             "shake_intensity": shake_val / 100.0,
@@ -687,11 +713,16 @@ class AutoTab(QWidget):
             self.active_style,
             animation_options=anim_opts,
             layouts_only=layouts_only or (in_effect == "off"),
-            progress_callback=prog
+            progress_callback=prog,
+            cancel_check=lambda: self._cancel_requested,
         )
 
         self.progress_bar.hide()
+        self.btn_cancel_captions.hide()
         self.btn_create_captions.setEnabled(True)
+        win = self.window()
+        if hasattr(win, "refresh_undo_redo_ui"):
+            win.refresh_undo_redo_ui()
 
         if created:
             if len(created) == len(layout_cues):

@@ -324,8 +324,16 @@ class WorkspaceTab(QWidget):
     def _on_canvas_text_updated(self, new_text):
         targets = self.bridge.get_target_clips(self.target_mode)
         if targets:
+            records = []
             for item in targets:
+                prev_style = self.builder.extract_style_from_clip(item) or {}
+                new_style = dict(prev_style)
+                new_style["text"] = new_text
+                records.append({"item": item, "prev_style": prev_style, "new_style": new_style})
                 self.builder.update_text(item, new_text)
+            if records:
+                self.bridge.push_modify_snapshot(records, "Edit Caption Text")
+                self._update_undo_redo_state()
             self.statusMessage.emit(f"Updated text on {len(targets)} timeline titles.")
         else:
             self.statusMessage.emit("Updated Canvas preview (no timeline title targeted).")
@@ -334,9 +342,18 @@ class WorkspaceTab(QWidget):
         # Update center in Resolve Text+
         targets = self.bridge.get_target_clips(self.target_mode)
         if targets:
+            records = []
             for item in targets:
+                prev_style = self.builder.extract_style_from_clip(item) or {}
+                new_style = dict(prev_style)
+                new_style["center_x"] = norm_x
+                new_style["center_y"] = 1.0 - norm_y
+                records.append({"item": item, "prev_style": prev_style, "new_style": new_style})
                 for tool in self.builder.get_text_layers(item):
                     tool.SetInput("Center", [norm_x, 1.0 - norm_y]) # Invert Y for Fusion coords
+            if records:
+                self.bridge.push_modify_snapshot(records, "Move Caption Position")
+                self._update_undo_redo_state()
             self.statusMessage.emit(f"Updated position on {len(targets)} timeline titles.")
         else:
             self.statusMessage.emit("Updated Canvas position (no timeline title targeted).")
@@ -351,6 +368,7 @@ class WorkspaceTab(QWidget):
                     prev_style = self.builder.extract_style_from_clip(item) or {}
                     new_style = dict(prev_style)
                     new_style["alignment"] = "left"
+                    new_style["horizontal_anchor"] = -1.0
                     records.append({"item": item, "prev_style": prev_style, "new_style": new_style})
                     for tool in self.builder.get_text_layers(item):
                         tool.SetInput("HorizontalLeftCenterRight", -1.0)
@@ -370,6 +388,7 @@ class WorkspaceTab(QWidget):
                     new_style["center_x"] = 0.5
                     new_style["center_y"] = 0.5
                     new_style["alignment"] = "center"
+                    new_style["horizontal_anchor"] = 0.0
                     records.append({"item": item, "prev_style": prev_style, "new_style": new_style})
                     for tool in self.builder.get_text_layers(item):
                         tool.SetInput("Center", [0.5, 0.5])
@@ -421,6 +440,7 @@ class WorkspaceTab(QWidget):
                     prev_style = self.builder.extract_style_from_clip(item) or {}
                     new_style = dict(prev_style)
                     new_style["alignment"] = "right"
+                    new_style["horizontal_anchor"] = 1.0
                     records.append({"item": item, "prev_style": prev_style, "new_style": new_style})
                     for tool in self.builder.get_text_layers(item):
                         tool.SetInput("HorizontalLeftCenterRight", 1.0)
@@ -579,7 +599,7 @@ class WorkspaceTab(QWidget):
         count = 0
         fusion_records = []
         for item in targets:
-            direction = self.animator.get_auto_next_direction(continuity=True)
+            direction = self.animator.get_auto_next_direction(continuity=False)
             eff_in = f"{mode_in}_{direction}"
             eff_out = active_motion.get("out") if active_motion.get("out") != "none" else f"{mode_out}_down"
             before = self.bridge.capture_fusion_comp_snapshot(item) if item.GetFusionCompCount() > 0 else None

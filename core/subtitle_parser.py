@@ -213,8 +213,11 @@ class SubtitleParser:
         return chunked
 
     @classmethod
-    def move_word(cls, plan, from_idx, to_idx, word_idx):
-        """Move word between caption groups in the plan preview."""
+    def move_word(cls, plan, from_idx, to_idx, word_idx, position="end"):
+        """Move word between caption groups in the plan preview.
+        position='start' prepends to destination (used by Shift Right so reading order stays intact);
+        position='end' appends to destination (used by Shift Left).
+        """
         if from_idx < 0 or from_idx >= len(plan) or to_idx < 0 or to_idx >= len(plan):
             return
         from_cue = plan[from_idx]
@@ -223,6 +226,9 @@ class SubtitleParser:
             return
 
         w = from_cue.words.pop(word_idx)
-        to_cue.words.append(w)
+        if position == "start":
+            to_cue.words.insert(0, w)
+        else:
+            to_cue.words.append(w)
         from_cue.text = " ".join(from_cue.words)
         to_cue.text = " ".join(to_cue.words)

@@ -740,7 +740,7 @@ class TemplatesTab(QWidget):
             if is_vis:
                 visible_cards.append((tpl, card))
 
-        self._reflow_template_cards()
+        self._reflow_template_cards(force=True)
 
         # If current template is not in visible list, select first visible
         if visible_cards and self.active_template:
@@ -825,21 +825,24 @@ class TemplatesTab(QWidget):
             QTimer.singleShot(0, self._reflow_template_cards)
         return super().eventFilter(obj, event)
 
-    def _reflow_template_cards(self):
-        """Keep cards compact on wide windows and unclipped in the narrow dock."""
+    def _reflow_template_cards(self, force=False):
+        """Pack visible template cards without blank grid holes across dock and wide windows."""
         if not hasattr(self, "scroll_area") or not hasattr(self, "grid_layout"):
             return
         width = self.scroll_area.viewport().width()
         columns = 1 if width < 760 else (2 if width < 1540 else 3)
-        if columns == self._gallery_columns:
+        if not force and columns == self._gallery_columns:
             return
 
         self._gallery_columns = columns
         while self.grid_layout.count():
             self.grid_layout.takeAt(0)
-        for index, (_, card) in enumerate(self.cards):
-            row, col = divmod(index, columns)
-            self.grid_layout.addWidget(card, row, col)
+        visible_idx = 0
+        for _, card in self.cards:
+            if not card.isHidden():
+                row, col = divmod(visible_idx, columns)
+                self.grid_layout.addWidget(card, row, col)
+                visible_idx += 1
         for col in range(3):
             self.grid_layout.setColumnStretch(col, 1 if col < columns else 0)
 
@@ -1255,6 +1258,9 @@ class TemplatesTab(QWidget):
             if fusion_records:
                 self.bridge.push_fusion_snapshot(fusion_records, f"Apply Template {self.active_template.name}")
             self.statusMessage.emit(f"Applied template '{self.active_template.name}' to {applied_count} title clip(s). Fusion composition snapshots are available through Undo/Redo.")
+        win = self.window()
+        if hasattr(win, "refresh_undo_redo_ui"):
+            win.refresh_undo_redo_ui()
 
         if failed_count:
             details = []

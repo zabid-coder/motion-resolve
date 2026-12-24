@@ -1,104 +1,104 @@
 """
-Motion Resolve - EasyMotion Obsidian & Neon Orange Theme Tokens and Styles
-Unified PyQt6 styling matching EasyMotion Toolkit 1-to-1.
+Motion Resolve v3.0 — DaVinci Studio Obsidian Dark Theme Tokens & Stylesheets
+Neutral broadcast obsidian surfaces with crisp studio vermilion accents.
 """
 
-# 1. Exact EasyMotion Color Tokens
-COLOR_BG_BASE = "#0d0b14"
-COLOR_SURFACE_CARD = "#13101d"
-COLOR_SURFACE_ELEVATED = "#181426"
-COLOR_BORDER_SUBTLE = "#26203a"
-COLOR_BORDER_CARD = "#1e1930"
-COLOR_ACCENT_ORANGE = "#ff5500"
-COLOR_ACCENT_HOVER = "#ff6a1a"
-COLOR_ACCENT_ACTIVE = "#e04a00"
-COLOR_TEXT_PRIMARY = "#f3f1fa"
-COLOR_TEXT_SECONDARY = "#9d93b8"
-COLOR_TEXT_MUTED = "#635b7b"
-COLOR_PINK = "#ff2a85"
+# 1. DaVinci Studio Obsidian Dark Color Tokens
+COLOR_BG_BASE = "#111215"
+COLOR_SURFACE_CARD = "#181A1F"
+COLOR_SURFACE_ELEVATED = "#20232A"
+COLOR_BORDER_SUBTLE = "#2A2E37"
+COLOR_BORDER_CARD = "#23262E"
+COLOR_ACCENT_ORANGE = "#E8402C"
+COLOR_ACCENT_HOVER = "#FF543F"
+COLOR_ACCENT_ACTIVE = "#C62E1C"
+COLOR_TEXT_PRIMARY = "#F3F4F6"
+COLOR_TEXT_SECONDARY = "#9CA3AF"
+COLOR_TEXT_MUTED = "#6B7280"
+COLOR_PINK = "#FF3B7F"
 
-# Legacy & Semantic Aliases
+# Legacy & Semantic Aliases (preserved for full widget & test compatibility)
 COLOR_BG = COLOR_BG_BASE
 COLOR_CARD = COLOR_SURFACE_CARD
 COLOR_CANVAS = "#000000"
 COLOR_BORDER = COLOR_BORDER_SUBTLE
-COLOR_BORDER_LIGHT = "#3b325c"
+COLOR_BORDER_LIGHT = "#3B414E"
 COLOR_ORANGE = COLOR_ACCENT_ORANGE
 COLOR_ORANGE_HOVER = COLOR_ACCENT_HOVER
-COLOR_ORANGE_MUTED = "#331508"
+COLOR_ORANGE_MUTED = "#311613"
 COLOR_TEXT = COLOR_TEXT_PRIMARY
 COLOR_MUTED = COLOR_TEXT_SECONDARY
 
 # 2. Pill Stylesheets
-STYLE_PILL_ACTIVE = """
-    QPushButton {
-        background-color: #ff5500;
+STYLE_PILL_ACTIVE = f"""
+    QPushButton {{
+        background-color: {COLOR_ACCENT_ORANGE};
         color: #ffffff;
-        border: 1px solid #ff7722;
+        border: 1px solid {COLOR_ACCENT_HOVER};
         border-radius: 7px;
         font-weight: 700;
         font-size: 11px;
         padding: 5px 12px;
-    }
-    QPushButton:hover {
-        background-color: #ff6a1a;
-    }
+    }}
+    QPushButton:hover {{
+        background-color: {COLOR_ACCENT_HOVER};
+    }}
 """
 
-STYLE_PILL_INACTIVE = """
-    QPushButton {
-        background-color: #171325;
-        color: #9d93b8;
-        border: 1px solid #282140;
+STYLE_PILL_INACTIVE = f"""
+    QPushButton {{
+        background-color: {COLOR_SURFACE_CARD};
+        color: {COLOR_TEXT_SECONDARY};
+        border: 1px solid {COLOR_BORDER_SUBTLE};
         border-radius: 7px;
         font-weight: 600;
         font-size: 11px;
         padding: 5px 12px;
-    }
-    QPushButton:hover {
-        background-color: #211c33;
-        color: #f3f1fa;
-        border-color: #3b325c;
-    }
+    }}
+    QPushButton:hover {{
+        background-color: {COLOR_SURFACE_ELEVATED};
+        color: {COLOR_TEXT_PRIMARY};
+        border-color: {COLOR_BORDER_LIGHT};
+    }}
 """
 
 # 3. Drawer & Canvas Containers
-STYLE_DRAWER_CONTAINER = """
-    ConvertCaptionsDrawer {
-        background-color: #171225;
-        border: 1.5px solid #ff5500;
+STYLE_DRAWER_CONTAINER = f"""
+    ConvertCaptionsDrawer {{
+        background-color: {COLOR_SURFACE_CARD};
+        border: 1.5px solid {COLOR_ACCENT_ORANGE};
         border-radius: 12px;
-    }
+    }}
 """
 
-STYLE_CANVAS_VIEWPORT = """
+STYLE_CANVAS_VIEWPORT = f"""
     background-color: #000000;
-    border: 1px solid #26203a;
+    border: 1px solid {COLOR_BORDER_SUBTLE};
     border-radius: 16px;
 """
 
 # 4. Outlined & Action Buttons
-STYLE_ORANGE_OUTLINE = """
-    QPushButton {
+STYLE_ORANGE_OUTLINE = f"""
+    QPushButton {{
         background-color: transparent;
-        color: #ffffff;
-        border: 1.5px solid #ff5500;
+        color: {COLOR_TEXT_PRIMARY};
+        border: 1.5px solid {COLOR_ACCENT_ORANGE};
         border-radius: 7px;
         font-weight: 700;
         font-size: 11px;
         padding: 5px 12px;
-    }
-    QPushButton:hover {
-        background-color: #331508;
-        border-color: #ff6a1a;
-    }
+    }}
+    QPushButton:hover {{
+        background-color: {COLOR_ORANGE_MUTED};
+        border-color: {COLOR_ACCENT_HOVER};
+    }}
 """
 
-STYLE_DPAD_NORMAL = """
-    QPushButton {
-        background-color: #171325;
-        color: #9d93b8;
-        border: 1px solid #282140;
+STYLE_DPAD_NORMAL = f"""
+    QPushButton {{
+        background-color: {COLOR_SURFACE_CARD};
+        color: {COLOR_TEXT_SECONDARY};
+        border: 1px solid {COLOR_BORDER_SUBTLE};
         border-radius: 8px;
         font-size: 13px;
         font-weight: 700;
@@ -106,19 +106,19 @@ STYLE_DPAD_NORMAL = """
         max-width: 36px;
         min-height: 30px;
         max-height: 34px;
-    }
-    QPushButton:hover {
-        background-color: #211c33;
-        color: #f3f1fa;
-        border-color: #3b325c;
-    }
+    }}
+    QPushButton:hover {{
+        background-color: {COLOR_SURFACE_ELEVATED};
+        color: {COLOR_TEXT_PRIMARY};
+        border-color: {COLOR_BORDER_LIGHT};
+    }}
 """
 
-STYLE_DPAD_ACTIVE = """
-    QPushButton {
-        background-color: #ff5500;
+STYLE_DPAD_ACTIVE = f"""
+    QPushButton {{
+        background-color: {COLOR_ACCENT_ORANGE};
         color: #ffffff;
-        border: 1px solid #ff7722;
+        border: 1px solid {COLOR_ACCENT_HOVER};
         border-radius: 8px;
         font-size: 13px;
         font-weight: 800;
@@ -126,60 +126,60 @@ STYLE_DPAD_ACTIVE = """
         max-width: 36px;
         min-height: 30px;
         max-height: 34px;
-    }
+    }}
 """
 
-STYLE_EFFECT_NORMAL = """
-    QPushButton {
-        background-color: #171325;
-        color: #9d93b8;
-        border: 1px solid #282140;
+STYLE_EFFECT_NORMAL = f"""
+    QPushButton {{
+        background-color: {COLOR_SURFACE_CARD};
+        color: {COLOR_TEXT_SECONDARY};
+        border: 1px solid {COLOR_BORDER_SUBTLE};
         border-radius: 9px;
         font-size: 11px;
         font-weight: 600;
         padding: 8px 6px;
-    }
-    QPushButton:hover {
-        background-color: #211c33;
-        color: #f3f1fa;
-        border-color: #3b325c;
-    }
+    }}
+    QPushButton:hover {{
+        background-color: {COLOR_SURFACE_ELEVATED};
+        color: {COLOR_TEXT_PRIMARY};
+        border-color: {COLOR_BORDER_LIGHT};
+    }}
 """
 
-STYLE_EFFECT_ACTIVE = """
-    QPushButton {
-        background-color: #ff5500;
+STYLE_EFFECT_ACTIVE = f"""
+    QPushButton {{
+        background-color: {COLOR_ACCENT_ORANGE};
         color: #ffffff;
-        border: 1px solid #ff7722;
+        border: 1px solid {COLOR_ACCENT_HOVER};
         border-radius: 9px;
         font-size: 11px;
         font-weight: 800;
         padding: 8px 6px;
-    }
-    QPushButton:hover {
-        background-color: #ff6a1a;
-    }
+    }}
+    QPushButton:hover {{
+        background-color: {COLOR_ACCENT_HOVER};
+    }}
 """
 
-STYLE_BTN_AUTO = """
-    QPushButton {
-        background-color: #13101d;
-        color: #f3f1fa;
-        border: 1.5px solid #ff5500;
+STYLE_BTN_AUTO = f"""
+    QPushButton {{
+        background-color: {COLOR_SURFACE_CARD};
+        color: {COLOR_TEXT_PRIMARY};
+        border: 1.5px solid {COLOR_ACCENT_ORANGE};
         border-radius: 9px;
         font-size: 13px;
         font-weight: 800;
         letter-spacing: 2px;
         padding: 8px 16px;
-    }
-    QPushButton:hover {
-        background-color: #ff5500;
+    }}
+    QPushButton:hover {{
+        background-color: {COLOR_ACCENT_ORANGE};
         color: #ffffff;
-        border-color: #ff6a1a;
-    }
+        border-color: {COLOR_ACCENT_HOVER};
+    }}
 """
 
-# 5. Master Obsidian & Neon Orange Application Stylesheet
+# 5. Master DaVinci Studio Obsidian Stylesheet
 STYLE_OBSIDIAN_SHEET = f"""
 QWidget {{
     background-color: {COLOR_BG_BASE};
@@ -189,7 +189,6 @@ QWidget {{
     selection-background-color: {COLOR_ACCENT_ORANGE};
 }}
 
-/* Top Window */
 QMainWindow {{
     background-color: {COLOR_BG_BASE};
 }}
@@ -201,23 +200,23 @@ QFrame#MainContainer {{
 QFrame#PanelCard, QWidget#PanelCard {{
     background-color: {COLOR_SURFACE_CARD};
     border: 1px solid {COLOR_BORDER_SUBTLE};
-    border-radius: 12px;
+    border-radius: 10px;
 }}
 
 QFrame#PhoneCanvas, QWidget#PhoneCanvas {{
     background-color: #000000;
     border: 1px solid {COLOR_BORDER_SUBTLE};
-    border-radius: 16px;
+    border-radius: 14px;
 }}
 
 /* Scrollbars */
 QScrollBar:vertical {{
-    background: #110e1c;
+    background: #141519;
     width: 6px;
     border-radius: 3px;
 }}
 QScrollBar::handle:vertical {{
-    background: #2b2342;
+    background: #2E323D;
     border-radius: 3px;
     min-height: 20px;
 }}
@@ -230,43 +229,43 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{
 
 /* Tab Bar */
 QTabBar {{
-    background-color: #141022;
+    background-color: #16181D;
     border: 1px solid {COLOR_BORDER_SUBTLE};
-    border-radius: 12px;
+    border-radius: 10px;
 }}
 QTabBar::tab {{
     background: transparent;
     color: {COLOR_TEXT_SECONDARY};
-    padding: 7px 22px;
+    padding: 7px 20px;
     font-size: 12px;
     font-weight: 700;
-    border-radius: 10px;
+    border-radius: 8px;
     margin: 2px;
 }}
 QTabBar::tab:selected {{
-    background-color: #26203d;
+    background-color: #252933;
     color: {COLOR_TEXT_PRIMARY};
-    border: 1px solid {COLOR_BORDER_SUBTLE};
+    border: 1px solid {COLOR_BORDER_LIGHT};
 }}
 QTabBar::tab:hover {{
     color: {COLOR_TEXT_PRIMARY};
 }}
 
 /* Inputs & Combos */
-QLineEdit, QTextEdit {{
-    background-color: #100d1c;
+QLineEdit, QTextEdit, QPlainTextEdit {{
+    background-color: #14161B;
     color: {COLOR_TEXT_PRIMARY};
     border: 1px solid {COLOR_BORDER_SUBTLE};
     border-radius: 8px;
     padding: 6px 10px;
     font-size: 11px;
 }}
-QLineEdit:focus, QTextEdit:focus {{
+QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus {{
     border: 1.5px solid {COLOR_ACCENT_ORANGE};
 }}
 
 QComboBox {{
-    background-color: #171328;
+    background-color: {COLOR_SURFACE_CARD};
     color: {COLOR_TEXT_PRIMARY};
     border: 1px solid {COLOR_BORDER_SUBTLE};
     border-radius: 8px;
@@ -281,7 +280,7 @@ QComboBox::drop-down {{
     width: 20px;
 }}
 QComboBox QAbstractItemView {{
-    background-color: #1a152d;
+    background-color: {COLOR_SURFACE_ELEVATED};
     border: 1px solid {COLOR_BORDER_SUBTLE};
     selection-background-color: {COLOR_ACCENT_ORANGE};
     color: {COLOR_TEXT_PRIMARY};
@@ -324,7 +323,7 @@ QCheckBox::indicator {{
     height: 14px;
     border-radius: 4px;
     border: 1px solid {COLOR_BORDER_SUBTLE};
-    background: #141024;
+    background: #14161B;
 }}
 QCheckBox::indicator:checked {{
     background: {COLOR_ACCENT_ORANGE};
@@ -333,7 +332,7 @@ QCheckBox::indicator:checked {{
 
 /* Tree / Lists */
 QTreeWidget {{
-    background-color: #120e20;
+    background-color: #14161B;
     border: 1px solid {COLOR_BORDER_SUBTLE};
     border-radius: 10px;
     color: {COLOR_TEXT_PRIMARY};
@@ -344,15 +343,15 @@ QTreeWidget::item {{
     border-radius: 6px;
 }}
 QTreeWidget::item:selected {{
-    background-color: #272042;
+    background-color: #272B36;
     color: #ffffff;
     border: 1px solid {COLOR_ACCENT_ORANGE};
 }}
 QTreeWidget::item:hover {{
-    background-color: #1d1733;
+    background-color: {COLOR_SURFACE_ELEVATED};
 }}
 QHeaderView::section {{
-    background-color: #171328;
+    background-color: {COLOR_SURFACE_CARD};
     color: {COLOR_TEXT_MUTED};
     font-size: 10px;
     font-weight: 700;

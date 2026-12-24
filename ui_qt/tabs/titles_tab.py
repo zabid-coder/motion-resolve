@@ -507,28 +507,21 @@ class PresetCardWidget(QFrame):
         self.btn_apply.clicked.connect(lambda: self.applied.emit(self.preset_data))
         bot_row.addWidget(self.btn_apply)
 
-        # Delete button if custom preset
+        # Delete button only for custom user presets (all 45 built-in presets are protected)
         preset_id = self.preset_data.get("id", "")
-        default_ids = [
-            "hormozi_yellow", "mrbeast_bold", "clean_minimal", "neon_glow",
-            "cinematic_sub", "bounce_pop", "alex_cooper", "alex_cooper_pink", "ali_abdaal", "ali_abdaal_clean",
-            "fintech_green", "fintech_emerald", "cyber_glitch", "glitch_cyber", "gadzhi_luxury", "iman_gadzhi_luxury",
-            "high_retention_pop", "vox_documentary", "ssa_classic_sub", "podcast_bold",
-            "em_bold", "em_bold_yellow", "nowy", "bouncy", "style_21", "corporate_un", "retro_vhs"
-        ]
-        if preset_id not in default_ids:
+        if not self.preset_data.get("is_builtin", False):
             self.btn_del = QPushButton("×")
             self.btn_del.setFixedSize(16, 16)
             self.btn_del.setStyleSheet("""
                 QPushButton {
                     background: transparent;
-                    color: #726c88;
+                    color: #9CA3AF;
                     border: none;
                     font-size: 12px;
                     font-weight: bold;
                 }
                 QPushButton:hover {
-                    color: #ff4444;
+                    color: #E8402C;
                 }
             """)
             self.btn_del.clicked.connect(lambda: self.deleted.emit(preset_id))
@@ -899,12 +892,24 @@ class TitlesTab(QWidget):
         if not self.active_style:
             return
         pairings = {
-            1: ("Montserrat", "Pinyon Script", "Regular", 1.18),
-            2: ("Inter", "DM Serif Display", "Italic", 1.12),
-            3: ("Inter", "Syne", "Bold", 1.10),
-            4: ("Didot", "Playfair Display", "Italic", 1.14),
-            5: ("Kohinoor Bangla", "Kohinoor Bangla", "Bold", 1.15),
+            1: ("Barlow", "Pinyon Script", "Regular", 1.18),
+            2: ("Barlow", "DM Serif Display", "Italic", 1.12),
+            3: ("Barlow", "Syne", "Bold", 1.10),
+            4: ("Playfair Display", "Playfair Display", "Italic", 1.14),
+            5: ("Hind Siliguri", "Hind Siliguri", "Bold", 1.15),
         }
+        if idx == 0:
+            base = getattr(self, "_base_font_pair", None)
+            if base:
+                self.active_style["font"] = base["font"]
+                if base.get("hero_font") is not None:
+                    self.active_style["hero_font"] = base["hero_font"]
+                if base.get("hero_style") is not None:
+                    self.active_style["hero_style"] = base["hero_style"]
+                if base.get("hero_size_multiplier") is not None:
+                    self.active_style["hero_size_multiplier"] = base["hero_size_multiplier"]
+                self.statusMessage.emit(f"Restored preset font pairing: {base['font']}")
+            return
         if idx in pairings:
             font, hero_font, hero_style, hero_mult = pairings[idx]
             self.active_style["font"] = font
@@ -1004,21 +1009,24 @@ class TitlesTab(QWidget):
         super().resizeEvent(event)
         QTimer.singleShot(0, self._reflow_preset_cards)
 
-    def _reflow_preset_cards(self):
-        """Use one column in the Resolve dock and more columns in a full window."""
+    def _reflow_preset_cards(self, force=False):
+        """Pack only visible cards cleanly into the grid (zero blank holes on filter)."""
         if not hasattr(self, "scroll_area") or not hasattr(self, "grid_layout"):
             return
         width = self.scroll_area.viewport().width()
         columns = max(1, min(4, width // 390))
-        if columns == self._preset_columns:
+        if not force and columns == self._preset_columns:
             return
 
         self._preset_columns = columns
         while self.grid_layout.count():
             self.grid_layout.takeAt(0)
-        for index, (_, card) in enumerate(self.preset_cards):
-            row, col = divmod(index, columns)
-            self.grid_layout.addWidget(card, row, col)
+        visible_idx = 0
+        for _, card in self.preset_cards:
+            if not card.isHidden():
+                row, col = divmod(visible_idx, columns)
+                self.grid_layout.addWidget(card, row, col)
+                visible_idx += 1
         for col in range(4):
             self.grid_layout.setColumnStretch(col, 1 if col < columns else 0)
 
@@ -1062,15 +1070,27 @@ class TitlesTab(QWidget):
 
             card.setVisible(name_match and cat_match and tier_match)
 
+        self._reflow_preset_cards(force=True)
+
     def select_preset(self, preset_data):
-        self.active_style = preset_data
+        self.active_style = dict(preset_data)
+        self._base_font_pair = {
+            "font": self.active_style.get("font"),
+            "hero_font": self.active_style.get("hero_font"),
+            "hero_style": self.active_style.get("hero_style"),
+            "hero_size_multiplier": self.active_style.get("hero_size_multiplier"),
+        }
+        if hasattr(self, "combo_font_pairing"):
+            self.combo_font_pairing.blockSignals(True)
+            self.combo_font_pairing.setCurrentIndex(0)
+            self.combo_font_pairing.blockSignals(False)
         raw_ls = float(preset_data.get("line_spacing", 1.0))
         ui_ls = 1.0 if abs(raw_ls) < 0.05 else (raw_ls if raw_ls > 0.3 else 1.0 + raw_ls)
         self.spin_line_spacing.setValue(ui_ls)
         for p, card in self.preset_cards:
             card.set_selected(p.get("id") == preset_data.get("id"))
         self.lbl_active_style_badge.setText(f"Active: {preset_data.get('name', 'Style')}")
-        self.styleSelected.emit(preset_data)
+        self.styleSelected.emit(self.active_style)
 
     def _on_preset_clicked(self, preset_data):
         self.select_preset(preset_data)
@@ -1274,8 +1294,8 @@ class TitlesTab(QWidget):
             return
 
         style = dict(self.active_style or self.builder.DEFAULT_STYLE)
-        ui_val = self.spin_line_spacing.value()
-        # In DaVinci Resolve TextPlus LineSpacingClone: 0.0 is normal single spacing
+        ui_val = float(self.spin_line_spacing.value())
+        style["line_spacing_multiplier"] = ui_val
         style["line_spacing"] = 0.0 if abs(ui_val - 1.0) < 0.01 else (ui_val - 1.0)
         item = self.bridge.insert_text_plus_title()
         if not item:
@@ -1292,12 +1312,16 @@ class TitlesTab(QWidget):
                 style["stroke_color"] = [0.0, 0.0, 0.0, 1.0]
                 style["stroke_thickness"] = 0.028
 
-        # Format layout using hero word or templates
+        # Format layout using hero word or templates (preserving hero_font case rules)
         words = txt.split()
         if self.main_word and len(words) > 1:
-            formatted = self.builder.apply_layout_template(txt, template_num=1, main_word=self.main_word)
+            formatted = self.builder.apply_layout_template(
+                txt, template_num=1, main_word=self.main_word, hero_font=style.get("hero_font")
+            )
         elif len(words) > 2:
-            formatted = self.builder.apply_layout_template(txt, template_num=2)
+            formatted = self.builder.apply_layout_template(
+                txt, template_num=2, hero_font=style.get("hero_font")
+            )
         else:
             formatted = txt
 
@@ -1317,6 +1341,9 @@ class TitlesTab(QWidget):
                                               options={"motion_blur": True})
             how = "AUTO continuity motion"
         self.bridge.push_undo_snapshot([item], "Insert Composed Title")
+        win = self.window()
+        if hasattr(win, "refresh_undo_redo_ui"):
+            win.refresh_undo_redo_ui()
 
         self.statusMessage.emit(f"Inserted title '{txt}' with {how}!")
 

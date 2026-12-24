@@ -949,14 +949,15 @@ class StyleManager:
         """Return list of all preset dictionaries sorted by name, loading built-in styles and overlaying user presets."""
         presets_by_id = {}
 
-        # 1. Load built-in presets from data/styles/
+        # 1. Load built-in presets from data/styles/ and mark them as built-in
+        builtin_abs = os.path.abspath(self.builtin_dir) if self.builtin_dir else ""
         dirs_to_scan = []
         if os.path.exists(self.builtin_dir):
-            dirs_to_scan.append(self.builtin_dir)
-        if os.path.abspath(self.presets_dir) not in [os.path.abspath(d) for d in dirs_to_scan] and os.path.exists(self.presets_dir):
-            dirs_to_scan.append(self.presets_dir)
+            dirs_to_scan.append((self.builtin_dir, True))
+        if os.path.abspath(self.presets_dir) != builtin_abs and os.path.exists(self.presets_dir):
+            dirs_to_scan.append((self.presets_dir, False))
 
-        for pdir in dirs_to_scan:
+        for pdir, is_builtin_dir in dirs_to_scan:
             for fname in os.listdir(pdir):
                 if fname.endswith(".json") and not fname.startswith("."):
                     path = os.path.join(pdir, fname)
@@ -967,6 +968,12 @@ class StyleManager:
                                 pid = data.get("id") or os.path.splitext(fname)[0]
                                 data["id"] = pid
                                 data["_path"] = path
+                                if is_builtin_dir:
+                                    data["is_builtin"] = True
+                                elif pid in presets_by_id and presets_by_id[pid].get("is_builtin"):
+                                    data["is_builtin"] = True
+                                else:
+                                    data.setdefault("is_builtin", False)
                                 presets_by_id[pid] = data
                     except Exception:
                         pass
@@ -974,7 +981,9 @@ class StyleManager:
         # Fallback to in-memory DEFAULT_PRESETS if none on disk
         if not presets_by_id:
             for p in DEFAULT_PRESETS:
-                presets_by_id[p["id"]] = dict(p)
+                copy_p = dict(p)
+                copy_p["is_builtin"] = True
+                presets_by_id[copy_p["id"]] = copy_p
 
         preset_list = list(presets_by_id.values())
         preset_list.sort(key=lambda p: p.get("name", "").lower())
