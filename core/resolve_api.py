@@ -138,14 +138,35 @@ class ResolveBridge:
             return None
         return proj.GetMediaPool()
 
+    def get_timeline_setting(self, key, default=None, tl=None):
+        """Read a timeline setting across Resolve 18/19 (GetSetting) and 20/21+ (GetSettings)."""
+        tl = tl or self.get_current_timeline()
+        if not tl:
+            return default
+        if hasattr(tl, "GetSetting"):
+            try:
+                val = tl.GetSetting(key)
+                if val is not None and val != "":
+                    return val
+            except Exception:
+                pass
+        if hasattr(tl, "GetSettings"):
+            try:
+                settings = tl.GetSettings() or {}
+                val = settings.get(key)
+                if val is not None and val != "":
+                    return val
+            except Exception:
+                pass
+        return default
+
     def get_timeline_fps(self):
         """Get timeline framerate as float."""
         tl = self.get_current_timeline()
         if not tl:
             return 30.0
         try:
-            settings = tl.GetSettings()
-            fps_val = settings.get("timelineFrameRate", "30")
+            fps_val = self.get_timeline_setting("timelineFrameRate", "30", tl=tl)
             if isinstance(fps_val, (int, float)):
                 return float(fps_val)
             clean_fps = str(fps_val).replace("DF", "").strip()
@@ -159,12 +180,42 @@ class ResolveBridge:
         if not tl:
             return (1080, 1920)
         try:
-            settings = tl.GetSettings()
-            w = int(settings.get("timelineResolutionWidth", 1080))
-            h = int(settings.get("timelineResolutionHeight", 1920))
+            w = int(float(self.get_timeline_setting("timelineResolutionWidth", 1080, tl=tl)))
+            h = int(float(self.get_timeline_setting("timelineResolutionHeight", 1920, tl=tl)))
             return (w, h)
         except Exception:
             return (1080, 1920)
+
+    def get_timeline_start_frame(self, tl=None):
+        """Return timeline start frame (e.g. 86400 for 01:00:00:00 @ 24fps, 0 for 00:00:00:00)."""
+        tl = tl or self.get_current_timeline()
+        if not tl:
+            return 0
+        if hasattr(tl, "GetStartFrame"):
+            try:
+                sf = tl.GetStartFrame()
+                if isinstance(sf, (int, float)):
+                    return int(sf)
+            except Exception:
+                pass
+        try:
+            start_tc = tl.GetStartTimecode()
+            fps = self.get_timeline_fps()
+            return self.timecode_to_frames(start_tc, fps)
+        except Exception:
+            return 0
+
+    def get_playhead_absolute_frame(self, tl=None):
+        """Return current playhead absolute timeline frame."""
+        tl = tl or self.get_current_timeline()
+        if not tl:
+            return 0
+        try:
+            tc = tl.GetCurrentTimecode()
+            fps = self.get_timeline_fps()
+            return self.timecode_to_frames(tc, fps)
+        except Exception:
+            return 0
 
     def get_playhead_frame(self):
         """Return the current playhead frame relative to timeline start."""
@@ -172,11 +223,8 @@ class ResolveBridge:
         if not tl:
             return 0
         try:
-            tc = tl.GetCurrentTimecode()
-            start_tc = tl.GetStartTimecode()
-            fps = self.get_timeline_fps()
-            curr_frames = self.timecode_to_frames(tc, fps)
-            start_frames = self.timecode_to_frames(start_tc, fps)
+            curr_frames = self.get_playhead_absolute_frame(tl)
+            start_frames = self.get_timeline_start_frame(tl)
             return max(0, curr_frames - start_frames)
         except Exception:
             return 0
@@ -187,18 +235,18 @@ class ResolveBridge:
         if not tl:
             return False
         try:
-            start_tc = tl.GetStartTimecode()
+            start_tc = str(tl.GetStartTimecode() or "")
             fps = self.get_timeline_fps()
-            start_frames = self.timecode_to_frames(start_tc, fps)
+            start_frames = self.get_timeline_start_frame(tl)
             target_frames = start_frames + frame_offset
-            target_tc = self.frames_to_timecode(target_frames, fps)
+            target_tc = self.frames_to_timecode(target_frames, fps, drop_frame=(";" in start_tc))
             return tl.SetCurrentTimecode(target_tc)
         except Exception:
             return False
 
     def get_in_out_range(self):
         """
-        Returns (in_frame, out_frame) relative to timeline start if set, else None.
+        Returns (in_frame, out_frame) as reported by Resolve GetMarkInOut, else None.
         """
         tl = self.get_current_timeline()
         if not tl:
@@ -213,6 +261,30 @@ class ResolveBridge:
         except Exception:
             pass
         return None
+
+    def get_in_out_absolute_range(self, tl=None):
+        """Return (in_abs, out_abs) shifted by timeline start frame when Resolve returns 0-based marks."""
+        tl = tl or self.get_current_timeline()
+        if not tl:
+            return None
+        raw = self.get_in_out_range()
+        if not raw or raw[1] <= raw[0]:
+            return None
+        in_f, out_f = int(raw[0]), int(raw[1])
+        start_f = self.get_timeline_start_frame(tl)
+        if start_f > 0 and in_f < start_f:
+            return (in_f + start_f, out_f + start_f)
+        return (in_f, out_f)
+
+    @staticmethod
+    def _frame_matches_item(frame_rel, frame_abs, item):
+        st, en = item.GetStart(), item.GetEnd()
+        return (st <= frame_abs <= en) or (st <= frame_rel <= en)
+
+    @staticmethod
+    def _range_intersects_item(in_rel, out_rel, in_abs, out_abs, item):
+        st, en = item.GetStart(), item.GetEnd()
+        return (st <= out_abs and en >= in_abs) or (st <= out_rel and en >= in_rel)
 
     def get_selected_video_items(self):
         """Return list of selected TimelineItem objects in the active timeline."""
@@ -259,15 +331,17 @@ class ResolveBridge:
 
         clean_mode = str(mode).lower().strip()
 
-        # 1. In/Out Range mode: strictly within marked in/out
+        # 1. In/Out Range mode: strictly within marked in/out (supports both 0-based and 01:00:00:00 timelines)
         if clean_mode in ("inout", "in_out"):
-            in_out = self.get_in_out_range()
-            if in_out and in_out[1] > in_out[0]:
-                in_f, out_f = in_out
+            in_out_rel = self.get_in_out_range()
+            in_out_abs = self.get_in_out_absolute_range(tl)
+            if in_out_rel and in_out_rel[1] > in_out_rel[0]:
+                in_r, out_r = in_out_rel
+                in_a, out_a = in_out_abs or in_out_rel
                 matching = []
                 for track_idx in range(1, tl.GetTrackCount("video") + 1):
                     for item in tl.GetItemListInTrack("video", track_idx):
-                        if item.GetStart() <= out_f and item.GetEnd() >= in_f:
+                        if self._range_intersects_item(in_r, out_r, in_a, out_a, item):
                             if not text_only or self.is_text_plus_item(item):
                                 matching.append(item)
                 return matching
@@ -293,10 +367,11 @@ class ResolveBridge:
 
         # 4. Playhead mode: strictly title under current playhead on topmost track
         # Never let off-playhead selected clips hijack playhead mode
-        playhead = self.get_playhead_frame()
+        playhead_rel = self.get_playhead_frame()
+        playhead_abs = self.get_playhead_absolute_frame(tl)
         for track_idx in range(tl.GetTrackCount("video"), 0, -1):
             for item in tl.GetItemListInTrack("video", track_idx):
-                if item.GetStart() <= playhead <= item.GetEnd():
+                if self._frame_matches_item(playhead_rel, playhead_abs, item):
                     if not text_only or self.is_text_plus_item(item):
                         return [item]
 
@@ -452,10 +527,11 @@ class ResolveBridge:
                 return item
         return None
 
-    def insert_text_plus_title(self, start_frame=None, end_frame=None, snap_to_footage=False):
+    def insert_text_plus_title(self, start_frame=None, end_frame=None, snap_to_footage=False, target_track=None):
         """
         Insert a Text+ Fusion Title into the active timeline with collision avoidance.
         If snap_to_footage is True, snaps duration to the underlying Track 1 clip.
+        If target_track is provided, respects that dedicated track instead of re-routing.
         """
         tl = self.get_current_timeline()
         if not tl:
@@ -465,26 +541,32 @@ class ResolveBridge:
                 self.resolve.OpenPage("edit")
 
             fps = self.get_timeline_fps() or 30.0
-            playhead = self.get_playhead_frame()
+            playhead_rel = self.get_playhead_frame()
+            playhead_abs = self.get_playhead_absolute_frame(tl)
 
             from core.timeline_intelligence import TimelineIntelligence
 
             if snap_to_footage:
-                snapped = TimelineIntelligence.detect_magnetic_snap_bounds(tl, playhead)
+                snapped = TimelineIntelligence.detect_magnetic_snap_bounds(tl, playhead_abs)
+                if not snapped and playhead_rel != playhead_abs:
+                    snapped = TimelineIntelligence.detect_magnetic_snap_bounds(tl, playhead_rel)
                 if snapped:
                     start_frame, end_frame = snapped
 
             if start_frame is None or end_frame is None:
-                start_frame = playhead
+                start_frame = playhead_abs if playhead_abs > 0 else playhead_rel
                 end_frame = start_frame + int(round(3.0 * fps))
 
-            # Smart track target to ensure track exists and avoid collision (Never touch Track 1 footage)
-            target_track = TimelineIntelligence.find_best_title_track(tl, start_frame, end_frame)
-            if target_track < 2:
-                target_track = 2
+            # Smart track target unless caller explicitly pinned a dedicated track (e.g. AutoGenerator)
+            if target_track is not None:
+                resolved_track = max(2, int(target_track))
+            else:
+                resolved_track = TimelineIntelligence.find_best_title_track(tl, start_frame, end_frame)
+                if resolved_track < 2:
+                    resolved_track = 2
 
             curr_tracks = tl.GetTrackCount("video") if hasattr(tl, "GetTrackCount") else 1
-            while curr_tracks < target_track and hasattr(tl, "AddTrack"):
+            while curr_tracks < resolved_track and hasattr(tl, "AddTrack"):
                 tl.AddTrack("video")
                 curr_tracks = tl.GetTrackCount("video")
 
@@ -496,11 +578,11 @@ class ResolveBridge:
                 if item:
                     track_info = item.GetTrackTypeAndIndex() if hasattr(item, "GetTrackTypeAndIndex") else None
                     actual_track = track_info[1] if track_info and len(track_info) > 1 else None
-                    if actual_track != target_track and hasattr(tl, "MoveItems"):
+                    if actual_track != resolved_track and hasattr(tl, "MoveItems"):
                         try:
-                            tl.MoveItems([item], {"trackIndex": int(target_track), "startFrame": float(start_frame)})
+                            tl.MoveItems([item], {"trackIndex": int(resolved_track), "startFrame": float(start_frame)})
                         except Exception as move_err:
-                            print(f"[ResolveAPI] Note on moving item to Track V{target_track}: {move_err}")
+                            print(f"[ResolveAPI] Note on moving item to Track V{resolved_track}: {move_err}")
             except Exception as insert_err:
                 print(f"[ResolveAPI] Insert error: {insert_err}")
                 item = None
@@ -758,26 +840,52 @@ class ResolveBridge:
     @staticmethod
     def timecode_to_frames(timecode_str, fps=30.0):
         try:
+            raw = str(timecode_str or "").strip()
+            is_drop = ";" in raw
             fps_val = float(fps) if fps else 30.0
-            parts = [int(p) for p in str(timecode_str).replace(";", ":").split(":")]
+            nominal = int(round(fps_val))
+            parts = [int(p) for p in raw.replace(";", ":").split(":")]
             if len(parts) == 4:
                 h, m, s, f = parts
+                if is_drop and nominal in (30, 60):
+                    drop_frames = 2 if nominal == 30 else 4
+                    total_minutes = 60 * h + m
+                    total_non_drop = (h * 3600 + m * 60 + s) * nominal + f
+                    dropped = drop_frames * (total_minutes - (total_minutes // 10))
+                    return max(0, total_non_drop - dropped)
                 total_sec = h * 3600 + m * 60 + s
-                return int(round(total_sec * round(fps_val))) + f
+                return total_sec * nominal + f
             elif len(parts) == 3:
                 h, m, s = parts
                 total_sec = h * 3600 + m * 60 + s
-                return int(round(total_sec * round(fps_val)))
+                return total_sec * nominal
         except Exception:
             pass
         return 0
 
     @staticmethod
-    def frames_to_timecode(total_frames, fps=30.0):
+    def frames_to_timecode(total_frames, fps=30.0, drop_frame=False):
         try:
             total_frames = max(0, int(total_frames))
-            f = int(total_frames % round(fps))
-            total_seconds = int(total_frames // round(fps))
+            nominal = max(1, int(round(float(fps) if fps else 30.0)))
+            if drop_frame and nominal in (30, 60):
+                drop = 2 if nominal == 30 else 4
+                frames_per_10min = nominal * 600 - drop * 9
+                frames_per_min = nominal * 60 - drop
+                d = total_frames // frames_per_10min
+                m_rem = total_frames % frames_per_10min
+                if m_rem >= drop:
+                    adjusted = total_frames + drop * 9 * d + drop * ((m_rem - drop) // frames_per_min)
+                else:
+                    adjusted = total_frames + drop * 9 * d
+                f = adjusted % nominal
+                total_seconds = adjusted // nominal
+                s = total_seconds % 60
+                m = (total_seconds // 60) % 60
+                h = total_seconds // 3600
+                return f"{h:02d}:{m:02d}:{s:02d};{f:02d}"
+            f = int(total_frames % nominal)
+            total_seconds = int(total_frames // nominal)
             s = total_seconds % 60
             m = (total_seconds // 60) % 60
             h = total_seconds // 3600

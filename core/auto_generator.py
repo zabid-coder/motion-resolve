@@ -115,7 +115,11 @@ class AutoGenerator:
                     if end_frame <= start_frame:
                         end_frame = start_frame + 30
 
-                    item = self.bridge.insert_text_plus_title(start_frame=start_frame, end_frame=end_frame)
+                    item = self.bridge.insert_text_plus_title(
+                        start_frame=start_frame,
+                        end_frame=end_frame,
+                        target_track=target_track_idx,
+                    )
                     if not item:
                         tl.SetMarkInOut(start_frame, end_frame)
                         item = tl.InsertFusionTitleIntoTimeline("Text+")
@@ -239,15 +243,28 @@ class AutoGenerator:
                 progress_callback(0, 0, "No subtitles found on subtitle track.")
             return []
 
-        # Filter by In/Out range if requested and marked
+        # Filter by In/Out range if requested and marked (handles both 0-based and 01:00:00:00 timelines)
         if filter_in_out:
-            in_out = self.bridge.get_in_out_range()
-            if in_out and in_out[1] > in_out[0]:
-                in_f, out_f = in_out
-                raw_cues = [c for c in raw_cues if c.end_frame >= in_f and c.start_frame <= out_f]
+            in_out_rel = self.bridge.get_in_out_range()
+            in_out_abs = (
+                self.bridge.get_in_out_absolute_range(tl)
+                if hasattr(self.bridge, "get_in_out_absolute_range")
+                else in_out_rel
+            )
+            if in_out_rel and in_out_rel[1] > in_out_rel[0]:
+                in_r, out_r = in_out_rel
+                if isinstance(in_out_abs, (tuple, list)) and len(in_out_abs) == 2:
+                    in_a, out_a = in_out_abs
+                else:
+                    in_a, out_a = in_r, out_r
+                raw_cues = [
+                    c for c in raw_cues
+                    if (c.end_frame >= in_a and c.start_frame <= out_a)
+                    or (c.end_frame >= in_r and c.start_frame <= out_r)
+                ]
                 if not raw_cues:
                     if progress_callback:
-                        progress_callback(0, 0, f"No subtitles found within In/Out marks ({in_f}-{out_f}).")
+                        progress_callback(0, 0, f"No subtitles found within In/Out marks ({in_a}-{out_a}).")
                     return []
             else:
                 if progress_callback:
