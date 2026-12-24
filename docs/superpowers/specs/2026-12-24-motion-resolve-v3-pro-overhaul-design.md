@@ -158,6 +158,28 @@ All UI dialogs (`About`), CLI smoke tests (`main.py --smoke-test`), installer ba
 
 ---
 
+### 2.6 After Effects-Grade Art Direction Overhaul (Individual Templates, Presets, Motion, Color & Typography)
+
+Audit of `docs/qa/contact-sheet-presets.jpg` and `docs/qa/contact-sheet-templates.jpg` revealed why the existing 73 templates and 45 presets felt generic ("AI slop"): microscopic lower-thirds floating in black voids, flat grey boxes, crushed zero-tracking presets (`CUTONTHE`, `MAKETHECUT`), nearly invisible dim luxury presets, duplicate plain white/yellow clones, and identical single-line slide animations.
+
+**`v3.0.0` elevates both the rendering engine and every individual asset to true After Effects broadcast/agency quality:**
+
+1. **Template Renderer & Compiler Visual Primitives (`core/templates/scene.py`, `core/templates/fusion_compiler.py`, `ui_qt/widgets/template_canvas_area.py`, `core/templates/theme_tokens.py`):**
+   - **2-Stop Gradient Shapes (`gradient_end` + `gradient_angle`):** Compiles to native Fusion `Background` (`Type = "Horizontal"` / `"Vertical"` with dual corner colors) and draws identically via `QLinearGradient` in the PyQt preview.
+   - **Optical Bloom (`soft_glow: {gain, size, threshold}`):** Compiles to a native Fusion `SoftGlow` node in `fusion_compiler.py` (with graceful mock fallback) and matches with a crisp soft aura pass in `template_canvas_area.py`.
+   - **Broadcast Glass Borders (`border_color`, `border_width`):** Crisp hairline glass strokes on shapes in both Fusion (`RectangleMask` border overlay) and PyQt preview.
+   - **Curated Studio Theme Palettes:** Add `swiss_vermilion` (`#0B0C10` / `#F4EFE6` / `#E8402C`), `a24_cinema` (`#0E0D0C` / `#F5EFE4` / `#D4A359`), `vox_editorial` (`#121210` / `#FFFDF7` / `#F2C94C`), and `dhaka_heritage` (`#140F0D` / `#FAF3E6` / `#D95338` + `Hind Siliguri`) to `GLOBAL_THEMES`.
+2. **Individual Art Direction of All 45 Presets (`data/styles/*.json` + `scripts/upgrade_presets_ae.py`):**
+   - Eliminate all squished kerning (`character_spacing >= 0.98` everywhere), restore high-luminance legibility on every luxury/HUD preset, and equip all 5 gradient presets with vibrant multi-stop `gradient_overlay` palettes.
+   - Give every preset a distinct typography pairing using cross-platform bundled OFL fonts (`Syne`, `Barlow`, `Playfair Display`, `DM Serif Display`, `JetBrains Mono`, `Pinyon Script`, `Hind Siliguri`, `Noto Sans Bengali`), tailored color harmony, grounded shadows/glows, and authentic motion entrance/exit physics.
+   - Elevate all 5 Bengali presets to flagship Bangladeshi documentary & creator art direction (`Hind Siliguri Bold` / `Noto Sans Bengali Bold`, conjunct-safe motion, generous line-height).
+3. **Individual Art Direction of All 73 Templates (`data/templates/**/*.json` + `scripts/build_signature_pack.py` + `scripts/build_trend_pack.py` + `scripts/overhaul_ae_templates.py`):**
+   - Upgrade all 19 Signature + Trend 2026 templates individually with confident broadcast scale (`+35–60%` on previously tiny lower-thirds/locators/tags), multi-plane visual depth (gradient glass plates, crisp 1px borders, optical `soft_glow` accents, subtle ghost backdrop typography), and layered After Effects choreography (accent bar draw → plate wipe → clip-masked headline rise → blur-tracked eyebrow → subtle hold breathe → staggered reverse exit).
+   - Art-direct all 54 category templates across `agency`, `cinematic`, `documentary`, `editorial`, `kinetic`, `minimal`, `podcast`, `saas`, and `social` so every category has cohesive cinema/agency color systems, bundled cross-platform typography pairings, readable screen presence, and non-repetitive motion design.
+   - Regenerate fresh visual QA contact sheets (`docs/qa/contact-sheet-presets.jpg`, `docs/qa/contact-sheet-templates.jpg`) and inspect them visually before release.
+
+---
+
 ## 3. Verification Strategy
 
 1. **Automated Unit & Regression Tests (`pytest -q tests`):**
