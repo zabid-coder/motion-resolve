@@ -49,13 +49,26 @@
       "props": {
         "text": "param:topic",
         "size": 0.07,
-        "font": "Avenir Next",
+        "font": "Barlow",
         "font_bn": "token:font_heading_bn",
         "role": "headline",
         "character_spacing": 1.0,
         "alignment": "center",
         "text_width": 0.76,
-        "clip": true
+        "clip": true,
+        "soft_glow": {
+          "gain": 0.28,
+          "size": 10.0,
+          "threshold": 0.45
+        },
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {
@@ -131,12 +144,20 @@
       "props": {
         "text": "param:badge_label",
         "size": 0.038,
-        "font": "Menlo",
+        "font": "JetBrains Mono",
         "font_bn": "token:font_heading_bn",
         "role": "eyebrow",
         "character_spacing": 1.08,
         "alignment": "center",
-        "text_width": 0.64
+        "text_width": 0.64,
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {

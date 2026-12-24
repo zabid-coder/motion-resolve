@@ -45,7 +45,7 @@ class TestProTemplateDesigns(unittest.TestCase):
                 if layer.type == LayerType.TEXT:
                     font = layer.typography.font_family
                     self.assertTrue(
-                        any(f in font for f in ["Didot", "Bodoni", "Avenir", "token:font_heading", "token:font_body", "Pinyon Script", "Cormorant", "Baskerville"]),
+                        any(f in font for f in ["Didot", "Bodoni", "Avenir", "Barlow", "Playfair Display", "DM Serif Display", "Syne", "token:font_heading", "token:font_body", "Pinyon Script", "Cormorant", "Baskerville"]),
                         f"Minimal template '{t.id}' layer '{layer.id}' should use luxury editorial font, got: {font}"
                     )
 

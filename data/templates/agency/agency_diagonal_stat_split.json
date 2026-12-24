@@ -163,7 +163,7 @@
       "name": "Category Tag",
       "props": {
         "text": "param:case_study",
-        "font": "Menlo",
+        "font": "JetBrains Mono",
         "size": 0.027,
         "weight": "Bold",
         "color": "param:accent_color",
@@ -177,6 +177,14 @@
         "text_width": 0.34,
         "stagger": {
           "delay": 0.9
+        },
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
         }
       },
       "motion_tracks": [
@@ -252,9 +260,9 @@
       "name": "Hero Stat Number",
       "props": {
         "text": "param:metric_val",
-        "font": "Avenir Next",
+        "font": "Barlow",
         "size": 0.082,
-        "weight": "Demi",
+        "weight": "Bold",
         "color": "token:text_primary",
         "alignment": "left",
         "center_x": "param:pos_x",
@@ -264,7 +272,20 @@
         "font_bn": "token:font_heading_bn",
         "role": "headline",
         "character_spacing": 0.99,
-        "count": true
+        "count": true,
+        "soft_glow": {
+          "gain": 0.26,
+          "size": 9.0,
+          "threshold": 0.48
+        },
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {
@@ -323,9 +344,9 @@
       "name": "Metric Description",
       "props": {
         "text": "param:metric_label",
-        "font": "Avenir",
+        "font": "Barlow",
         "size": 0.028,
-        "weight": "Medium",
+        "weight": "Regular",
         "color": "token:text_secondary",
         "alignment": "left",
         "center_x": "param:pos_x",
@@ -334,7 +355,15 @@
         "text_width": 0.42,
         "font_bn": "token:font_body_bn",
         "role": "body",
-        "character_spacing": 1.0
+        "character_spacing": 1.0,
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {

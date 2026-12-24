@@ -4,24 +4,24 @@
   "name": "Noir Cinema Gold",
   "category": "Cinematic",
   "text": "CHAPTER ONE",
-  "font": "Baskerville",
-  "style": "Regular",
-  "size": 0.058,
-  "character_spacing": 1.6,
+  "font": "Playfair Display",
+  "style": "Bold",
+  "size": 0.072,
+  "character_spacing": 1.28,
   "line_spacing": 0.0,
   "center_x": 0.5,
   "center_y": 0.34,
   "alignment": "center",
   "color": [
-    0.91,
-    0.863,
-    0.753,
+    0.96,
+    0.87,
+    0.64,
     1.0
   ],
   "accent_color": [
-    0.792,
-    0.651,
-    0.29,
+    1.0,
+    0.94,
+    0.78,
     1.0
   ],
   "use_2color": false,
@@ -31,16 +31,19 @@
     0.0,
     0.0,
     0.0,
-    0.851
+    0.85
   ],
-  "shadow_softness": 0.07,
+  "shadow_softness": 0.04,
   "shadow_offset": [
     0.0,
     0.0
   ],
   "box_enabled": false,
-  "glow_enabled": false,
+  "glow_enabled": true,
   "animation_in": "fade_in_slow",
-  "animation_out": "fade",
-  "description": "Letterpress noir title with extreme tracking and filmic falloff — prestige documentary opener."
+  "animation_out": "blur_out",
+  "description": "Letterpress noir title with extreme tracking and filmic falloff — prestige documentary opener.",
+  "hero_font": "Playfair Display",
+  "hero_style": "Bold",
+  "glow_amount": 0.3
 }

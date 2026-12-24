@@ -103,7 +103,22 @@
           0.65
         ],
         "border_width": 1.2,
-        "origin": "left"
+        "origin": "left",
+        "gradient": [
+          [
+            0.06,
+            0.065,
+            0.08,
+            0.94
+          ],
+          [
+            0.11,
+            0.1,
+            0.12,
+            0.94
+          ]
+        ],
+        "gradient_dir": "vertical"
       },
       "motion_tracks": [
         {
@@ -178,7 +193,7 @@
       "name": "Kicker Eyebrow",
       "props": {
         "text": "param:kicker",
-        "font": "Menlo",
+        "font": "JetBrains Mono",
         "size": 0.038,
         "weight": "Bold",
         "color": "param:accent_color",
@@ -189,7 +204,15 @@
         "offset_y": 0.09,
         "font_bn": "token:font_heading_bn",
         "role": "eyebrow",
-        "text_width": 0.64
+        "text_width": 0.64,
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {
@@ -264,7 +287,7 @@
       "name": "Card Headline",
       "props": {
         "text": "param:headline",
-        "font": "Avenir Next",
+        "font": "Barlow",
         "size": 0.054,
         "weight": "Bold",
         "color": "token:text_primary",
@@ -275,7 +298,20 @@
         "text_width": 0.46,
         "font_bn": "token:font_heading_bn",
         "role": "headline",
-        "character_spacing": 1.0
+        "character_spacing": 1.0,
+        "soft_glow": {
+          "gain": 0.26,
+          "size": 9.0,
+          "threshold": 0.48
+        },
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {
@@ -350,7 +386,7 @@
       "name": "Card Subtitle",
       "props": {
         "text": "param:subline",
-        "font": "Avenir",
+        "font": "Barlow",
         "size": 0.036,
         "weight": "Regular",
         "color": "token:text_secondary",
@@ -361,7 +397,15 @@
         "text_width": 0.46,
         "font_bn": "token:font_body_bn",
         "role": "body",
-        "character_spacing": 1.0
+        "character_spacing": 1.0,
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {

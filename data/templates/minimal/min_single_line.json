@@ -40,7 +40,7 @@
       "name": "Text",
       "props": {
         "text": "param:text",
-        "font": "Avenir Next",
+        "font": "Barlow",
         "size": 0.08,
         "weight": "Regular",
         "color": [
@@ -56,6 +56,19 @@
         "text_width": 0.76,
         "stagger": {
           "delay": 1.3
+        },
+        "soft_glow": {
+          "gain": 0.18,
+          "size": 9.0,
+          "threshold": 0.58
+        },
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
         }
       },
       "motion_tracks": [

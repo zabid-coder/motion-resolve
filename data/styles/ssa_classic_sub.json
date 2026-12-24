@@ -4,43 +4,50 @@
   "category": "Clean Subtitles",
   "tier": "free",
   "text": "Classic Dialogue Subtitle",
-  "font": "Trebuchet MS",
+  "font": "Barlow",
   "style": "Regular",
-  "size": 0.062,
-  "character_spacing": 1.02,
+  "size": 0.066,
+  "character_spacing": 1.03,
   "line_spacing": 0.0,
   "center_x": 0.5,
   "center_y": 0.18,
   "color": [
+    0.98,
     0.96,
-    0.92,
-    0.84,
-    1
+    0.9,
+    1.0
   ],
   "stroke_enabled": true,
   "stroke_color": [
-    0.08,
-    0.07,
-    0.06,
-    0.78
+    0.04,
+    0.04,
+    0.05,
+    0.95
   ],
-  "stroke_thickness": 0.016,
+  "stroke_thickness": 0.036,
   "shadow_enabled": true,
   "shadow_color": [
-    0.04,
-    0.04,
-    0.03,
-    0.42
+    0.0,
+    0.0,
+    0.0,
+    0.88
   ],
-  "shadow_softness": 0.04,
+  "shadow_softness": 0.025,
   "shadow_offset": [
     0.003,
     -0.004
   ],
   "box_enabled": false,
-  "animation_in": "fade",
-  "animation_out": "fade",
-  "hero_font": "Avenir Next Condensed",
+  "animation_in": "fade_in_slow",
+  "animation_out": "fade_out",
+  "hero_font": "Barlow",
   "hero_style": "Bold",
-  "hero_size_multiplier": 1.0
+  "hero_size_multiplier": 1.0,
+  "accent_color": [
+    0.98,
+    0.85,
+    0.35,
+    1.0
+  ],
+  "use_2color": false
 }

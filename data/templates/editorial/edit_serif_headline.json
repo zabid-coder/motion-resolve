@@ -60,7 +60,7 @@
       "name": "Category Tag",
       "props": {
         "text": "param:tag",
-        "font": "Menlo",
+        "font": "JetBrains Mono",
         "font_bn": "token:font_body_bn",
         "size": 0.026,
         "weight": "Bold",
@@ -71,6 +71,14 @@
         "text_width": 0.64,
         "stagger": {
           "delay": 1.3
+        },
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
         }
       },
       "motion_tracks": [
@@ -146,7 +154,7 @@
       "name": "Headline Line 1",
       "props": {
         "text": "param:line1",
-        "font": "Baskerville",
+        "font": "Playfair Display",
         "font_bn": "token:font_heading_bn",
         "size": 0.078,
         "weight": "Bold",
@@ -154,7 +162,20 @@
         "role": "headline",
         "character_spacing": 1.0,
         "alignment": "left",
-        "text_width": 0.76
+        "text_width": 0.76,
+        "soft_glow": {
+          "gain": 0.22,
+          "size": 10.0,
+          "threshold": 0.52
+        },
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {
@@ -197,7 +218,7 @@
       "name": "Headline Line 2",
       "props": {
         "text": "param:line2",
-        "font": "Baskerville",
+        "font": "Playfair Display",
         "font_bn": "token:font_heading_bn",
         "size": 0.078,
         "weight": "Bold",
@@ -205,7 +226,15 @@
         "role": "headline",
         "character_spacing": 1.0,
         "alignment": "center",
-        "text_width": 0.76
+        "text_width": 0.76,
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {

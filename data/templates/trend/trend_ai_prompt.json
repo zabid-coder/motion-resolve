@@ -78,8 +78,8 @@
       "type": "shape_pill",
       "name": "Prompt Bar",
       "props": {
-        "width": 0.56,
-        "height": 0.1,
+        "width": 0.812,
+        "height": 0.145,
         "color": [
           0.09,
           0.09,
@@ -94,7 +94,22 @@
         ],
         "border_width": 1.5,
         "center_x": "param:pos_x",
-        "center_y": "param:pos_y"
+        "center_y": "param:pos_y",
+        "gradient": [
+          [
+            0.065,
+            0.07,
+            0.095,
+            0.94
+          ],
+          [
+            0.1,
+            0.09,
+            0.14,
+            0.94
+          ]
+        ],
+        "gradient_dir": "vertical"
       },
       "motion_tracks": [
         {
@@ -185,12 +200,12 @@
       "name": "Prompt",
       "props": {
         "text": "param:prompt",
-        "font": "Inter",
-        "weight": "Medium",
-        "size": 0.025,
+        "font": "Barlow",
+        "weight": "Regular",
+        "size": 0.044,
         "alignment": "left",
         "center_x": "param:pos_x",
-        "offset_x": -0.25,
+        "offset_x": -0.305,
         "center_y": "param:pos_y",
         "color": [
           0.98,
@@ -201,7 +216,12 @@
         "shadow": {
           "off": true
         },
-        "font_bn": "Hind Siliguri"
+        "font_bn": "Hind Siliguri",
+        "soft_glow": {
+          "gain": 0.34,
+          "size": 11.0,
+          "threshold": 0.4
+        }
       },
       "motion_tracks": [
         {
@@ -259,11 +279,11 @@
       "type": "shape_pill",
       "name": "Send Button",
       "props": {
-        "width": 0.034,
-        "height": 0.0604,
+        "width": 0.0493,
+        "height": 0.0876,
         "color": "param:accent_color",
         "center_x": "param:pos_x",
-        "offset_x": 0.245,
+        "offset_x": 0.3553,
         "center_y": "param:pos_y"
       },
       "motion_tracks": [
@@ -323,12 +343,12 @@
       "name": "Send Arrow",
       "props": {
         "text": "param:send_icon",
-        "font": "Inter",
+        "font": "Barlow",
         "weight": "Bold",
-        "size": 0.024,
+        "size": 0.0422,
         "alignment": "center",
         "center_x": "param:pos_x",
-        "offset_x": 0.245,
+        "offset_x": 0.2989,
         "center_y": "param:pos_y",
         "color": [
           1,

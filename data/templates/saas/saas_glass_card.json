@@ -61,7 +61,22 @@
           0.34,
           0.65
         ],
-        "border_width": 1.2
+        "border_width": 1.2,
+        "gradient": [
+          [
+            0.05,
+            0.07,
+            0.1,
+            0.94
+          ],
+          [
+            0.08,
+            0.11,
+            0.16,
+            0.94
+          ]
+        ],
+        "gradient_dir": "vertical"
       },
       "motion_tracks": [
         {
@@ -153,8 +168,8 @@
       "props": {
         "text": "param:card_title",
         "size": 0.073,
-        "font": "Avenir Next",
-        "weight": "Demi",
+        "font": "Barlow",
+        "weight": "Bold",
         "alignment": "center",
         "text_width": 0.68,
         "center_x": 0.5,
@@ -165,6 +180,19 @@
         "character_spacing": 1.0,
         "stagger": {
           "delay": 0.9
+        },
+        "soft_glow": {
+          "gain": 0.32,
+          "size": 11.0,
+          "threshold": 0.42
+        },
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
         }
       },
       "motion_tracks": [
@@ -241,7 +269,7 @@
       "props": {
         "text": "param:card_desc",
         "size": 0.038,
-        "font": "Avenir",
+        "font": "Barlow",
         "weight": "Regular",
         "alignment": "center",
         "text_width": 0.64,
@@ -250,7 +278,15 @@
         "color": "token:text_secondary",
         "font_bn": "token:font_body_bn",
         "role": "body",
-        "character_spacing": 1.0
+        "character_spacing": 1.0,
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {

@@ -29,10 +29,14 @@ def layer_opacity(comp, merge_name, frame):
         t = comp.tools.get(tname)
         fol = t.modifiers.get("StyledText") if t is not None else None
         if fol is not None and getattr(fol, "regid", "") == "StyledTextFollower":
-            if m.connections.get("Foreground") and m.connections["Foreground"].GetTool().connections.get("Input"):
-                src = m.connections["Foreground"].GetTool().connections["Input"].GetTool()
-                if src is t:
+            node = m.connections.get("Foreground").GetTool() if m.connections.get("Foreground") else None
+            hops = 0
+            while node is not None and hops < 5:
+                if node is t:
                     return fol.GetInput("Opacity1", frame) * m.GetInput("Blend", frame)
+                inp = node.connections.get("Input")
+                node = inp.GetTool() if inp else None
+                hops += 1
     return m.GetInput("Blend", frame)
 
 

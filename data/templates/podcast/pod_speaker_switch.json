@@ -49,12 +49,25 @@
       "props": {
         "text": "param:speaker_name",
         "size": 0.072,
-        "font": "Avenir Next",
+        "font": "Barlow",
         "font_bn": "token:font_heading_bn",
         "role": "headline",
         "character_spacing": 1.0,
         "alignment": "center",
-        "text_width": 0.76
+        "text_width": 0.76,
+        "soft_glow": {
+          "gain": 0.28,
+          "size": 10.0,
+          "threshold": 0.45
+        },
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {
@@ -130,12 +143,20 @@
       "props": {
         "text": "param:topic_label",
         "size": 0.042,
-        "font": "Menlo",
+        "font": "JetBrains Mono",
         "font_bn": "token:font_heading_bn",
         "role": "eyebrow",
         "character_spacing": 1.08,
         "alignment": "center",
-        "text_width": 0.64
+        "text_width": 0.64,
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {

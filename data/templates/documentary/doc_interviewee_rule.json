@@ -139,7 +139,7 @@
       "name": "Speaker Name",
       "props": {
         "text": "param:name",
-        "font": "Avenir Next",
+        "font": "Barlow",
         "font_bn": "token:font_heading_bn",
         "size": 0.048,
         "weight": "Bold",
@@ -150,7 +150,20 @@
         "center_y": "param:pos_y",
         "offset_y": 0.024,
         "role": "headline",
-        "text_width": 0.76
+        "text_width": 0.76,
+        "soft_glow": {
+          "gain": 0.2,
+          "size": 8.0,
+          "threshold": 0.55
+        },
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {
@@ -225,7 +238,7 @@
       "name": "Speaker Role",
       "props": {
         "text": "param:role",
-        "font": "Avenir",
+        "font": "Barlow",
         "font_bn": "token:font_body_bn",
         "size": 0.03,
         "weight": "Regular",
@@ -236,7 +249,15 @@
         "center_y": "param:pos_y",
         "offset_y": -0.024,
         "role": "body",
-        "text_width": 0.76
+        "text_width": 0.76,
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {

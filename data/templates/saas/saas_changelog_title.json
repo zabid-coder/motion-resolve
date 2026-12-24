@@ -59,7 +59,22 @@
           0.65
         ],
         "border_width": 1.2,
-        "origin": "left"
+        "origin": "left",
+        "gradient": [
+          [
+            0.05,
+            0.07,
+            0.1,
+            0.94
+          ],
+          [
+            0.08,
+            0.11,
+            0.16,
+            0.94
+          ]
+        ],
+        "gradient_dir": "vertical"
       },
       "motion_tracks": [
         {
@@ -134,7 +149,7 @@
       "name": "Feature",
       "props": {
         "text": "param:feature",
-        "font": "Avenir Next",
+        "font": "Barlow",
         "size": 0.068,
         "weight": "Bold",
         "color": "token:text_primary",
@@ -145,6 +160,19 @@
         "alignment": "center",
         "stagger": {
           "delay": 1.3
+        },
+        "soft_glow": {
+          "gain": 0.32,
+          "size": 11.0,
+          "threshold": 0.42
+        },
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
         }
       },
       "motion_tracks": [
@@ -220,15 +248,23 @@
       "name": "Version",
       "props": {
         "text": "param:version",
-        "font": "Avenir Next",
+        "font": "Barlow",
         "size": 0.03,
-        "weight": "Medium",
+        "weight": "Regular",
         "color": "token:accent",
         "character_spacing": 1.06,
         "text_width": 0.64,
         "font_bn": "token:font_heading_bn",
         "role": "headline",
-        "alignment": "center"
+        "alignment": "center",
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {

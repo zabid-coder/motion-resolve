@@ -42,7 +42,7 @@
       "props": {
         "text": "param:word",
         "size": 0.09,
-        "font": "Avenir Next Condensed",
+        "font": "Barlow",
         "weight": "Bold",
         "font_bn": "token:font_heading_bn",
         "role": "headline",
@@ -51,6 +51,19 @@
         "text_width": 0.76,
         "stagger": {
           "delay": 1.0
+        },
+        "soft_glow": {
+          "gain": 0.38,
+          "size": 12.0,
+          "threshold": 0.38
+        },
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
         }
       },
       "motion_tracks": [

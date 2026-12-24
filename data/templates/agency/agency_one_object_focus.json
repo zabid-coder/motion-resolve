@@ -73,9 +73,9 @@
       "name": "Top Sans Eyebrow",
       "props": {
         "text": "param:top_label",
-        "font": "Menlo",
+        "font": "JetBrains Mono",
         "size": 0.027,
-        "weight": "Medium",
+        "weight": "Regular",
         "color": "token:accent",
         "character_spacing": 1.12,
         "alignment": "center",
@@ -84,7 +84,15 @@
         "offset_y": 0.075,
         "font_bn": "token:font_heading_bn",
         "role": "headline",
-        "text_width": 0.76
+        "text_width": 0.76,
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {
@@ -205,6 +213,19 @@
         "text_width": 0.76,
         "stagger": {
           "delay": 0.8
+        },
+        "soft_glow": {
+          "gain": 0.26,
+          "size": 9.0,
+          "threshold": 0.48
+        },
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
         }
       },
       "motion_tracks": [
@@ -264,9 +285,9 @@
       "name": "Bottom Body Anchor",
       "props": {
         "text": "param:description",
-        "font": "Avenir",
+        "font": "Barlow",
         "size": 0.03,
-        "weight": "Medium",
+        "weight": "Regular",
         "color": "token:text_secondary",
         "alignment": "center",
         "center_x": 0.5,
@@ -278,6 +299,14 @@
         "text_width": 0.76,
         "stagger": {
           "delay": 0.8
+        },
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
         }
       },
       "motion_tracks": [

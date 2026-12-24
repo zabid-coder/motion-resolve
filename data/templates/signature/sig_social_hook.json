@@ -160,8 +160,8 @@
       "name": "Setup",
       "props": {
         "text": "param:line1",
-        "font": "Montserrat",
-        "weight": "Black",
+        "font": "Syne",
+        "weight": "Bold",
         "size": 0.046,
         "uppercase": true,
         "alignment": "center",
@@ -182,7 +182,12 @@
             -0.004
           ]
         },
-        "font_bn": "Hind Siliguri"
+        "font_bn": "Hind Siliguri",
+        "soft_glow": {
+          "gain": 0.3,
+          "size": 10.0,
+          "threshold": 0.45
+        }
       },
       "motion_tracks": [
         {
@@ -273,8 +278,8 @@
       "name": "Payoff",
       "props": {
         "text": "param:line2",
-        "font": "Montserrat",
-        "weight": "Black",
+        "font": "Syne",
+        "weight": "Bold",
         "size": 0.066,
         "uppercase": true,
         "alignment": "center",

@@ -53,7 +53,7 @@
       "name": "Chapter Numeral",
       "props": {
         "text": "param:chapter",
-        "font": "Menlo",
+        "font": "JetBrains Mono",
         "font_bn": "token:font_body_bn",
         "size": 0.032,
         "weight": "Bold",
@@ -61,7 +61,15 @@
         "role": "eyebrow",
         "character_spacing": 1.08,
         "alignment": "center",
-        "text_width": 0.64
+        "text_width": 0.64,
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {
@@ -213,7 +221,7 @@
       "name": "Chapter Title",
       "props": {
         "text": "param:title",
-        "font": "Menlo",
+        "font": "JetBrains Mono",
         "font_bn": "token:font_heading_bn",
         "size": 0.062,
         "weight": "Bold",
@@ -221,7 +229,20 @@
         "role": "eyebrow",
         "character_spacing": 1.08,
         "alignment": "center",
-        "text_width": 0.64
+        "text_width": 0.64,
+        "soft_glow": {
+          "gain": 0.24,
+          "size": 14.0,
+          "threshold": 0.52
+        },
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {

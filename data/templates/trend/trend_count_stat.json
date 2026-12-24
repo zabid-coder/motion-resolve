@@ -121,7 +121,22 @@
         "border_width": 1.5,
         "center_x": "param:pos_x",
         "center_y": "param:pos_y",
-        "offset_y": -0.01
+        "offset_y": -0.01,
+        "gradient": [
+          [
+            0.065,
+            0.07,
+            0.095,
+            0.94
+          ],
+          [
+            0.1,
+            0.09,
+            0.14,
+            0.94
+          ]
+        ],
+        "gradient_dir": "vertical"
       },
       "motion_tracks": [
         {
@@ -196,8 +211,8 @@
       "name": "Figure",
       "props": {
         "text": "param:figure",
-        "font": "Montserrat",
-        "weight": "ExtraBold",
+        "font": "Syne",
+        "weight": "Bold",
         "size": 0.075,
         "count": true,
         "alignment": "center",
@@ -213,7 +228,12 @@
         "shadow": {
           "off": true
         },
-        "font_bn": "Hind Siliguri"
+        "font_bn": "Hind Siliguri",
+        "soft_glow": {
+          "gain": 0.34,
+          "size": 11.0,
+          "threshold": 0.4
+        }
       },
       "motion_tracks": [
         {
@@ -390,9 +410,9 @@
       "name": "Label",
       "props": {
         "text": "param:label",
-        "font": "Inter",
-        "weight": "Medium",
-        "size": 0.021,
+        "font": "Barlow",
+        "weight": "Regular",
+        "size": 0.022,
         "alignment": "center",
         "center_x": "param:pos_x",
         "center_y": "param:pos_y",
@@ -465,9 +485,9 @@
       "name": "Source",
       "props": {
         "text": "param:source",
-        "font": "Inter",
+        "font": "Barlow",
         "weight": "Regular",
-        "size": 0.0145,
+        "size": 0.022,
         "alignment": "center",
         "center_x": "param:pos_x",
         "center_y": "param:pos_y",

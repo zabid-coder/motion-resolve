@@ -4,18 +4,18 @@
   "category": "Brand / Corporate",
   "tier": "pro",
   "text": "REVENUE +142%",
-  "font": "Menlo",
-  "style": "Regular",
+  "font": "JetBrains Mono",
+  "style": "Bold",
   "size": 0.076,
   "character_spacing": 1.06,
   "line_spacing": 0.0,
   "center_x": 0.5,
   "center_y": 0.28,
   "color": [
-    0.78,
-    0.87,
-    0.78,
-    1
+    0.9,
+    0.98,
+    0.94,
+    1.0
   ],
   "glow_enabled": false,
   "glow_amount": 0.5,
@@ -23,17 +23,17 @@
   "shadow_enabled": true,
   "box_enabled": true,
   "box_color": [
-    0.09,
-    0.16,
-    0.13,
+    0.04,
+    0.11,
+    0.08,
     0.9
   ],
-  "box_extend_x": 0.038,
-  "box_extend_y": 0.022,
-  "box_round": 0.25,
+  "box_extend_x": 0.24,
+  "box_extend_y": 0.14,
+  "box_round": 0.16,
   "box_level": 1,
   "animation_in": "scale_fade",
-  "animation_out": "scale_out",
+  "animation_out": "blur_out",
   "shadow_color": [
     0.02,
     0.06,
@@ -41,13 +41,21 @@
     0.42
   ],
   "shadow_softness": 0.04,
-  "hero_font": "Syne",
+  "hero_font": "JetBrains Mono",
   "hero_style": "Bold",
-  "hero_size_multiplier": 1.12,
+  "hero_size_multiplier": 1.1,
   "shadow_offset": [
     0.003,
     -0.004
   ],
   "count_up": true,
-  "count_duration": 1.2
+  "count_duration": 1.2,
+  "accent_color": [
+    0.16,
+    0.92,
+    0.56,
+    1.0
+  ],
+  "use_2color": true,
+  "main_word": "REVENUE"
 }

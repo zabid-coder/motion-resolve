@@ -4,24 +4,24 @@
   "name": "Gold Leaf Luxury",
   "category": "Cinematic",
   "text": "PRIVATE COLLECTION",
-  "font": "Baskerville",
+  "font": "Playfair Display",
   "style": "Bold",
-  "size": 0.062,
-  "character_spacing": 1.35,
+  "size": 0.076,
+  "character_spacing": 1.24,
   "line_spacing": 0.0,
   "center_x": 0.5,
   "center_y": 0.32,
   "alignment": "center",
   "color": [
-    0.969,
-    0.906,
-    0.753,
+    0.99,
+    0.86,
+    0.52,
     1.0
   ],
   "accent_color": [
-    0.788,
-    0.635,
-    0.294,
+    1.0,
+    0.94,
+    0.72,
     1.0
   ],
   "use_2color": false,
@@ -35,43 +35,45 @@
   "stroke_thickness": 0.008,
   "shadow_enabled": true,
   "shadow_color": [
-    0.078,
-    0.051,
-    0.02,
-    0.8
+    0.0,
+    0.0,
+    0.0,
+    0.85
   ],
-  "shadow_softness": 0.03,
+  "shadow_softness": 0.036,
   "shadow_offset": [
     0.002,
     -0.003
   ],
   "box_enabled": false,
   "glow_enabled": true,
-  "glow_amount": 0.18,
+  "glow_amount": 0.34,
   "gradient_overlay": {
+    "angle": 40,
     "colors": [
       [
-        0.976,
-        0.929,
-        0.784,
+        0.82,
+        0.62,
+        0.24,
         1.0
       ],
       [
-        0.788,
-        0.635,
-        0.294,
+        1.0,
+        0.93,
+        0.68,
         1.0
       ],
       [
-        0.541,
-        0.392,
-        0.125,
+        0.86,
+        0.65,
+        0.28,
         1.0
       ]
-    ],
-    "angle": 90
+    ]
   },
   "animation_in": "char_blur",
   "animation_out": "blur_out",
-  "description": "Pressed gold-leaf serif with wide tracking and warm rim glow — heritage luxury branding."
+  "description": "Pressed gold-leaf serif with wide tracking and warm rim glow — heritage luxury branding.",
+  "hero_font": "Playfair Display",
+  "hero_style": "Bold"
 }

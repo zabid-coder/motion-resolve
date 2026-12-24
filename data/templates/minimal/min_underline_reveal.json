@@ -40,7 +40,7 @@
       "name": "Headline",
       "props": {
         "text": "param:headline",
-        "font": "Avenir Next",
+        "font": "Barlow",
         "size": 0.082,
         "weight": "Regular",
         "color": [
@@ -54,7 +54,20 @@
         "role": "headline",
         "alignment": "center",
         "text_width": 0.76,
-        "clip": true
+        "clip": true,
+        "soft_glow": {
+          "gain": 0.18,
+          "size": 9.0,
+          "threshold": 0.58
+        },
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {

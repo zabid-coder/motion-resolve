@@ -53,7 +53,7 @@
       "id": "pos_x",
       "name": "Horizontal Anchor",
       "type": "number",
-      "default": 0.075,
+      "default": 0.08,
       "category": "Layout",
       "min_val": 0.04,
       "max_val": 0.96,
@@ -63,7 +63,7 @@
       "id": "pos_y",
       "name": "Vertical Anchor",
       "type": "number",
-      "default": 0.19,
+      "default": 0.22,
       "category": "Layout",
       "min_val": 0.08,
       "max_val": 0.92,
@@ -76,13 +76,13 @@
       "type": "shape_line",
       "name": "Accent Hairline",
       "props": {
-        "width": 0.05,
-        "height": 0.0042,
+        "width": 0.0597,
+        "height": 0.0048,
         "color": "param:accent_color",
         "center_x": "param:pos_x",
-        "offset_x": 0.025,
+        "offset_x": 0.0299,
         "center_y": "param:pos_y",
-        "offset_y": 0.058,
+        "offset_y": 0.0693,
         "origin": "left"
       },
       "motion_tracks": [
@@ -158,13 +158,13 @@
       "name": "Name",
       "props": {
         "text": "param:name",
-        "font": "Avenir Next",
-        "weight": "Demi Bold",
-        "size": 0.036,
+        "font": "Barlow",
+        "weight": "Bold",
+        "size": 0.043,
         "alignment": "left",
         "center_x": "param:pos_x",
         "center_y": "param:pos_y",
-        "offset_y": 0.014,
+        "offset_y": 0.0167,
         "color": [
           0.98,
           0.97,
@@ -180,6 +180,11 @@
             0,
             -0.003
           ]
+        },
+        "soft_glow": {
+          "gain": 0.3,
+          "size": 10.0,
+          "threshold": 0.45
         }
       },
       "motion_tracks": [
@@ -255,22 +260,30 @@
       "name": "Role",
       "props": {
         "text": "param:role",
-        "font": "Avenir Next",
-        "weight": "Medium",
-        "size": 0.0185,
+        "font": "Barlow",
+        "weight": "Regular",
+        "size": 0.0221,
         "character_spacing": 1.14,
         "uppercase": true,
         "alignment": "left",
         "center_x": "param:pos_x",
         "center_y": "param:pos_y",
-        "offset_y": -0.036,
+        "offset_y": -0.043,
         "color": [
           0.98,
           0.97,
           0.95,
           0.72
         ],
-        "font_bn": "Hind Siliguri"
+        "font_bn": "Hind Siliguri",
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {

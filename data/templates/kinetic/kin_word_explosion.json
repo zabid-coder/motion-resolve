@@ -146,10 +146,10 @@
       "name": "Keyword Punch",
       "props": {
         "text": "param:keyword",
-        "font": "Avenir Next Condensed",
+        "font": "Barlow",
         "font_bn": "token:font_heading_bn",
         "size": 0.088,
-        "weight": "Black",
+        "weight": "Bold",
         "color": [
           0.05,
           0.05,
@@ -165,7 +165,8 @@
         "text_width": 0.76,
         "stagger": {
           "delay": 1.0
-        }
+        },
+        "clip": true
       },
       "motion_tracks": [
         {
@@ -240,7 +241,7 @@
       "name": "Context Tagline",
       "props": {
         "text": "param:tagline",
-        "font": "Avenir",
+        "font": "Barlow",
         "font_bn": "token:font_body_bn",
         "size": 0.038,
         "weight": "Bold",
@@ -252,7 +253,15 @@
         "role": "eyebrow",
         "character_spacing": 1.08,
         "text_width": 0.64,
-        "clip": true
+        "clip": true,
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {

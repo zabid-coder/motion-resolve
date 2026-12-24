@@ -104,13 +104,13 @@
       "name": "Line 1",
       "props": {
         "text": "param:line1",
-        "font": "Inter",
-        "weight": "ExtraBold",
-        "size": 0.034,
+        "font": "Barlow",
+        "weight": "Bold",
+        "size": 0.043,
         "alignment": "center",
         "center_x": "param:pos_x",
         "center_y": "param:pos_y",
-        "offset_y": 0.032,
+        "offset_y": 0.039,
         "color": [
           0.05,
           0.05,
@@ -120,7 +120,8 @@
         "shadow": {
           "off": true
         },
-        "font_bn": "Hind Siliguri"
+        "font_bn": "Hind Siliguri",
+        "clip": true
       },
       "motion_tracks": [
         {
@@ -195,13 +196,13 @@
       "name": "Line 2",
       "props": {
         "text": "param:line2",
-        "font": "Inter",
-        "weight": "ExtraBold",
-        "size": 0.034,
+        "font": "Barlow",
+        "weight": "Bold",
+        "size": 0.043,
         "alignment": "center",
         "center_x": "param:pos_x",
         "center_y": "param:pos_y",
-        "offset_y": -0.032,
+        "offset_y": -0.039,
         "color": [
           0.05,
           0.05,

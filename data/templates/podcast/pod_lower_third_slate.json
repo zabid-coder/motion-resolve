@@ -97,7 +97,22 @@
           0.65
         ],
         "border_width": 1.2,
-        "origin": "left"
+        "origin": "left",
+        "gradient": [
+          [
+            0.07,
+            0.065,
+            0.085,
+            0.93
+          ],
+          [
+            0.13,
+            0.085,
+            0.1,
+            0.94
+          ]
+        ],
+        "gradient_dir": "vertical"
       },
       "motion_tracks": [
         {
@@ -251,10 +266,10 @@
       "name": "Guest Name",
       "props": {
         "text": "param:name",
-        "font": "Avenir Next",
+        "font": "Barlow",
         "font_bn": "token:font_heading_bn",
         "size": 0.052,
-        "weight": "Demi",
+        "weight": "Bold",
         "color": "token:text_primary",
         "alignment": "left",
         "text_width": 0.75,
@@ -262,7 +277,20 @@
         "center_y": "param:pos_y",
         "offset_y": 0.032,
         "role": "headline",
-        "character_spacing": 1.0
+        "character_spacing": 1.0,
+        "soft_glow": {
+          "gain": 0.28,
+          "size": 10.0,
+          "threshold": 0.45
+        },
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {
@@ -337,7 +365,7 @@
       "name": "Guest Role",
       "props": {
         "text": "param:role",
-        "font": "Avenir",
+        "font": "Barlow",
         "font_bn": "token:font_body_bn",
         "size": 0.032,
         "weight": "Regular",
@@ -348,7 +376,15 @@
         "center_y": "param:pos_y",
         "offset_y": -0.034,
         "role": "body",
-        "character_spacing": 1.0
+        "character_spacing": 1.0,
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {
@@ -423,9 +459,9 @@
       "name": "Social Handle",
       "props": {
         "text": "param:social",
-        "font": "Avenir",
+        "font": "Barlow",
         "size": 0.028,
-        "weight": "Medium",
+        "weight": "Regular",
         "color": "param:accent_color",
         "alignment": "right",
         "text_width": 0.34,
@@ -434,7 +470,15 @@
         "offset_y": -0.034,
         "font_bn": "token:font_body_bn",
         "role": "body",
-        "character_spacing": 1.0
+        "character_spacing": 1.0,
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {

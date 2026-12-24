@@ -49,7 +49,7 @@
       "props": {
         "text": "param:cta",
         "size": 0.076,
-        "font": "Avenir Next Condensed",
+        "font": "Barlow",
         "weight": "Bold",
         "font_bn": "token:font_heading_bn",
         "role": "headline",
@@ -58,6 +58,19 @@
         "text_width": 0.76,
         "stagger": {
           "delay": 0.9
+        },
+        "soft_glow": {
+          "gain": 0.36,
+          "size": 11.0,
+          "threshold": 0.4
+        },
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
         }
       },
       "motion_tracks": [
@@ -134,13 +147,21 @@
       "props": {
         "text": "param:sub",
         "size": 0.04,
-        "font": "Avenir",
-        "weight": "Medium",
+        "font": "Barlow",
+        "weight": "Regular",
         "font_bn": "token:font_body_bn",
         "role": "body",
         "character_spacing": 1.0,
         "alignment": "center",
-        "text_width": 0.76
+        "text_width": 0.76,
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {

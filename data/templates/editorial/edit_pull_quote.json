@@ -50,11 +50,24 @@
         "size": 0.044,
         "text_width": 0.8,
         "alignment": "center",
-        "font": "Baskerville",
+        "font": "Playfair Display",
         "weight": "Regular",
         "font_bn": "token:font_heading_bn",
         "role": "headline",
-        "character_spacing": 1.0
+        "character_spacing": 1.0,
+        "soft_glow": {
+          "gain": 0.22,
+          "size": 10.0,
+          "threshold": 0.52
+        },
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {
@@ -146,13 +159,21 @@
       "props": {
         "text": "param:author",
         "size": 0.042,
-        "font": "Avenir",
+        "font": "Barlow",
         "weight": "Regular",
         "font_bn": "token:font_body_bn",
         "role": "body",
         "character_spacing": 1.0,
         "alignment": "center",
-        "text_width": 0.76
+        "text_width": 0.76,
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {

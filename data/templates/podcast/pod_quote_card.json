@@ -46,8 +46,8 @@
       "type": "shape_line",
       "name": "Quote Accent",
       "props": {
-        "width": 0.003,
-        "height": 0.14,
+        "width": 0.0034,
+        "height": 0.1672,
         "color": "token:accent",
         "center_x": 0.115,
         "center_y": "param:pos_y",
@@ -110,17 +110,30 @@
       "name": "Quote Body",
       "props": {
         "text": "param:quote_text",
-        "size": 0.036,
+        "size": 0.043,
         "text_width": 0.72,
         "alignment": "left",
-        "font": "Baskerville",
+        "font": "Playfair Display",
         "weight": "Regular",
         "font_bn": "token:font_heading_bn",
         "role": "headline",
         "character_spacing": 1.0,
         "center_x": 0.18,
         "center_y": "param:pos_y",
-        "offset_y": 0.015
+        "offset_y": 0.0179,
+        "soft_glow": {
+          "gain": 0.28,
+          "size": 10.0,
+          "threshold": 0.45
+        },
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {
@@ -211,17 +224,25 @@
       "name": "Author",
       "props": {
         "text": "param:author",
-        "size": 0.026,
-        "font": "Menlo",
+        "size": 0.0311,
+        "font": "JetBrains Mono",
         "font_bn": "token:font_body_bn",
         "role": "body",
         "character_spacing": 1.05,
         "alignment": "left",
         "text_width": 0.65,
-        "weight": "Medium",
+        "weight": "Regular",
         "center_x": 0.18,
         "center_y": "param:pos_y",
-        "offset_y": -0.072
+        "offset_y": -0.086,
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {
@@ -279,12 +300,12 @@
       "type": "shape_line",
       "name": "Divider",
       "props": {
-        "width": 0.1,
-        "height": 0.002,
+        "width": 0.1194,
+        "height": 0.0023,
         "color": "token:accent",
         "center_x": 0.18,
         "center_y": "param:pos_y",
-        "offset_y": -0.042,
+        "offset_y": -0.0502,
         "origin": "center"
       },
       "motion_tracks": [

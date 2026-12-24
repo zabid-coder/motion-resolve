@@ -33,7 +33,7 @@
       "id": "pos_y",
       "name": "Vertical Position",
       "type": "number",
-      "default": 0.2,
+      "default": 0.22,
       "min_val": 0.1,
       "max_val": 0.85,
       "step": 0.01,
@@ -47,8 +47,8 @@
       "name": "Source",
       "props": {
         "text": "param:source",
-        "font": "Menlo",
-        "size": 0.038,
+        "font": "JetBrains Mono",
+        "size": 0.043,
         "weight": "Bold",
         "color": "token:text_primary",
         "character_spacing": 1.06,
@@ -58,7 +58,20 @@
         "role": "headline",
         "center_x": 0.15,
         "center_y": 0.2,
-        "clip": true
+        "clip": true,
+        "soft_glow": {
+          "gain": 0.2,
+          "size": 8.0,
+          "threshold": 0.55
+        },
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {
@@ -133,8 +146,8 @@
       "name": "Subject",
       "props": {
         "text": "param:subject",
-        "font": "Avenir",
-        "size": 0.031,
+        "font": "Barlow",
+        "size": 0.0351,
         "weight": "Regular",
         "color": "token:text_secondary",
         "character_spacing": 1.03,
@@ -143,7 +156,15 @@
         "font_bn": "token:font_body_bn",
         "role": "body",
         "center_x": 0.15,
-        "center_y": 0.13
+        "center_y": 0.13,
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {
@@ -217,8 +238,8 @@
       "type": "shape_line",
       "name": "Divider",
       "props": {
-        "width": 0.12,
-        "height": 0.002,
+        "width": 0.1358,
+        "height": 0.0023,
         "color": "token:accent",
         "center_x": 0.15,
         "center_y": 0.17,

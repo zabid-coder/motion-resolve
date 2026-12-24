@@ -4,10 +4,10 @@
   "name": "Esports Hype Slam",
   "category": "Bold Social",
   "text": "GRAND FINALS",
-  "font": "Avenir Next Condensed",
-  "style": "Heavy",
-  "size": 0.095,
-  "character_spacing": 0.94,
+  "font": "Syne",
+  "style": "Bold",
+  "size": 0.092,
+  "character_spacing": 1.02,
   "line_spacing": 0.0,
   "center_x": 0.5,
   "center_y": 0.3,
@@ -20,20 +20,20 @@
   ],
   "accent_color": [
     1.0,
-    0.239,
-    0.353,
+    0.18,
+    0.34,
     1.0
   ],
   "use_2color": true,
   "main_word": "FINALS",
   "stroke_enabled": true,
   "stroke_color": [
-    0.024,
-    0.027,
-    0.051,
+    0.05,
+    0.02,
+    0.06,
     1.0
   ],
-  "stroke_thickness": 0.03,
+  "stroke_thickness": 0.05,
   "shadow_enabled": true,
   "shadow_color": [
     1.0,
@@ -43,16 +43,16 @@
   ],
   "shadow_softness": 0.08,
   "shadow_offset": [
-    0.006,
-    -0.008
+    0.0,
+    -0.004
   ],
   "box_enabled": false,
   "glow_enabled": true,
-  "glow_amount": 0.3,
+  "glow_amount": 0.55,
   "animation_in": "slam_drop",
-  "animation_out": "slide_down",
+  "animation_out": "scale_out",
   "description": "Impact-condensed slam with red rim-light bounce — tournament broadcast intensity.",
-  "hero_font": "Avenir Next Condensed",
-  "hero_style": "Heavy",
-  "hero_size_multiplier": 1.12
+  "hero_font": "Syne",
+  "hero_style": "Bold",
+  "hero_size_multiplier": 1.18
 }

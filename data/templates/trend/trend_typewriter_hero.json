@@ -78,8 +78,8 @@
       "name": "Typed Line",
       "props": {
         "text": "param:line",
-        "font": "Inter",
-        "weight": "Medium",
+        "font": "Barlow",
+        "weight": "Regular",
         "size": 0.04,
         "alignment": "center",
         "center_x": "param:pos_x",
@@ -99,6 +99,11 @@
             0,
             -0.003
           ]
+        },
+        "soft_glow": {
+          "gain": 0.34,
+          "size": 11.0,
+          "threshold": 0.4
         }
       },
       "motion_tracks": [
@@ -158,8 +163,8 @@
       "name": "Hero Line",
       "props": {
         "text": "param:hero",
-        "font": "Inter",
-        "weight": "ExtraBold",
+        "font": "Barlow",
+        "weight": "Bold",
         "size": 0.052,
         "alignment": "center",
         "center_x": "param:pos_x",

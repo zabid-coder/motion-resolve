@@ -62,8 +62,8 @@
       "type": "shape_pill",
       "name": "Anchor Dot Pulse",
       "props": {
-        "width": 0.016,
-        "height": 0.016,
+        "width": 0.0172,
+        "height": 0.0172,
         "color": "token:accent",
         "corner_radius": 16,
         "border_color": [
@@ -75,7 +75,7 @@
         "border_width": 1.2,
         "center_x": "param:anchor_x",
         "center_y": "param:pos_y",
-        "offset_y": 0.27
+        "offset_y": 0.2903
       },
       "motion_tracks": [
         {
@@ -165,12 +165,12 @@
       "type": "shape_line",
       "name": "Leader Line",
       "props": {
-        "width": 0.003,
-        "height": 0.19,
+        "width": 0.0034,
+        "height": 0.2042,
         "color": "token:accent",
         "center_x": "param:anchor_x",
         "center_y": "param:pos_y",
-        "offset_y": 0.175,
+        "offset_y": 0.1881,
         "origin": "bottom"
       },
       "motion_tracks": [
@@ -229,8 +229,8 @@
       "type": "shape_rect",
       "name": "Feature Card Plate",
       "props": {
-        "width": 0.48,
-        "height": 0.16,
+        "width": 0.516,
+        "height": 0.172,
         "color": "token:bg_plate",
         "border": "token:border",
         "corner_radius": 16,
@@ -243,7 +243,22 @@
         "border_width": 1.2,
         "center_y": "param:pos_y",
         "center_x": 0.6,
-        "role": "plate"
+        "role": "plate",
+        "gradient": [
+          [
+            0.05,
+            0.07,
+            0.1,
+            0.94
+          ],
+          [
+            0.08,
+            0.11,
+            0.16,
+            0.94
+          ]
+        ],
+        "gradient_dir": "vertical"
       },
       "motion_tracks": [
         {
@@ -334,9 +349,9 @@
       "name": "Card Title",
       "props": {
         "text": "param:title",
-        "font": "Avenir Next",
+        "font": "Barlow",
         "font_bn": "token:font_heading_bn",
-        "size": 0.04,
+        "size": 0.043,
         "weight": "Bold",
         "color": "token:text_primary",
         "text_width": 0.44,
@@ -346,6 +361,19 @@
         "character_spacing": 1.0,
         "stagger": {
           "delay": 0.9
+        },
+        "soft_glow": {
+          "gain": 0.32,
+          "size": 11.0,
+          "threshold": 0.42
+        },
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
         }
       },
       "motion_tracks": [
@@ -421,15 +449,23 @@
       "name": "Card Description",
       "props": {
         "text": "param:desc",
-        "font": "Avenir",
+        "font": "Barlow",
         "font_bn": "token:font_body_bn",
-        "size": 0.026,
+        "size": 0.0279,
         "color": "token:text_secondary",
         "text_width": 0.44,
         "center_x": 0.6,
         "alignment": "center",
         "role": "body",
-        "character_spacing": 1.0
+        "character_spacing": 1.0,
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {

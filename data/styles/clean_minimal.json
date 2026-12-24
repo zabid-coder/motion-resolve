@@ -4,18 +4,18 @@
   "category": "Clean Subtitles",
   "tier": "free",
   "text": "THE QUIET DETAILS\nSTAY WITH YOU",
-  "font": "Didot",
+  "font": "DM Serif Display",
   "style": "Regular",
   "size": 0.082,
-  "character_spacing": 1.035,
+  "character_spacing": 1.05,
   "line_spacing": 0.0,
   "center_x": 0.5,
   "center_y": 0.2,
   "color": [
+    0.98,
     0.96,
-    0.93,
-    0.86,
-    1
+    0.91,
+    1.0
   ],
   "stroke_enabled": false,
   "stroke_color": [
@@ -27,28 +27,28 @@
   "stroke_thickness": 0.0,
   "shadow_enabled": true,
   "shadow_color": [
-    0.07,
-    0.05,
-    0.04,
-    0.42
+    0.0,
+    0.0,
+    0.0,
+    0.65
   ],
-  "shadow_softness": 0.045,
+  "shadow_softness": 0.038,
   "shadow_offset": [
     0.003,
     -0.004
   ],
   "box_enabled": false,
   "animation_in": "char_blur",
-  "animation_out": "char_fade_out",
+  "animation_out": "blur_out",
   "use_2color": true,
   "main_word": "STAY WITH YOU",
   "accent_color": [
-    0.78,
-    0.56,
-    0.39,
+    0.85,
+    0.72,
+    0.52,
     1.0
   ],
-  "hero_font": "Playfair Display",
+  "hero_font": "DM Serif Display",
   "hero_style": "Italic",
-  "hero_size_multiplier": 1.1
+  "hero_size_multiplier": 1.08
 }

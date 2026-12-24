@@ -140,7 +140,7 @@
       "name": "Hook Text",
       "props": {
         "text": "param:hook",
-        "font": "Avenir Next Condensed",
+        "font": "Barlow",
         "font_bn": "token:font_heading_bn",
         "size": 0.058,
         "weight": "Bold",
@@ -159,7 +159,8 @@
         "text_width": 0.76,
         "stagger": {
           "delay": 1.0
-        }
+        },
+        "clip": true
       },
       "motion_tracks": [
         {
@@ -234,7 +235,7 @@
       "name": "Follow-Up Text",
       "props": {
         "text": "param:sub",
-        "font": "Avenir",
+        "font": "Barlow",
         "font_bn": "token:font_body_bn",
         "size": 0.038,
         "weight": "Bold",
@@ -246,7 +247,15 @@
         "character_spacing": 1.0,
         "alignment": "center",
         "text_width": 0.76,
-        "clip": true
+        "clip": true,
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {

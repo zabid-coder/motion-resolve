@@ -47,7 +47,7 @@
       "name": "Title",
       "props": {
         "text": "param:title",
-        "font": "Baskerville",
+        "font": "Playfair Display",
         "size": 0.074,
         "weight": "Regular",
         "color": [
@@ -60,7 +60,20 @@
         "font_bn": "token:font_heading_bn",
         "role": "headline",
         "alignment": "center",
-        "text_width": 0.76
+        "text_width": 0.76,
+        "soft_glow": {
+          "gain": 0.18,
+          "size": 9.0,
+          "threshold": 0.58
+        },
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {
@@ -151,9 +164,9 @@
       "name": "Subtitle",
       "props": {
         "text": "param:sub",
-        "font": "Avenir",
+        "font": "Barlow",
         "size": 0.034,
-        "weight": "Medium",
+        "weight": "Regular",
         "color": [
           0.78,
           0.75,
@@ -164,7 +177,15 @@
         "font_bn": "token:font_body_bn",
         "role": "body",
         "alignment": "center",
-        "text_width": 0.76
+        "text_width": 0.76,
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {

@@ -4,27 +4,27 @@
   "name": "Sunset Vaporwave",
   "category": "Kinetic / Tech",
   "text": "NIGHT DRIVE RADIO",
-  "font": "Baskerville",
-  "style": "Bold",
-  "size": 0.075,
-  "character_spacing": 1.12,
+  "font": "DM Serif Display",
+  "style": "Regular",
+  "size": 0.082,
+  "character_spacing": 1.08,
   "line_spacing": 0.0,
   "center_x": 0.5,
   "center_y": 0.3,
   "alignment": "center",
   "color": [
     1.0,
-    0.914,
-    0.957,
+    0.84,
+    0.58,
     1.0
   ],
   "accent_color": [
     1.0,
-    0.443,
-    0.808,
+    0.38,
+    0.64,
     1.0
   ],
-  "use_2color": true,
+  "use_2color": false,
   "main_word": "RADIO",
   "hero_font": "Pinyon Script",
   "hero_style": "Regular",
@@ -32,12 +32,12 @@
   "stroke_enabled": false,
   "shadow_enabled": true,
   "shadow_color": [
-    0.169,
-    0.059,
-    0.239,
-    0.878
+    0.08,
+    0.02,
+    0.12,
+    0.85
   ],
-  "shadow_softness": 0.05,
+  "shadow_softness": 0.036,
   "shadow_offset": [
     0.0,
     0.0
@@ -46,23 +46,29 @@
   "glow_enabled": true,
   "glow_amount": 0.45,
   "gradient_overlay": {
+    "angle": 15,
     "colors": [
       [
         1.0,
-        0.443,
-        0.808,
+        0.78,
+        0.34,
         1.0
       ],
       [
-        0.004,
-        0.804,
-        0.996,
+        0.98,
+        0.36,
+        0.52,
+        1.0
+      ],
+      [
+        0.62,
+        0.36,
+        0.98,
         1.0
       ]
-    ],
-    "angle": 15
+    ]
   },
   "animation_in": "bounce_up",
-  "animation_out": "fade",
+  "animation_out": "blur_out",
   "description": "Pink-cyan neon sunset with script hero accent — retro-futuristic late-night energy."
 }

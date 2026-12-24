@@ -59,7 +59,22 @@
           0.65
         ],
         "border_width": 1.2,
-        "origin": "left"
+        "origin": "left",
+        "gradient": [
+          [
+            0.05,
+            0.07,
+            0.1,
+            0.94
+          ],
+          [
+            0.08,
+            0.11,
+            0.16,
+            0.94
+          ]
+        ],
+        "gradient_dir": "vertical"
       },
       "motion_tracks": [
         {
@@ -134,7 +149,7 @@
       "name": "Step",
       "props": {
         "text": "param:step_title",
-        "font": "Avenir Next",
+        "font": "Barlow",
         "size": 0.062,
         "weight": "Bold",
         "color": "token:text_primary",
@@ -143,7 +158,20 @@
         "font_bn": "token:font_heading_bn",
         "role": "headline",
         "alignment": "center",
-        "clip": true
+        "clip": true,
+        "soft_glow": {
+          "gain": 0.32,
+          "size": 11.0,
+          "threshold": 0.42
+        },
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {
@@ -218,7 +246,7 @@
       "name": "Number",
       "props": {
         "text": "param:step_num",
-        "font": "Menlo",
+        "font": "JetBrains Mono",
         "size": 0.028,
         "weight": "Bold",
         "color": "token:accent",
@@ -226,7 +254,15 @@
         "text_width": 0.7,
         "font_bn": "token:font_heading_bn",
         "role": "eyebrow",
-        "alignment": "center"
+        "alignment": "center",
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {

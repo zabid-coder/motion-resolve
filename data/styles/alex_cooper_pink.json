@@ -4,44 +4,46 @@
   "category": "Tutorial Inspired",
   "tier": "premium",
   "text": "CASE FILE\nMISSING MOTIVE",
-  "font": "Avenir Next Condensed",
-  "style": "Heavy",
-  "size": 0.088,
-  "character_spacing": 0.98,
+  "font": "Barlow",
+  "style": "Bold",
+  "size": 0.084,
+  "character_spacing": 1.02,
   "line_spacing": 0.0,
   "center_x": 0.5,
   "center_y": 0.3,
   "color": [
+    0.99,
+    0.96,
     0.97,
-    0.94,
-    0.9,
     1.0
   ],
   "accent_color": [
-    0.8,
-    0.2,
-    0.48,
+    1.0,
+    0.34,
+    0.62,
     1.0
   ],
   "stroke_enabled": false,
   "shadow_enabled": true,
   "shadow_color": [
-    0.1,
-    0.015,
-    0.055,
-    0.42
+    0.0,
+    0.0,
+    0.0,
+    0.8
   ],
-  "shadow_softness": 0.04,
+  "shadow_softness": 0.032,
   "shadow_offset": [
     0.003,
     -0.004
   ],
   "box_enabled": false,
   "animation_in": "char_pop",
-  "animation_out": "char_fade_out",
+  "animation_out": "scale_out",
   "use_2color": true,
   "main_word": "MISSING MOTIVE",
-  "hero_font": "Avenir Next",
-  "hero_style": "Heavy",
-  "hero_size_multiplier": 1.08
+  "hero_font": "Playfair Display",
+  "hero_style": "Bold Italic",
+  "hero_size_multiplier": 1.15,
+  "glow_enabled": true,
+  "glow_amount": 0.35
 }

@@ -244,10 +244,11 @@ class PresetPreviewCanvas(QWidget):
                 qgrad = QLinearGradient(p1, p2)
                 n = max(len(stops), 2)
                 for si, sv in enumerate(stops):
-                    sc = QColor(*(int(max(0.0, min(1.0, float(v)))) for v in
-                                  [sv[0] * 255, sv[1] * 255, sv[2] * 255,
-                                   (sv[3] if len(sv) > 3 else 1.0) * 255]))
-                    qgrad.setColorAt(si / (n - 1), sc)
+                    r = int(max(0.0, min(1.0, float(sv[0]))) * 255)
+                    g = int(max(0.0, min(1.0, float(sv[1]))) * 255)
+                    b = int(max(0.0, min(1.0, float(sv[2]))) * 255)
+                    a = int(max(0.0, min(1.0, float(sv[3] if len(sv) > 3 else 1.0))) * 255)
+                    qgrad.setColorAt(si / (n - 1), QColor(r, g, b, a))
                 painter.setPen(Qt.PenStyle.NoPen)
                 for lp in lps:
                     painter.fillPath(lp, QBrush(qgrad))

@@ -4,19 +4,19 @@
   "category": "Bengali / Multilingual",
   "tier": "free",
   "text": "বাংলা সাবটাইটেল প্রিভিউ",
-  "font": "Kohinoor Bangla",
+  "font": "Hind Siliguri",
   "font_bn": "Kohinoor Bangla",
-  "style": "Medium",
-  "size": 0.075,
-  "character_spacing": 1.0,
+  "style": "SemiBold",
+  "size": 0.078,
+  "character_spacing": 1.02,
   "line_spacing": 0.0,
   "center_x": 0.5,
   "center_y": 0.2,
   "color": [
-    0.97,
-    0.94,
-    0.87,
-    1
+    0.98,
+    0.95,
+    0.89,
+    1.0
   ],
   "stroke_enabled": false,
   "stroke_color": [
@@ -28,20 +28,27 @@
   "stroke_thickness": 0.024,
   "shadow_enabled": true,
   "shadow_color": [
-    0.09,
-    0.06,
-    0.04,
-    0.42
+    0.0,
+    0.0,
+    0.0,
+    0.86
   ],
   "shadow_offset": [
     0.003,
     -0.004
   ],
-  "shadow_softness": 0.04,
+  "shadow_softness": 0.036,
   "box_enabled": false,
   "animation_in": "slide_up_blur",
-  "animation_out": "fade",
-  "hero_font": "Kohinoor Bangla",
+  "animation_out": "blur_out",
+  "hero_font": "Hind Siliguri",
   "hero_style": "Bold",
-  "hero_size_multiplier": 1.15
+  "hero_size_multiplier": 1.15,
+  "accent_color": [
+    0.95,
+    0.76,
+    0.36,
+    1.0
+  ],
+  "use_2color": false
 }

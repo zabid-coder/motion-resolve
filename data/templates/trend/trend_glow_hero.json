@@ -79,8 +79,8 @@
       "name": "Setup",
       "props": {
         "text": "param:setup",
-        "font": "Inter",
-        "weight": "Medium",
+        "font": "Barlow",
+        "weight": "Regular",
         "size": 0.03,
         "alignment": "center",
         "center_x": "param:pos_x",
@@ -95,6 +95,14 @@
         "font_bn": "Hind Siliguri",
         "stagger": {
           "delay": 0.8
+        },
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
         }
       },
       "motion_tracks": [
@@ -154,8 +162,8 @@
       "name": "Hero Glow",
       "props": {
         "text": "param:hero",
-        "font": "Montserrat",
-        "weight": "ExtraBold",
+        "font": "Syne",
+        "weight": "Bold",
         "size": 0.085,
         "alignment": "center",
         "center_x": "param:pos_x",
@@ -225,8 +233,8 @@
       "name": "Hero Word",
       "props": {
         "text": "param:hero",
-        "font": "Montserrat",
-        "weight": "ExtraBold",
+        "font": "Syne",
+        "weight": "Bold",
         "size": 0.085,
         "alignment": "center",
         "center_x": "param:pos_x",

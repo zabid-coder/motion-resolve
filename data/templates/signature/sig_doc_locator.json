@@ -54,7 +54,7 @@
       "id": "pos_x",
       "name": "Horizontal Anchor",
       "type": "number",
-      "default": 0.07,
+      "default": 0.08,
       "category": "Layout",
       "min_val": 0.04,
       "max_val": 0.96,
@@ -77,13 +77,13 @@
       "type": "shape_line",
       "name": "Vertical Rule",
       "props": {
-        "width": 0.0021,
-        "height": 0.082,
+        "width": 0.0024,
+        "height": 0.1189,
         "color": "param:accent_color",
         "center_x": "param:pos_x",
-        "offset_x": -0.014,
+        "offset_x": -0.0203,
         "center_y": "param:pos_y",
-        "offset_y": -0.002,
+        "offset_y": -0.0029,
         "origin": "bottom"
       },
       "motion_tracks": [
@@ -159,15 +159,15 @@
       "name": "Location",
       "props": {
         "text": "param:place",
-        "font": "Avenir Next",
-        "weight": "Demi Bold",
-        "size": 0.03,
+        "font": "Barlow",
+        "weight": "Bold",
+        "size": 0.044,
         "uppercase": true,
         "character_spacing": 1.08,
         "alignment": "left",
         "center_x": "param:pos_x",
         "center_y": "param:pos_y",
-        "offset_y": 0.017,
+        "offset_y": 0.0207,
         "color": [
           0.98,
           0.97,
@@ -182,6 +182,11 @@
             0,
             -0.003
           ]
+        },
+        "soft_glow": {
+          "gain": 0.3,
+          "size": 10.0,
+          "threshold": 0.45
         }
       },
       "motion_tracks": [
@@ -273,14 +278,14 @@
       "name": "Date / Detail",
       "props": {
         "text": "param:detail",
-        "font": "Avenir Next",
-        "weight": "Medium",
-        "size": 0.019,
+        "font": "Barlow",
+        "weight": "Regular",
+        "size": 0.0279,
         "character_spacing": 1.06,
         "alignment": "left",
         "center_x": "param:pos_x",
         "center_y": "param:pos_y",
-        "offset_y": -0.026,
+        "offset_y": -0.0317,
         "color": [
           0.98,
           0.97,

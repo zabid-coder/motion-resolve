@@ -109,7 +109,22 @@
         "border_width": 1.5,
         "center_x": "param:pos_x",
         "center_y": "param:pos_y",
-        "offset_y": -0.004
+        "offset_y": -0.004,
+        "gradient": [
+          [
+            0.06,
+            0.065,
+            0.085,
+            0.92
+          ],
+          [
+            0.11,
+            0.075,
+            0.085,
+            0.94
+          ]
+        ],
+        "gradient_dir": "vertical"
       },
       "motion_tracks": [
         {
@@ -200,7 +215,7 @@
       "name": "Quote Mark",
       "props": {
         "text": "param:quote_mark",
-        "font": "Didot",
+        "font": "Playfair Display",
         "weight": "Bold",
         "size": 0.085,
         "alignment": "center",
@@ -210,6 +225,11 @@
         "color": "param:accent_color",
         "shadow": {
           "off": true
+        },
+        "soft_glow": {
+          "gain": 0.3,
+          "size": 10.0,
+          "threshold": 0.45
         }
       },
       "motion_tracks": [
@@ -285,7 +305,7 @@
           0.95,
           1.0
         ],
-        "font_bn": "Tiro Bangla",
+        "font_bn": "Noto Sans Bengali",
         "shadow": {
           "off": true
         }
@@ -363,9 +383,9 @@
       "name": "Attribution",
       "props": {
         "text": "param:author",
-        "font": "Avenir Next",
-        "weight": "Demi Bold",
-        "size": 0.0165,
+        "font": "Barlow",
+        "weight": "Bold",
+        "size": 0.022,
         "uppercase": true,
         "character_spacing": 1.2,
         "alignment": "center",

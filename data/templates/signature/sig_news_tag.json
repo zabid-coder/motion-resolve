@@ -54,7 +54,7 @@
       "id": "pos_x",
       "name": "Horizontal Anchor",
       "type": "number",
-      "default": 0.07,
+      "default": 0.08,
       "category": "Layout",
       "min_val": 0.04,
       "max_val": 0.96,
@@ -64,7 +64,7 @@
       "id": "pos_y",
       "name": "Vertical Anchor",
       "type": "number",
-      "default": 0.16,
+      "default": 0.22,
       "category": "Layout",
       "min_val": 0.08,
       "max_val": 0.92,
@@ -77,8 +77,8 @@
       "type": "shape_rect",
       "name": "Headline Bar",
       "props": {
-        "width": 0.62,
-        "height": 0.072,
+        "width": 0.88,
+        "height": 0.1044,
         "corner_radius": 4,
         "color": [
           0.06,
@@ -87,10 +87,32 @@
           0.92
         ],
         "center_x": "param:pos_x",
-        "offset_x": 0.31,
+        "offset_x": 0.4495,
         "center_y": "param:pos_y",
-        "offset_y": -0.03,
-        "origin": "left"
+        "offset_y": -0.0435,
+        "origin": "left",
+        "gradient": [
+          [
+            0.06,
+            0.065,
+            0.085,
+            0.92
+          ],
+          [
+            0.11,
+            0.075,
+            0.085,
+            0.94
+          ]
+        ],
+        "gradient_dir": "vertical",
+        "border_color": [
+          0.91,
+          0.25,
+          0.17,
+          0.5
+        ],
+        "border_width": 1.5
       },
       "motion_tracks": [
         {
@@ -164,14 +186,14 @@
       "type": "shape_rect",
       "name": "Tag Block",
       "props": {
-        "width": 0.105,
-        "height": 0.05,
+        "width": 0.1522,
+        "height": 0.0725,
         "corner_radius": 4,
         "color": "param:accent_color",
         "center_x": "param:pos_x",
-        "offset_x": 0.0525,
+        "offset_x": 0.0761,
         "center_y": "param:pos_y",
-        "offset_y": 0.034,
+        "offset_y": 0.0493,
         "origin": "left"
       },
       "motion_tracks": [
@@ -247,16 +269,16 @@
       "name": "Tag",
       "props": {
         "text": "param:tag",
-        "font": "Inter",
-        "weight": "ExtraBold",
-        "size": 0.0185,
+        "font": "Barlow",
+        "weight": "Bold",
+        "size": 0.0313,
         "uppercase": true,
         "character_spacing": 1.16,
         "alignment": "center",
         "center_x": "param:pos_x",
-        "offset_x": 0.0525,
+        "offset_x": 0.064,
         "center_y": "param:pos_y",
-        "offset_y": 0.034,
+        "offset_y": 0.0415,
         "color": [
           1,
           1,
@@ -326,14 +348,14 @@
       "name": "Headline",
       "props": {
         "text": "param:headline",
-        "font": "Inter",
-        "weight": "SemiBold",
-        "size": 0.026,
+        "font": "Barlow",
+        "weight": "Bold",
+        "size": 0.044,
         "alignment": "left",
         "center_x": "param:pos_x",
-        "offset_x": 0.018,
+        "offset_x": 0.022,
         "center_y": "param:pos_y",
-        "offset_y": -0.03,
+        "offset_y": -0.0366,
         "color": [
           0.98,
           0.97,
@@ -344,7 +366,12 @@
         "shadow": {
           "off": true
         },
-        "font_bn": "Hind Siliguri"
+        "font_bn": "Hind Siliguri",
+        "soft_glow": {
+          "gain": 0.3,
+          "size": 10.0,
+          "threshold": 0.45
+        }
       },
       "motion_tracks": [
         {

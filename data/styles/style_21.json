@@ -4,24 +4,24 @@
   "category": "Tutorial Inspired",
   "tier": "pro",
   "text": "ONE IDEA\nTHREE BEATS",
-  "font": "Avenir Next Condensed",
-  "style": "Heavy",
-  "size": 0.088,
-  "character_spacing": 0.98,
+  "font": "Barlow",
+  "style": "Bold",
+  "size": 0.086,
+  "character_spacing": 1.03,
   "line_spacing": 0.0,
   "center_x": 0.5,
   "center_y": 0.3,
   "color": [
-    0.97,
-    0.94,
-    0.88,
+    0.98,
+    0.96,
+    0.92,
     1.0
   ],
   "accent_color": [
-    0.78,
-    0.78,
-    0.8,
-    0.2
+    0.94,
+    0.76,
+    0.34,
+    1.0
   ],
   "stroke_enabled": true,
   "stroke_color": [
@@ -45,10 +45,10 @@
   ],
   "box_enabled": false,
   "animation_in": "char_pop",
-  "animation_out": "char_fade_out",
+  "animation_out": "scale_out",
   "use_2color": true,
   "main_word": "THREE BEATS",
-  "hero_font": "Avenir Next Condensed",
-  "hero_style": "Bold",
-  "hero_size_multiplier": 1.0
+  "hero_font": "DM Serif Display",
+  "hero_style": "Italic",
+  "hero_size_multiplier": 1.14
 }

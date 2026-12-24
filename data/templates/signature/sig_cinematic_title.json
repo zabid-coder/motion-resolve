@@ -78,7 +78,7 @@
       "name": "Title",
       "props": {
         "text": "param:title",
-        "font": "Didot",
+        "font": "Playfair Display",
         "weight": "Regular",
         "size": 0.058,
         "uppercase": true,
@@ -93,7 +93,7 @@
           0.95,
           1.0
         ],
-        "font_bn": "Tiro Bangla",
+        "font_bn": "Noto Sans Bengali",
         "shadow": {
           "opacity": 0.35,
           "softness": 0.05,
@@ -101,6 +101,11 @@
             0,
             0
           ]
+        },
+        "soft_glow": {
+          "gain": 0.3,
+          "size": 10.0,
+          "threshold": 0.45
         }
       },
       "motion_tracks": [
@@ -271,9 +276,9 @@
       "name": "Credit",
       "props": {
         "text": "param:credit",
-        "font": "Avenir Next",
-        "weight": "Medium",
-        "size": 0.0165,
+        "font": "Barlow",
+        "weight": "Regular",
+        "size": 0.022,
         "uppercase": true,
         "character_spacing": 1.45,
         "alignment": "center",
@@ -286,7 +291,15 @@
           0.95,
           0.72
         ],
-        "font_bn": "Hind Siliguri"
+        "font_bn": "Hind Siliguri",
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {

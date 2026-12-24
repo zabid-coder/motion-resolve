@@ -49,13 +49,26 @@
       "props": {
         "text": "param:title",
         "size": 0.074,
-        "font": "Baskerville",
+        "font": "Playfair Display",
         "weight": "Regular",
         "font_bn": "token:font_heading_bn",
         "role": "headline",
         "character_spacing": 1.06,
         "alignment": "center",
-        "text_width": 0.78
+        "text_width": 0.78,
+        "soft_glow": {
+          "gain": 0.24,
+          "size": 14.0,
+          "threshold": 0.52
+        },
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {
@@ -147,14 +160,22 @@
       "props": {
         "text": "param:director",
         "size": 0.026,
-        "font": "Menlo",
+        "font": "JetBrains Mono",
         "weight": "Regular",
         "font_bn": "token:font_body_bn",
         "role": "body",
         "character_spacing": 1.08,
         "alignment": "center",
         "text_width": 0.76,
-        "color": "token:text_secondary"
+        "color": "token:text_secondary",
+        "shadow": {
+          "opacity": 0.42,
+          "softness": 0.032,
+          "offset": [
+            0.0,
+            -0.004
+          ]
+        }
       },
       "motion_tracks": [
         {

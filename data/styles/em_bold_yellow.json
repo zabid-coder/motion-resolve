@@ -4,26 +4,26 @@
   "category": "Tutorial Inspired",
   "tier": "pro",
   "text": "THE 3-STEP\nEDITING SYSTEM",
-  "font": "Avenir Next Condensed",
-  "style": "Heavy",
-  "size": 0.09,
-  "character_spacing": 0.96,
+  "font": "Barlow",
+  "style": "Bold",
+  "size": 0.088,
+  "character_spacing": 1.03,
   "line_spacing": 0.0,
   "center_x": 0.5,
   "center_y": 0.3,
   "color": [
+    0.99,
     0.98,
     0.95,
-    0.88,
     1.0
   ],
   "accent_color": [
-    0.9,
-    0.68,
-    0.27,
+    0.99,
+    0.82,
+    0.16,
     1.0
   ],
-  "stroke_enabled": false,
+  "stroke_enabled": true,
   "shadow_enabled": true,
   "shadow_color": [
     0.06,
@@ -38,10 +38,17 @@
   ],
   "box_enabled": false,
   "animation_in": "zoom_punch",
-  "animation_out": "fade",
+  "animation_out": "scale_out",
   "use_2color": true,
   "main_word": "EDITING SYSTEM",
-  "hero_font": "Avenir Next Condensed",
+  "hero_font": "Barlow",
   "hero_style": "Bold",
-  "hero_size_multiplier": 1.05
+  "hero_size_multiplier": 1.15,
+  "stroke_color": [
+    0.05,
+    0.05,
+    0.05,
+    0.92
+  ],
+  "stroke_thickness": 0.042
 }

@@ -4,31 +4,31 @@
   "category": "Brand / Corporate",
   "tier": "pro",
   "text": "GLOBAL INITIATIVE",
-  "font": "Avenir Next",
-  "style": "Demi",
-  "size": 0.068,
-  "character_spacing": 1.05,
+  "font": "Barlow",
+  "style": "Bold",
+  "size": 0.072,
+  "character_spacing": 1.08,
   "line_spacing": 0.0,
   "center_x": 0.5,
   "center_y": 0.24,
   "color": [
-    0.15,
-    0.19,
-    0.17,
-    1
+    0.07,
+    0.11,
+    0.16,
+    1.0
   ],
   "stroke_enabled": false,
   "shadow_enabled": false,
   "box_enabled": true,
   "box_color": [
-    0.82,
-    0.86,
-    0.76,
-    0.92
+    0.93,
+    0.96,
+    0.99,
+    0.96
   ],
-  "box_extend_x": 0.038,
-  "box_extend_y": 0.022,
-  "box_round": 0.08,
+  "box_extend_x": 0.28,
+  "box_extend_y": 0.14,
+  "box_round": 0.15,
   "box_level": 1,
   "animation_in": "slide_up_blur",
   "animation_out": "blur_out",
@@ -39,11 +39,18 @@
     0.55
   ],
   "shadow_softness": 0.04,
-  "hero_font": "Syne",
+  "hero_font": "Barlow",
   "hero_style": "Bold",
   "hero_size_multiplier": 1.12,
   "shadow_offset": [
     0.0,
     0.0
-  ]
+  ],
+  "accent_color": [
+    0.07,
+    0.11,
+    0.16,
+    1.0
+  ],
+  "use_2color": false
 }
