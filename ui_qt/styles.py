@@ -184,7 +184,7 @@ STYLE_OBSIDIAN_SHEET = f"""
 QWidget {{
     background-color: {COLOR_BG_BASE};
     color: {COLOR_TEXT_PRIMARY};
-    font-family: "SF Pro Text", "Helvetica Neue", "Segoe UI", "Barlow", Arial, sans-serif;
+    font-family: "Helvetica Neue", "Segoe UI", "Barlow", Arial, sans-serif;
     font-size: 11px;
     selection-background-color: {COLOR_ACCENT_ORANGE};
 }}

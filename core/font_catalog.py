@@ -11,16 +11,16 @@ from PyQt6.QtGui import QFontDatabase
 
 
 FONT_FALLBACKS = {
-    "display": ("Inter", "Montserrat", "Avenir Next", "Avenir Next Condensed", "Baskerville", "Helvetica Neue", "Arial"),
-    "body": ("Inter", "Montserrat", "Avenir", "Avenir Next", "Helvetica Neue", "Arial"),
-    "editorial": ("DM Serif Display", "Baskerville", "Didot", "Bodoni 72", "Georgia", "Arial"),
-    "serif": ("DM Serif Display", "Instrument Serif", "Playfair Display", "Baskerville", "Didot", "Georgia"),
+    "display": ("Syne", "Barlow", "Inter", "Montserrat", "Avenir Next", "Avenir Next Condensed", "Baskerville", "Helvetica Neue", "Arial"),
+    "body": ("Barlow", "Inter", "Montserrat", "Avenir", "Avenir Next", "Helvetica Neue", "Arial"),
+    "editorial": ("Playfair Display", "DM Serif Display", "Baskerville", "Didot", "Bodoni 72", "Georgia", "Arial"),
+    "serif": ("Playfair Display", "DM Serif Display", "Instrument Serif", "Baskerville", "Didot", "Georgia"),
     "script": ("Pinyon Script", "Snell Roundhand", "Zapfino", "Brush Script MT", "Baskerville", "Georgia"),
-    "sans": ("Inter", "Montserrat", "Manrope", "League Spartan", "Avenir Next", "Helvetica Neue", "Arial"),
+    "sans": ("Barlow", "Syne", "Inter", "Montserrat", "Manrope", "League Spartan", "Avenir Next", "Helvetica Neue", "Arial"),
     "mono": ("JetBrains Mono", "Menlo", "Monaco", "Consolas", "Andale Mono", "Courier New"),
     # Prefer Noto's Unicode-complete families: Resolve may show tofu with some
     # other locally installed Bengali fonts even though Qt lists them.
-    "bengali": ("Noto Sans Bengali", "Noto Serif Bengali", "Nirmala UI", "Vrinda", "Shonar Bangla", "Hind Siliguri", "Kalpurush", "SolaimanLipi", "Kohinoor Bangla", "Bangla Sangam MN", "Bangla MN", "Arial Unicode MS"),
+    "bengali": ("Hind Siliguri", "Noto Sans Bengali", "Noto Serif Bengali", "Nirmala UI", "Vrinda", "Shonar Bangla", "Kalpurush", "SolaimanLipi", "Kohinoor Bangla", "Bangla Sangam MN", "Bangla MN", "Arial Unicode MS"),
 }
 
 
@@ -41,12 +41,12 @@ def infer_font_purpose(font_name: str, default="body") -> str:
     if any(token in name for token in ("mono", "menlo", "monaco", "courier", "console")):
         return "mono"
     if any(token in name for token in (
-        "serif", "baskerville", "didot", "bodoni", "garamond", "georgia",
+        "serif", "playfair", "baskerville", "didot", "bodoni", "garamond", "georgia",
         "charter", "book antiqu", "bell mt", "calisto", "times new roman",
     )):
         return "editorial"
     if any(token in name for token in (
-        "avenir", "helvetica", "arial", "inter", "montserrat", "poppins",
+        "barlow", "syne", "avenir", "helvetica", "arial", "inter", "montserrat", "poppins",
         "roboto", "segoe", "gill sans", "league spartan", "manrope",
         "futura", "verdana", "century gothic", "open sans", "source sans",
     )):
@@ -77,7 +77,13 @@ def _discover_system_fonts():
     except Exception:
         pass
     if not found:
-        found.update(["Arial", "Helvetica", "Times New Roman", "Georgia", "Courier New", "Verdana", "Segoe UI", "Calibri"])
+        found.update(["Arial", "Helvetica", "Helvetica Neue", "Times New Roman", "Georgia", "Courier New", "Verdana", "Segoe UI", "Calibri"])
+    # Always include Motion Resolve's bundled OFL font families so headless / script
+    # contexts resolve them identically to Qt GUI mode.
+    found.update([
+        "Syne", "Barlow", "Playfair Display", "DM Serif Display",
+        "Pinyon Script", "JetBrains Mono", "Hind Siliguri", "Noto Sans Bengali",
+    ])
     return found
 
 

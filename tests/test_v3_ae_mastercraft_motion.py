@@ -123,3 +123,11 @@ def test_preset_preview_canvas_supports_live_motion_preview():
     assert canvas._is_animating is True
     canvas.stop_preview_animation()
     assert canvas._is_animating is False
+
+
+def test_font_catalog_resolves_bundled_studio_fonts_even_without_gui():
+    from core.font_catalog import _discover_system_fonts
+
+    discovered = _discover_system_fonts()
+    for fam in ("Syne", "Barlow", "Playfair Display", "DM Serif Display", "JetBrains Mono", "Hind Siliguri", "Noto Sans Bengali"):
+        assert fam in discovered
