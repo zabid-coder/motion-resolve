@@ -615,9 +615,9 @@ class TemplatesTab(QWidget):
 
         self.inspector_layout.addLayout(ctrl_bar)
 
-        # Setup 60fps / 40fps playback timer (~25ms interval)
+        # True 60fps playback timer (16ms interval)
         self.playback_timer = QTimer(self)
-        self.playback_timer.setInterval(25)
+        self.playback_timer.setInterval(16)
         self.playback_timer.timeout.connect(self._on_playback_tick)
         self.timer = self.playback_timer  # alias
 
@@ -751,7 +751,8 @@ class TemplatesTab(QWidget):
         self.is_playing = not self.is_playing
         if self.is_playing:
             self.btn_play.setText("❚❚")
-            self.playback_timer.start(25)
+            self._smooth_phase = float(self.slider_scrub.value())
+            self.playback_timer.start(16)
         else:
             self.btn_play.setText("▶")
             self.playback_timer.stop()
@@ -759,9 +760,19 @@ class TemplatesTab(QWidget):
     def _on_playback_tick(self):
         if not self.is_playing:
             return
-        val = self.slider_scrub.value()
-        next_val = (val + 1) if val < 100 else 0
-        self.slider_scrub.setValue(next_val)
+        dur = max(0.5, float(self.active_template.duration_default) if self.active_template else 3.0)
+        # Smooth 60fps time stepping (~16ms per frame)
+        step = 100.0 / max(20.0, dur * 60.0)
+        self._smooth_phase = getattr(self, "_smooth_phase", float(self.slider_scrub.value())) + step
+        if self._smooth_phase > 100.0:
+            self._smooth_phase = 0.0
+        self.canvas_area.set_playback_phase(self._smooth_phase / 100.0)
+        self._update_timecode(self._smooth_phase / 100.0)
+        int_val = int(round(self._smooth_phase))
+        if int_val != self.slider_scrub.value():
+            self.slider_scrub.blockSignals(True)
+            self.slider_scrub.setValue(int_val)
+            self.slider_scrub.blockSignals(False)
 
     def _on_scrub_changed(self, val: int):
         phase = max(0.0, min(1.0, float(val) / 100.0))

@@ -27,13 +27,87 @@ from ui_qt.theme import (
 
 
 class PresetPreviewCanvas(QWidget):
-    """High-fidelity Text+ typography preview canvas rendering real character strokes, drop shadows, and boxes."""
+    """High-fidelity Text+ typography preview canvas with 60fps hover AE motion preview."""
 
     def __init__(self, preset_data, parent=None):
         super().__init__(parent)
         self.preset_data = preset_data
         self.setFixedHeight(84)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+        self._is_animating = False
+        self._anim_phase = 0.5  # resting hold frame
+        self._anim_timer = QTimer(self)
+        self._anim_timer.setInterval(16)  # 60fps
+        self._anim_timer.timeout.connect(self._on_anim_tick)
+
+    def start_preview_animation(self):
+        self._is_animating = True
+        self._anim_phase = 0.0
+        self._anim_timer.start()
+        self.update()
+
+    def stop_preview_animation(self):
+        self._is_animating = False
+        self._anim_timer.stop()
+        self._anim_phase = 0.5
+        self.update()
+
+    def _on_anim_tick(self):
+        if not self._is_animating:
+            return
+        self._anim_phase += 0.011  # ~1.5s loop at 60fps
+        if self._anim_phase > 1.0:
+            self._anim_phase = 0.0
+        self.update()
+
+    def _compute_motion_transform(self, h):
+        """Evaluate AE Speed-Graph entrance -> living hold -> fast whip exit."""
+        if not self._is_animating:
+            return 0.0, 0.0, 1.0, 1.0
+        from core.templates.motion_curves import cubic_bezier
+
+        p = self._anim_phase
+        anim_in = str(self.preset_data.get("animation_in") or "slide_up_blur").lower()
+        anim_out = str(self.preset_data.get("animation_out") or "blur_out").lower()
+
+        dx, dy, scale, opacity = 0.0, 0.0, 1.0, 1.0
+        if p < 0.34:
+            u = p / 0.34
+            e_whip = cubic_bezier("aeWhipOut", u)
+            e_snap = cubic_bezier("aeEditorialSnap", u)
+            e_cine = cubic_bezier("aeCinemaDrift", u)
+            if anim_in in ("zoom_punch", "pop_in", "bounce_pop", "char_pop"):
+                scale = 0.72 + 0.28 * e_snap
+                opacity = min(1.0, u * 3.2)
+            elif anim_in == "slam_drop":
+                scale = 1.38 - 0.38 * e_whip
+                dy = -14.0 * (1.0 - e_whip)
+                opacity = min(1.0, u * 4.0)
+            elif anim_in in ("fade_in_slow", "char_blur"):
+                scale = 0.96 + 0.04 * e_cine
+                opacity = e_cine
+            elif anim_in == "write_on":
+                dx = -10.0 * (1.0 - e_whip)
+                opacity = min(1.0, u * 2.4)
+            elif anim_in in ("glitch_zoom", "flicker", "scribble"):
+                scale = 0.90 + 0.10 * e_whip
+                dx = (3.5 if int(u * 12) % 2 == 0 else -3.5) * (1.0 - u)
+                opacity = min(1.0, u * 3.5)
+            else:
+                dy = 18.0 * (1.0 - e_whip)
+                opacity = min(1.0, u * 2.5)
+        elif p < 0.78:
+            # Living Hold: subtle 2.5% filmic camera push
+            hu = (p - 0.34) / 0.44
+            scale = 1.0 + 0.025 * hu
+        else:
+            # Fast asymmetric AE Whip-Out
+            ou = (p - 0.78) / 0.22
+            e_out = cubic_bezier("aeWhipIn", ou)
+            scale = 1.025 * (1.0 - 0.14 * e_out) if "scale" in anim_out else 1.025
+            dy = 14.0 * e_out if "slide" in anim_out else 0.0
+            opacity = max(0.0, 1.0 - e_out)
+        return dx, dy, scale, opacity
 
     def set_preset_data(self, preset_data):
         self.preset_data = preset_data
@@ -47,27 +121,30 @@ class PresetPreviewCanvas(QWidget):
         w = float(self.width())
         h = float(self.height())
 
-        # Restrained, style-tinted preview plate instead of the same flat tile
-        # for every preset.
-        accent_data = self.preset_data.get("accent_color") or self.preset_data.get("color", [0.78, 0.56, 0.39, 1.0])
+        # Studio Obsidian neutral preview stage with razor-subtle accent edge
+        accent_data = self.preset_data.get("accent_color") or self.preset_data.get("color", [0.91, 0.25, 0.17, 1.0])
         accent = QColor(*(int(max(0, min(1, float(v))) * 255) for v in accent_data[:3]))
         bg_rect = QRectF(0, 0, w, h)
         gradient = QLinearGradient(0, 0, w, h)
-        base = QColor("#111116")
-        # QWidget's default backing surface is light on some Qt styles. Paint an
-        # opaque dark base first so the translucent accent never composites to
-        # white in the gallery preview.
+        base = QColor("#0D0E12")
         painter.fillRect(bg_rect, base)
         tint = QColor(
-            int(base.red() * 0.74 + accent.red() * 0.26),
-            int(base.green() * 0.74 + accent.green() * 0.26),
-            int(base.blue() * 0.74 + accent.blue() * 0.26),
+            int(base.red() * 0.90 + accent.red() * 0.10),
+            int(base.green() * 0.90 + accent.green() * 0.10),
+            int(base.blue() * 0.90 + accent.blue() * 0.10),
         )
         gradient.setColorAt(0.0, tint)
         gradient.setColorAt(1.0, base)
-        painter.setPen(QPen(QColor(accent.red(), accent.green(), accent.blue(), 85), 1))
+        painter.setPen(QPen(QColor(accent.red(), accent.green(), accent.blue(), 60), 1))
         painter.setBrush(QBrush(gradient))
         painter.drawRoundedRect(bg_rect, 6, 6)
+
+        dx_m, dy_m, sc_m, op_m = self._compute_motion_transform(h)
+        painter.save()
+        painter.setOpacity(max(0.0, min(1.0, op_m)))
+        painter.translate(w / 2.0 + dx_m, h / 2.0 + dy_m)
+        painter.scale(sc_m, sc_m)
+        painter.translate(-w / 2.0, -h / 2.0)
 
         text = self.preset_data.get("text", "PREVIEW")
         hero_line_text = str(self.preset_data.get("main_word") or "").strip().upper()
@@ -403,6 +480,7 @@ class PresetPreviewCanvas(QWidget):
                 cursor_y += line_heights[i] + (line_gaps[i] if i < len(line_gaps) else 0.0)
         else:
             painter.fillPath(path, QBrush(fill_qcolor))
+        painter.restore()
 
 
 class PresetCardWidget(QFrame):
@@ -528,6 +606,16 @@ class PresetCardWidget(QFrame):
             bot_row.addWidget(self.btn_del)
 
         layout.addLayout(bot_row)
+
+    def enterEvent(self, event):
+        if hasattr(self, "preview"):
+            self.preview.start_preview_animation()
+        super().enterEvent(event)
+
+    def leaveEvent(self, event):
+        if hasattr(self, "preview"):
+            self.preview.stop_preview_animation()
+        super().leaveEvent(event)
 
     def mousePressEvent(self, event):
         self.clicked.emit(self.preset_data)

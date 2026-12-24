@@ -31,7 +31,7 @@
     0.0,
     0.0,
     0.0,
-    0.86
+    0.85
   ],
   "shadow_offset": [
     0.003,
@@ -50,5 +50,7 @@
     0.36,
     1.0
   ],
-  "use_2color": false
+  "use_2color": false,
+  "glow_enabled": false,
+  "glow_amount": 0.0
 }

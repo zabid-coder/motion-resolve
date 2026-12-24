@@ -77,11 +77,6 @@
         "center_y": "param:pos_y",
         "offset_y": 0.0,
         "count": true,
-        "soft_glow": {
-          "gain": 0.36,
-          "size": 11.0,
-          "threshold": 0.4
-        },
         "shadow": {
           "opacity": 0.42,
           "softness": 0.032,
@@ -115,12 +110,12 @@
             {
               "time": 0.52,
               "value": -0.01,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             },
             {
               "time": 1.07,
               "value": 0,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             }
           ]
         },
@@ -201,7 +196,7 @@
             {
               "time": 0.77,
               "value": 1,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             }
           ]
         },

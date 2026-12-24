@@ -33,7 +33,7 @@
     0.06,
     1.0
   ],
-  "stroke_thickness": 0.05,
+  "stroke_thickness": 0.042,
   "shadow_enabled": true,
   "shadow_color": [
     1.0,
@@ -47,8 +47,8 @@
     -0.004
   ],
   "box_enabled": false,
-  "glow_enabled": true,
-  "glow_amount": 0.55,
+  "glow_enabled": false,
+  "glow_amount": 0.0,
   "animation_in": "slam_drop",
   "animation_out": "scale_out",
   "description": "Impact-condensed slam with red rim-light bounce — tournament broadcast intensity.",

@@ -46,5 +46,6 @@
   "description": "Quiet Swiss hierarchy with tonal split emphasis — clean studio interview captions.",
   "hero_font": "JetBrains Mono",
   "hero_style": "Regular",
-  "hero_size_multiplier": 1.06
+  "hero_size_multiplier": 1.06,
+  "glow_amount": 0.0
 }

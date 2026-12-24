@@ -43,5 +43,7 @@
   "main_word": "FRAME COUNT",
   "hero_font": "Barlow",
   "hero_style": "Bold",
-  "hero_size_multiplier": 1.12
+  "hero_size_multiplier": 1.12,
+  "glow_enabled": false,
+  "glow_amount": 0.0
 }

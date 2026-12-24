@@ -44,6 +44,6 @@
   "hero_font": "Playfair Display",
   "hero_style": "Bold Italic",
   "hero_size_multiplier": 1.15,
-  "glow_enabled": true,
-  "glow_amount": 0.35
+  "glow_enabled": false,
+  "glow_amount": 0.0
 }

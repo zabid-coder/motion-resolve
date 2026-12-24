@@ -18,7 +18,7 @@
     1.0
   ],
   "glow_enabled": false,
-  "glow_amount": 0.5,
+  "glow_amount": 0.0,
   "stroke_enabled": false,
   "shadow_enabled": true,
   "box_enabled": true,

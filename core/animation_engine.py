@@ -443,6 +443,17 @@ class AnimationEngine:
             # Override stale template keyframes when reusing this Text+ clip.
             mr_trans.Size.SetExpression("1.0")
 
+        # Enable native 180-degree Fusion optical Motion Blur on moving preset transforms
+        if hasattr(mr_trans, "SetInput"):
+            try:
+                has_motion = bool(size_expr_parts or effect_in or effect_out)
+                mr_trans.SetInput("MotionBlur", 1 if has_motion else 0)
+                if has_motion:
+                    mr_trans.SetInput("Quality", 6)
+                    mr_trans.SetInput("ShutterAngle", 180.0)
+            except Exception:
+                pass
+
         fade_tool = self._get_fade(comp)
         if blend_expr_parts:
             expr = " * ".join(f"({part})" for part in blend_expr_parts)

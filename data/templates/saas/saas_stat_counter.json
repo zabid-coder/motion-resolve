@@ -122,7 +122,7 @@
             {
               "time": 0.6,
               "value": 1,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             }
           ]
         },
@@ -133,12 +133,12 @@
             {
               "time": 0.0,
               "value": -0.02,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             },
             {
               "time": 0.6,
               "value": 0,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             }
           ]
         },
@@ -149,12 +149,12 @@
             {
               "time": 0.1,
               "value": 1,
-              "easing": "expoIn"
+              "easing": "aeWhipIn"
             },
             {
               "time": 0.45,
               "value": 0.96,
-              "easing": "expoOut"
+              "easing": "aeWhipIn"
             }
           ]
         },
@@ -193,7 +193,7 @@
         "alignment": "center",
         "count": true,
         "soft_glow": {
-          "gain": 0.32,
+          "gain": 0.28,
           "size": 11.0,
           "threshold": 0.42
         },
@@ -230,12 +230,12 @@
             {
               "time": 0.52,
               "value": -0.01,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             },
             {
               "time": 1.07,
               "value": 0,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             }
           ]
         },
@@ -305,12 +305,12 @@
             {
               "time": 0.52,
               "value": -0.01,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             },
             {
               "time": 1.07,
               "value": 0,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             }
           ]
         },
@@ -366,12 +366,12 @@
             {
               "time": 0.35,
               "value": 0,
-              "easing": "expoInOut"
+              "easing": "aeWhipOut"
             },
             {
               "time": 0.9,
               "value": 1,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             }
           ]
         },

@@ -51,11 +51,6 @@
         "stagger": {
           "delay": 1.0
         },
-        "soft_glow": {
-          "gain": 0.36,
-          "size": 11.0,
-          "threshold": 0.4
-        },
         "shadow": {
           "opacity": 0.42,
           "softness": 0.032,
@@ -94,7 +89,7 @@
             {
               "time": 0.5,
               "value": 1.0,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             }
           ]
         },
@@ -121,12 +116,12 @@
             {
               "time": 0.0,
               "value": 1,
-              "easing": "expoIn"
+              "easing": "aeWhipIn"
             },
             {
               "time": 0.25,
               "value": 0.8,
-              "easing": "expoOut"
+              "easing": "aeWhipIn"
             }
           ]
         }

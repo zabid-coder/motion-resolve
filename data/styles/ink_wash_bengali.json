@@ -45,5 +45,6 @@
   "animation_out": "blur_out",
   "description": "Bangla display type on an ink-wash warmth grade — editorial subtitling with soul.",
   "hero_font": "Hind Siliguri",
-  "hero_style": "Bold"
+  "hero_style": "Bold",
+  "glow_amount": 0.0
 }

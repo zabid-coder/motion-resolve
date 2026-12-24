@@ -43,5 +43,7 @@
   "animation_out": "blur_out",
   "use_2color": true,
   "main_word": "SPEED UP",
-  "hero_font": "Barlow"
+  "hero_font": "Barlow",
+  "glow_enabled": false,
+  "glow_amount": 0.0
 }

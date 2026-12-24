@@ -51,6 +51,6 @@
   "hero_font": "JetBrains Mono",
   "hero_style": "Regular",
   "hero_size_multiplier": 1.04,
-  "glow_enabled": true,
-  "glow_amount": 0.28
+  "glow_enabled": false,
+  "glow_amount": 0.0
 }

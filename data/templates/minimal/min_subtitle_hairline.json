@@ -77,11 +77,6 @@
         "role": "headline",
         "alignment": "center",
         "text_width": 0.76,
-        "soft_glow": {
-          "gain": 0.18,
-          "size": 9.0,
-          "threshold": 0.58
-        },
         "shadow": {
           "opacity": 0.42,
           "softness": 0.032,
@@ -115,12 +110,12 @@
             {
               "time": 0.0,
               "value": 12.0,
-              "easing": "expoOut"
+              "easing": "aeCinemaDrift"
             },
             {
               "time": 1.2,
               "value": 0,
-              "easing": "expoOut"
+              "easing": "aeCinemaDrift"
             }
           ]
         },
@@ -131,12 +126,12 @@
             {
               "time": 0.0,
               "value": 1.4300000000000002,
-              "easing": "expoOut"
+              "easing": "aeCinemaDrift"
             },
             {
               "time": 1.6,
               "value": 1.08,
-              "easing": "expoOut"
+              "easing": "aeCinemaDrift"
             }
           ]
         },
@@ -147,12 +142,12 @@
             {
               "time": 0.0,
               "value": 1,
-              "easing": "quartInOut"
+              "easing": "cubicIn"
             },
             {
               "time": 0.7,
               "value": 0,
-              "easing": "quartInOut"
+              "easing": "cubicIn"
             }
           ]
         },
@@ -163,12 +158,28 @@
             {
               "time": 0.0,
               "value": 0,
-              "easing": "expoIn"
+              "easing": "aeWhipIn"
             },
             {
               "time": 0.7,
               "value": 8.0,
-              "easing": "expoOut"
+              "easing": "aeWhipIn"
+            }
+          ]
+        },
+        {
+          "property": "scale",
+          "phase": "hold",
+          "keyframes": [
+            {
+              "time": 0.0,
+              "value": 1.0,
+              "easing": "linear"
+            },
+            {
+              "time": 1.0,
+              "value": 1.032,
+              "easing": "linear"
             }
           ]
         }
@@ -213,12 +224,12 @@
             {
               "time": 0.5,
               "value": 0,
-              "easing": "expoInOut"
+              "easing": "aeCinemaDrift"
             },
             {
               "time": 1.4,
               "value": 1,
-              "easing": "expoOut"
+              "easing": "aeCinemaDrift"
             }
           ]
         },
@@ -293,12 +304,12 @@
             {
               "time": 0.85,
               "value": -0.01,
-              "easing": "expoOut"
+              "easing": "aeCinemaDrift"
             },
             {
               "time": 1.65,
               "value": 0,
-              "easing": "expoOut"
+              "easing": "aeCinemaDrift"
             }
           ]
         },

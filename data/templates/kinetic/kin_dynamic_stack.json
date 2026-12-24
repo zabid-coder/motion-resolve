@@ -58,7 +58,7 @@
         "offset_y": -0.025,
         "center_y": "param:pos_y",
         "soft_glow": {
-          "gain": 0.38,
+          "gain": 0.28,
           "size": 12.0,
           "threshold": 0.38
         },
@@ -95,12 +95,12 @@
             {
               "time": 0.0,
               "value": 1.55,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             },
             {
               "time": 0.4,
               "value": 1.0,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             }
           ]
         },
@@ -111,12 +111,12 @@
             {
               "time": 0.0,
               "value": -5.0,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             },
             {
               "time": 0.4,
               "value": 0.0,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             }
           ]
         },
@@ -127,12 +127,12 @@
             {
               "time": 0.0,
               "value": 8.0,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             },
             {
               "time": 0.25,
               "value": 0,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             }
           ]
         },
@@ -143,12 +143,12 @@
             {
               "time": 0.0,
               "value": 1,
-              "easing": "expoIn"
+              "easing": "aeWhipIn"
             },
             {
               "time": 0.22,
               "value": 1.12,
-              "easing": "expoOut"
+              "easing": "aeWhipIn"
             }
           ]
         },
@@ -227,7 +227,7 @@
             {
               "time": 0.77,
               "value": 1,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             }
           ]
         },

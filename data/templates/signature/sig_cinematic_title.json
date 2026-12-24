@@ -101,11 +101,6 @@
             0,
             0
           ]
-        },
-        "soft_glow": {
-          "gain": 0.3,
-          "size": 10.0,
-          "threshold": 0.45
         }
       },
       "motion_tracks": [
@@ -132,12 +127,12 @@
             {
               "time": 0.0,
               "value": 16.0,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             },
             {
               "time": 1.4,
               "value": 0,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             }
           ]
         },
@@ -148,12 +143,12 @@
             {
               "time": 0.0,
               "value": 1.62,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             },
             {
               "time": 2.0,
               "value": 1.16,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             }
           ]
         },
@@ -164,12 +159,12 @@
             {
               "time": 0.0,
               "value": 1,
-              "easing": "quartInOut"
+              "easing": "cubicIn"
             },
             {
               "time": 0.9,
               "value": 0,
-              "easing": "quartInOut"
+              "easing": "cubicIn"
             }
           ]
         },
@@ -180,12 +175,12 @@
             {
               "time": 0.0,
               "value": 0,
-              "easing": "expoIn"
+              "easing": "aeWhipIn"
             },
             {
               "time": 0.9,
               "value": 12.0,
-              "easing": "expoOut"
+              "easing": "aeWhipIn"
             }
           ]
         },
@@ -196,12 +191,28 @@
             {
               "time": 0.0,
               "value": 1.16,
-              "easing": "cubicIn"
+              "easing": "aeWhipIn"
             },
             {
               "time": 1.0,
               "value": 1.3,
-              "easing": "cubicIn"
+              "easing": "aeWhipIn"
+            }
+          ]
+        },
+        {
+          "property": "scale",
+          "phase": "hold",
+          "keyframes": [
+            {
+              "time": 0.0,
+              "value": 1.0,
+              "easing": "linear"
+            },
+            {
+              "time": 1.0,
+              "value": 1.024,
+              "easing": "linear"
             }
           ]
         }
@@ -243,12 +254,12 @@
             {
               "time": 0.6,
               "value": 0,
-              "easing": "expoInOut"
+              "easing": "aeWhipOut"
             },
             {
               "time": 1.6,
               "value": 1,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             }
           ]
         },
@@ -325,12 +336,12 @@
             {
               "time": 1.0,
               "value": -0.01,
-              "easing": "quintOut"
+              "easing": "aeWhipOut"
             },
             {
               "time": 1.9,
               "value": 0,
-              "easing": "quintOut"
+              "easing": "aeWhipOut"
             }
           ]
         },

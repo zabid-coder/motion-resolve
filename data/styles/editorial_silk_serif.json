@@ -43,5 +43,7 @@
   "animation_out": "blur_out",
   "use_2color": true,
   "main_word": "TIMELESS",
-  "hero_font": "Playfair Display"
+  "hero_font": "Playfair Display",
+  "glow_enabled": false,
+  "glow_amount": 0.0
 }

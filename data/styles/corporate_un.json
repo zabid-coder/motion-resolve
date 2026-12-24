@@ -52,5 +52,7 @@
     0.16,
     1.0
   ],
-  "use_2color": false
+  "use_2color": false,
+  "glow_enabled": false,
+  "glow_amount": 0.0
 }

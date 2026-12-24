@@ -39,11 +39,11 @@
     0.0
   ],
   "box_enabled": false,
-  "glow_enabled": true,
+  "glow_enabled": false,
   "animation_in": "fade_in_slow",
   "animation_out": "blur_out",
   "description": "Letterpress noir title with extreme tracking and filmic falloff — prestige documentary opener.",
   "hero_font": "Playfair Display",
   "hero_style": "Bold",
-  "glow_amount": 0.3
+  "glow_amount": 0.0
 }

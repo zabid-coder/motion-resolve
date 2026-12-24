@@ -105,7 +105,7 @@
             {
               "time": 0.6,
               "value": 1,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             }
           ]
         },
@@ -116,12 +116,12 @@
             {
               "time": 0.0,
               "value": 1,
-              "easing": "expoIn"
+              "easing": "aeWhipIn"
             },
             {
               "time": 0.25,
               "value": 0.85,
-              "easing": "expoOut"
+              "easing": "aeWhipIn"
             }
           ]
         },
@@ -161,11 +161,6 @@
         "stagger": {
           "delay": 1.0
         },
-        "soft_glow": {
-          "gain": 0.32,
-          "size": 11.0,
-          "threshold": 0.42
-        },
         "shadow": {
           "opacity": 0.42,
           "softness": 0.032,
@@ -204,7 +199,7 @@
             {
               "time": 0.5,
               "value": 1.0,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             }
           ]
         },
@@ -231,12 +226,12 @@
             {
               "time": 0.0,
               "value": 1,
-              "easing": "expoIn"
+              "easing": "aeWhipIn"
             },
             {
               "time": 0.25,
               "value": 0.8,
-              "easing": "expoOut"
+              "easing": "aeWhipIn"
             }
           ]
         }
@@ -291,12 +286,12 @@
             {
               "time": 0.35,
               "value": -0.04728888888888889,
-              "easing": "quintOut"
+              "easing": "aeWhipOut"
             },
             {
               "time": 0.8,
               "value": 0,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             }
           ]
         },
@@ -323,12 +318,12 @@
             {
               "time": 0.0,
               "value": 1,
-              "easing": "expoIn"
+              "easing": "aeWhipIn"
             },
             {
               "time": 0.25,
               "value": 0.85,
-              "easing": "expoOut"
+              "easing": "aeWhipIn"
             }
           ]
         }
@@ -372,7 +367,7 @@
             {
               "time": 0.6,
               "value": 1,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             }
           ]
         },
@@ -383,12 +378,12 @@
             {
               "time": 0.0,
               "value": 1,
-              "easing": "expoIn"
+              "easing": "aeWhipIn"
             },
             {
               "time": 0.25,
               "value": 0.85,
-              "easing": "expoOut"
+              "easing": "aeWhipIn"
             }
           ]
         },

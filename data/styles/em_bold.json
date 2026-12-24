@@ -43,5 +43,7 @@
     0.25,
     0.17,
     1.0
-  ]
+  ],
+  "glow_enabled": false,
+  "glow_amount": 0.0
 }

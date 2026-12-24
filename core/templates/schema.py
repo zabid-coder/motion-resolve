@@ -57,6 +57,10 @@ class EasingToken(str, Enum):
     BACK_IN = "backIn"
     SPRING = "spring"      # damped multi-key spring (expanded at compile time)
     HOLD = "hold"
+    AE_WHIP_OUT = "aeWhipOut"
+    AE_WHIP_IN = "aeWhipIn"
+    AE_CINEMA_DRIFT = "aeCinemaDrift"
+    AE_EDITORIAL_SNAP = "aeEditorialSnap"
 
 
 @dataclass

@@ -387,15 +387,17 @@ class FusionCompiler:
         xf = self._add(comp, "Transform", f"MR_XF_{sl.id}", col, 2)
         xf.Input.ConnectTo(head)
         xf.SetInput("Pivot", [float(sl.cx), float(sl.cy)])
-        self._animate_point(
-            xf, "Center",
-            self._map(plan.get("translate_x"), lambda v: 0.5 + fit.dx(v)),
-            self._map(plan.get("translate_y"), lambda v: 0.5 + fit.dy(v)),
-            rs, (0.5, 0.5),
-        )
+        tx_keys = self._map(plan.get("translate_x"), lambda v: 0.5 + fit.dx(v))
+        ty_keys = self._map(plan.get("translate_y"), lambda v: 0.5 + fit.dy(v))
+        self._animate_point(xf, "Center", tx_keys, ty_keys, rs, (0.5, 0.5))
         scale = plan.get("scale") or plan.get("scale_x") or plan.get("scale_y")
         self._animate_scalar(xf, "Size", scale, rs, 1.0)
         self._animate_scalar(xf, "Angle", plan.get("rotation"), rs, 0.0)
+        # Enable native 180-degree optical Motion Blur on moving Fusion Transform nodes
+        if any(self._is_animated(k) for k in (tx_keys, ty_keys, scale, plan.get("rotation"))):
+            xf.SetInput("MotionBlur", 1)
+            xf.SetInput("Quality", 6)
+            xf.SetInput("ShutterAngle", 180.0)
         return xf.Output
 
     def _apply_follower(self, tp, sl, plan, rs, fit) -> bool:

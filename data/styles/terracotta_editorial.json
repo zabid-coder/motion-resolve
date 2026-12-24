@@ -46,5 +46,6 @@
   "glow_enabled": false,
   "animation_in": "slide_up_blur",
   "animation_out": "blur_out",
-  "description": "Warm magazine spread: serif headline, script accent word, terracotta ink."
+  "description": "Warm magazine spread: serif headline, script accent word, terracotta ink.",
+  "glow_amount": 0.0
 }

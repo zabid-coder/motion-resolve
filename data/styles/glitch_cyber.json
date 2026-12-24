@@ -26,7 +26,7 @@
   ],
   "stroke_thickness": 0.012,
   "glow_enabled": true,
-  "glow_amount": 0.4,
+  "glow_amount": 0.38,
   "shadow_enabled": true,
   "box_enabled": false,
   "animation_in": "glitch_zoom",

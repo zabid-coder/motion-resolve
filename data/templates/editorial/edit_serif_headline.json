@@ -105,12 +105,12 @@
             {
               "time": 0.0,
               "value": -0.02,
-              "easing": "expoOut"
+              "easing": "aeCinemaDrift"
             },
             {
               "time": 0.5,
               "value": 0,
-              "easing": "expoOut"
+              "easing": "aeCinemaDrift"
             }
           ]
         },
@@ -121,12 +121,12 @@
             {
               "time": 0.0,
               "value": 6.0,
-              "easing": "expoOut"
+              "easing": "aeCinemaDrift"
             },
             {
               "time": 0.45,
               "value": 0,
-              "easing": "expoOut"
+              "easing": "aeCinemaDrift"
             }
           ]
         },
@@ -163,11 +163,6 @@
         "character_spacing": 1.0,
         "alignment": "left",
         "text_width": 0.76,
-        "soft_glow": {
-          "gain": 0.22,
-          "size": 10.0,
-          "threshold": 0.52
-        },
         "shadow": {
           "opacity": 0.42,
           "softness": 0.032,

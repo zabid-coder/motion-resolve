@@ -50,5 +50,7 @@
   "animation_out": "blur_out",
   "use_2color": true,
   "main_word": "BREAKTHROUGH",
-  "hero_font": "Syne"
+  "hero_font": "Syne",
+  "glow_enabled": false,
+  "glow_amount": 0.0
 }

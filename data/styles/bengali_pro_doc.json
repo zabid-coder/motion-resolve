@@ -53,5 +53,7 @@
   "animation_out": "blur_out",
   "use_2color": true,
   "main_word": "ইতিহাসের",
-  "hero_font": "Hind Siliguri"
+  "hero_font": "Hind Siliguri",
+  "glow_enabled": false,
+  "glow_amount": 0.0
 }

@@ -155,7 +155,7 @@
             {
               "time": 0.65,
               "value": 1,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             }
           ]
         },
@@ -166,12 +166,12 @@
             {
               "time": 0.0,
               "value": -0.025,
-              "easing": "quintOut"
+              "easing": "aeWhipOut"
             },
             {
               "time": 0.65,
               "value": 0,
-              "easing": "quintOut"
+              "easing": "aeWhipOut"
             }
           ]
         },
@@ -182,12 +182,12 @@
             {
               "time": 0.1,
               "value": 1,
-              "easing": "expoIn"
+              "easing": "aeWhipIn"
             },
             {
               "time": 0.55,
               "value": 0.96,
-              "easing": "expoOut"
+              "easing": "aeWhipIn"
             }
           ]
         },
@@ -225,11 +225,6 @@
         "color": "param:accent_color",
         "shadow": {
           "off": true
-        },
-        "soft_glow": {
-          "gain": 0.3,
-          "size": 10.0,
-          "threshold": 0.45
         }
       },
       "motion_tracks": [
@@ -261,7 +256,7 @@
             {
               "time": 0.8,
               "value": 1,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             }
           ]
         },
@@ -334,12 +329,12 @@
             {
               "time": 0.35,
               "value": 8.0,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             },
             {
               "time": 1.05,
               "value": 0,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             }
           ]
         },
@@ -350,12 +345,12 @@
             {
               "time": 0.35,
               "value": -0.012,
-              "easing": "quintOut"
+              "easing": "aeWhipOut"
             },
             {
               "time": 1.05,
               "value": 0,
-              "easing": "quintOut"
+              "easing": "aeWhipOut"
             }
           ]
         },
@@ -422,12 +417,12 @@
             {
               "time": 0.7,
               "value": -0.01,
-              "easing": "quintOut"
+              "easing": "aeWhipOut"
             },
             {
               "time": 1.2,
               "value": 0,
-              "easing": "quintOut"
+              "easing": "aeWhipOut"
             }
           ]
         },

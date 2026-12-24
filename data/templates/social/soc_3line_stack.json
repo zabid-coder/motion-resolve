@@ -60,11 +60,6 @@
         "center_x": 0.5,
         "center_y": "param:pos_y",
         "offset_y": -0.005,
-        "soft_glow": {
-          "gain": 0.36,
-          "size": 11.0,
-          "threshold": 0.4
-        },
         "shadow": {
           "opacity": 0.42,
           "softness": 0.032,
@@ -98,12 +93,12 @@
             {
               "time": 0.0,
               "value": 1.55,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             },
             {
               "time": 0.4,
               "value": 1.0,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             }
           ]
         },
@@ -114,12 +109,12 @@
             {
               "time": 0.0,
               "value": -5.0,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             },
             {
               "time": 0.4,
               "value": 0.0,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             }
           ]
         },
@@ -130,12 +125,12 @@
             {
               "time": 0.0,
               "value": 8.0,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             },
             {
               "time": 0.25,
               "value": 0,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             }
           ]
         },
@@ -146,12 +141,12 @@
             {
               "time": 0.0,
               "value": 1,
-              "easing": "expoIn"
+              "easing": "aeWhipIn"
             },
             {
               "time": 0.22,
               "value": 1.12,
-              "easing": "expoOut"
+              "easing": "aeWhipIn"
             }
           ]
         },
@@ -232,7 +227,7 @@
             {
               "time": 0.77,
               "value": 1,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             }
           ]
         },

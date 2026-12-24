@@ -110,12 +110,12 @@
             {
               "time": 0.0,
               "value": 0,
-              "easing": "expoInOut"
+              "easing": "aeWhipOut"
             },
             {
               "time": 0.7,
               "value": 1,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             }
           ]
         },
@@ -126,12 +126,12 @@
             {
               "time": 0.15,
               "value": 1,
-              "easing": "expoIn"
+              "easing": "aeWhipIn"
             },
             {
               "time": 0.6,
               "value": 0,
-              "easing": "expoOut"
+              "easing": "aeWhipIn"
             }
           ]
         },
@@ -176,17 +176,12 @@
         ],
         "font_bn": "Hind Siliguri",
         "shadow": {
-          "opacity": 0.45,
+          "opacity": 0.42,
           "softness": 0.035,
           "offset": [
             0,
             -0.003
           ]
-        },
-        "soft_glow": {
-          "gain": 0.3,
-          "size": 10.0,
-          "threshold": 0.45
         }
       },
       "motion_tracks": [
@@ -213,12 +208,12 @@
             {
               "time": 0.15,
               "value": 9.0,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             },
             {
               "time": 0.9,
               "value": 0,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             }
           ]
         },
@@ -229,12 +224,12 @@
             {
               "time": 0.15,
               "value": 1.55,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             },
             {
               "time": 1.2,
               "value": 1.08,
-              "easing": "expoOut"
+              "easing": "aeWhipOut"
             }
           ]
         },
@@ -261,12 +256,12 @@
             {
               "time": 0.0,
               "value": 1.08,
-              "easing": "cubicIn"
+              "easing": "aeWhipIn"
             },
             {
               "time": 0.4,
               "value": 1.3,
-              "easing": "cubicIn"
+              "easing": "aeWhipIn"
             }
           ]
         }
@@ -294,7 +289,7 @@
         ],
         "font_bn": "Hind Siliguri",
         "shadow": {
-          "opacity": 0.45,
+          "opacity": 0.42,
           "softness": 0.03,
           "offset": [
             0,
@@ -326,12 +321,12 @@
             {
               "time": 0.5,
               "value": -0.012,
-              "easing": "quintOut"
+              "easing": "aeWhipOut"
             },
             {
               "time": 1.1,
               "value": 0,
-              "easing": "quintOut"
+              "easing": "aeWhipOut"
             }
           ]
         },

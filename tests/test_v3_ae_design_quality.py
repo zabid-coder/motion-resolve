@@ -111,6 +111,12 @@ def test_all_73_templates_have_broadcast_presence_and_cross_platform_fonts():
                 or (l.props or {}).get("border_color")
                 or (l.props or {}).get("clip")
                 or (l.props or {}).get("stagger")
+                or any(
+                    str(getattr(kf.easing, "value", kf.easing)) in ("aeWhipOut", "aeWhipIn", "aeCinemaDrift", "aeEditorialSnap")
+                    or tr.phase == "hold"
+                    for tr in (l.motion_tracks or [])
+                    for kf in (tr.keyframes or [])
+                )
                 for l in tpl.layers
             )
             if has_ae_primitive:

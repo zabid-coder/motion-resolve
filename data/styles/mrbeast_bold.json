@@ -24,13 +24,13 @@
     0.05,
     1.0
   ],
-  "stroke_thickness": 0.06,
+  "stroke_thickness": 0.042,
   "shadow_enabled": true,
   "shadow_color": [
     0.0,
     0.0,
     0.0,
-    0.88
+    0.85
   ],
   "shadow_softness": 0.03,
   "shadow_offset": [
@@ -52,5 +52,7 @@
   "hero_style": "Bold",
   "hero_size_multiplier": 1.16,
   "count_up": true,
-  "count_duration": 1.2
+  "count_duration": 1.2,
+  "glow_enabled": false,
+  "glow_amount": 0.0
 }

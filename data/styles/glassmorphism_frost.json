@@ -56,5 +56,6 @@
   "description": "Frosted translucent card with hairline light border — Apple-style glass depth for product films.",
   "hero_font": "Playfair Display",
   "hero_style": "Italic",
-  "hero_size_multiplier": 1.12
+  "hero_size_multiplier": 1.12,
+  "glow_amount": 0.0
 }

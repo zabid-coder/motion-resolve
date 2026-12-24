@@ -50,5 +50,7 @@
   ],
   "hero_font": "DM Serif Display",
   "hero_style": "Italic",
-  "hero_size_multiplier": 1.08
+  "hero_size_multiplier": 1.08,
+  "glow_enabled": false,
+  "glow_amount": 0.0
 }

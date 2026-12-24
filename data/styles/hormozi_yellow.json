@@ -24,13 +24,13 @@
     0.06,
     1.0
   ],
-  "stroke_thickness": 0.055,
+  "stroke_thickness": 0.042,
   "shadow_enabled": true,
   "shadow_color": [
     0.0,
     0.0,
     0.0,
-    0.88
+    0.85
   ],
   "shadow_softness": 0.028,
   "shadow_offset": [
@@ -50,5 +50,7 @@
   "main_word": "EASIEST",
   "hero_font": "Barlow",
   "hero_style": "Bold",
-  "hero_size_multiplier": 1.18
+  "hero_size_multiplier": 1.18,
+  "glow_enabled": false,
+  "glow_amount": 0.0
 }

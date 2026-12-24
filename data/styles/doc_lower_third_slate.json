@@ -53,5 +53,7 @@
   "animation_out": "blur_out",
   "use_2color": true,
   "main_word": "EVIDENCE",
-  "hero_font": "JetBrains Mono"
+  "hero_font": "JetBrains Mono",
+  "glow_enabled": false,
+  "glow_amount": 0.0
 }

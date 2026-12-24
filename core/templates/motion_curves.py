@@ -23,6 +23,11 @@ BEZIER_TOKENS: Dict[str, Tuple[float, float, float, float]] = {
     "softSpring": (0.34, 1.56, 0.64, 1.0),
     "backIn": (0.36, 0.0, 0.66, -0.56),
     "hold": (0.0, 0.0, 1.0, 1.0),
+    # After Effects Speed-Graph Curves (85-90% asymmetric Easy-Ease influence)
+    "aeWhipOut": (0.06, 0.98, 0.12, 1.0),      # explosive whip -> silk feather landing
+    "aeWhipIn": (0.88, 0.0, 0.94, 0.06),       # crisp hold -> fast aerodynamic exit
+    "aeCinemaDrift": (0.14, 0.90, 0.20, 1.0),  # A24 / Netflix ultra-silky deceleration
+    "aeEditorialSnap": (0.16, 1.18, 0.28, 1.06),  # tight 3-4% editorial settle, zero wobble
 }
 
 # "spring" is a real damped spring: it is expanded into extra keys
@@ -229,13 +234,25 @@ def layer_channel_plan(layer, timing: Dict[str, float], intensity: float = 1.0,
         by_prop.setdefault(prop, {}).setdefault(phase, keys)
 
     last = timing["last_frame"]
+    in_end = timing["in_end"]
+    out_start = timing["out_start"]
+    hold_span = max(0.0, out_start - in_end)
     plan: Dict[str, List[Key]] = {}
     for prop, phases in by_prop.items():
         frames: List[Key] = []
         for t, v, e in phases.get("in", []):
             frames.append((round(t * timing["in_scale"], 3), v, e))
+        # Living Hold Phase: normalized t in [0.0..1.0] spans [in_end..out_start]
+        hold_keys = phases.get("hold", [])
+        if hold_keys and hold_span > 1.0:
+            t_max = max((float(k[0]) for k in hold_keys), default=1.0)
+            norm_div = t_max if t_max > 1.0 else 1.0
+            for t, v, e in hold_keys:
+                frac = max(0.0, min(1.0, float(t) / max(1e-6, norm_div)))
+                f = in_end + frac * hold_span
+                frames.append((round(min(out_start, f), 3), v, e))
         for t, v, e in phases.get("out", []):
-            f = timing["out_start"] + t * timing["out_scale"]
+            f = out_start + t * timing["out_scale"]
             frames.append((round(min(last, f), 3), v, e))
         if not frames:
             continue

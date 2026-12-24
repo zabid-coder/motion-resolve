@@ -84,10 +84,10 @@ class TemplateCanvasArea(QFrame):
         self.update()
 
     # ------------------------------------------------------------------
-    # WYSIWYG rendering: the preview draws from the SAME scene resolver and
-    # motion plan the Fusion compiler writes to DaVinci Resolve.
+    # WYSIWYG rendering: 60fps real-time preview with velocity-driven
+    # directional motion blur matching Fusion's 180-degree shutter.
     # ------------------------------------------------------------------
-    PREVIEW_FPS = 30.0
+    PREVIEW_FPS = 60.0
 
     def _preview_timing(self):
         from core.templates.motion_curves import plan_timing
@@ -149,6 +149,12 @@ class TemplateCanvasArea(QFrame):
             opacity = ch(plan, "opacity", 1.0)
             dx = fit.dx(ch(plan, "translate_x", 0.0)) * w
             dy = fit.dy(ch(plan, "translate_y", 0.0)) * h
+            # Instantaneous velocity for subtle 180-deg shutter motion-blur feel in preview
+            prev_f = max(0.0, frame - 1.0)
+            prev_dx = fit.dx(evaluate_keys(plan["translate_x"], prev_f, 0.0) if plan.get("translate_x") else 0.0) * w
+            prev_dy = fit.dy(evaluate_keys(plan["translate_y"], prev_f, 0.0) if plan.get("translate_y") else 0.0) * h
+            vx, vy = (dx - prev_dx), (dy - prev_dy)
+            speed_px = (vx * vx + vy * vy) ** 0.5
             if sl.kind == "text":
                 self.last_text_dy = max(self.last_text_dy, abs(dy), abs(dx))
             if sl.clip and self.last_mask_rect is None:
@@ -167,6 +173,12 @@ class TemplateCanvasArea(QFrame):
             if sl.kind == "shape":
                 self._paint_shape(painter, sl, plan, ch, opacity, dx, dy, scale, w, h)
             else:
+                # Subtle 2-sample optical shutter trail during fast whip frames
+                if speed_px > 2.2 and not sl.stagger:
+                    for frac, trail_op in ((0.45, 0.18), (0.85, 0.10)):
+                        painter.save()
+                        self._paint_text(painter, sl, plan, ch, opacity * trail_op, dx - vx * frac, dy - vy * frac, scale, w, h)
+                        painter.restore()
                 self._paint_text(painter, sl, plan, ch, opacity, dx, dy, scale, w, h)
             painter.restore()
         if self.last_mask_rect is None:

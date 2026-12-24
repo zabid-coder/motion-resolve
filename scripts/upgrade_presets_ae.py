@@ -453,14 +453,29 @@ def main():
             if not data.get("main_word"):
                 words = str(data.get("text", "")).replace("\n", " ").split()
                 data["main_word"] = max(words, key=len) if words else "HERO"
-        # Enforce ambient diffusion shadow constraints (alpha <= 0.88, soft offset <= 0.012)
+        # Restraint pass: tone down cartoon outlines & reserve glow only for luminous/neon/gradient styles
+        glow_ids = {
+            "aurora_gradient_hero", "gold_leaf_luxury", "holo_prism_shine",
+            "liquid_chrome_y2k", "sunset_vaporwave", "neon_glow",
+            "cyber_punk_mint", "glitch_cyber", "mint_matrix_hud",
+        }
+        if pid not in glow_ids:
+            data["glow_enabled"] = False
+            data["glow_amount"] = 0.0
+        else:
+            data["glow_amount"] = min(0.38, float(data.get("glow_amount", 0.32)))
+
+        if data.get("stroke_enabled"):
+            data["stroke_thickness"] = min(0.042, float(data.get("stroke_thickness", 0.032)))
+
+        # Enforce ambient diffusion shadow constraints (alpha <= 0.85, soft offset <= 0.012)
         if data.get("shadow_enabled"):
-            sc = list(data.get("shadow_color", [0.0, 0.0, 0.0, 0.78]))
+            sc = list(data.get("shadow_color", [0.0, 0.0, 0.0, 0.72]))
             if len(sc) < 4:
-                sc.append(0.78)
-            sc[3] = max(0.32, min(0.88, float(sc[3])))
+                sc.append(0.72)
+            sc[3] = max(0.32, min(0.85, float(sc[3])))
             data["shadow_color"] = sc
-            data["shadow_softness"] = max(0.02, float(data.get("shadow_softness", 0.032)))
+            data["shadow_softness"] = max(0.025, float(data.get("shadow_softness", 0.034)))
             off = data.get("shadow_offset", [0.0, -0.004])
             if abs(float(off[0])) + abs(float(off[1])) > 0.012:
                 data["shadow_offset"] = [0.0, -0.004]

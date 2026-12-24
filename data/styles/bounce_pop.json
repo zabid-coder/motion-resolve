@@ -50,5 +50,7 @@
     0.1,
     0.95
   ],
-  "stroke_thickness": 0.045
+  "stroke_thickness": 0.042,
+  "glow_enabled": false,
+  "glow_amount": 0.0
 }
