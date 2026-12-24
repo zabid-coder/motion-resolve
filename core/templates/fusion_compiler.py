@@ -375,6 +375,15 @@ class FusionCompiler:
                 blur.SetInput("XBlurSize", glow)
             head = blur.Output
 
+        if getattr(sl, "soft_glow", None):
+            sg_node = self._add(comp, "SoftGlow", f"MR_Glow_{sl.id}", col, 1)
+            if sg_node is not None:
+                sg_node.Input.ConnectTo(head)
+                sg_node.SetInput("Gain", float(sl.soft_glow.get("gain", 0.35)))
+                sg_node.SetInput("XGlowSize", float(sl.soft_glow.get("size", 10.0)))
+                sg_node.SetInput("Threshold", float(sl.soft_glow.get("threshold", 0.4)))
+                head = sg_node.Output
+
         xf = self._add(comp, "Transform", f"MR_XF_{sl.id}", col, 2)
         xf.Input.ConnectTo(head)
         xf.SetInput("Pivot", [float(sl.cx), float(sl.cy)])
@@ -501,8 +510,10 @@ class FusionCompiler:
         c = premul(color)
         if gradient:
             g0, g1 = premul(gradient[0]), premul(gradient[1])
-            bg.SetInput("Type", 1)  # horizontal gradient
-            for pre, cc in (("TopLeft", g0), ("TopRight", g1)):
+            is_vert = getattr(sl, "gradient_dir", "horizontal") == "vertical"
+            bg.SetInput("Type", 2 if is_vert else 1)  # 1 = horizontal, 2 = vertical
+            second_prefix = "BottomLeft" if is_vert else "TopRight"
+            for pre, cc in (("TopLeft", g0), (second_prefix, g1)):
                 bg.SetInput(pre + "Red", cc[0]); bg.SetInput(pre + "Green", cc[1])
                 bg.SetInput(pre + "Blue", cc[2]); bg.SetInput(pre + "Alpha", cc[3])
         else:

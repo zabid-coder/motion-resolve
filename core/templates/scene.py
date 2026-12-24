@@ -109,6 +109,8 @@ class SceneLayer:
     corner: float = 0.0            # Fusion CornerRadius 0..1
     border: Optional[Dict[str, Any]] = None
     gradient: Optional[List[float]] = None
+    gradient_dir: str = "horizontal"
+    soft_glow: Optional[Dict[str, float]] = None
     origin: str = "center"
     fit_id: Optional[str] = None
     stagger: Optional[Dict[str, Any]] = None   # per-character cascade (Text+ Follower)
@@ -354,6 +356,13 @@ def resolve_scene(template, params: Dict[str, Any], theme: Dict[str, Any],
         a = auth[sl.id]
         sl.cx, sl.cy = fit_.point(a["cx"], a["cy"])
         sl.clip = bool(props.get("clip", legacy_mask and sl.kind == "text"))
+        sg = props.get("soft_glow")
+        if isinstance(sg, dict) and sg.get("enabled", True):
+            sl.soft_glow = {
+                "gain": _f(sg.get("gain", 0.35), 0.35),
+                "size": _f(sg.get("size", 10.0), 10.0),
+                "threshold": _f(sg.get("threshold", 0.4), 0.4),
+            }
         if sl.kind == "text":
             st = props.get("stagger")
             sl.stagger = st if isinstance(st, dict) else ({"delay": 1.2} if st else None)
@@ -399,6 +408,7 @@ def resolve_scene(template, params: Dict[str, Any], theme: Dict[str, Any],
             if isinstance(grad, (list, tuple)) and len(grad) == 2:
                 sl.gradient = [normalize_color(resolve_value(grad[0], params, theme)),
                                normalize_color(resolve_value(grad[1], params, theme))]
+            sl.gradient_dir = str(props.get("gradient_dir", "horizontal")).lower()
             sl.origin = str(props.get("origin", "center")).lower()
             if sl.text_box:
                 target = next((t for t in layers if t.id == sl.fit_id), None)

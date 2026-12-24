@@ -26,8 +26,8 @@ class TemplateCanvasArea(QFrame):
         self.setMinimumHeight(240)
         self.setStyleSheet("""
             QFrame {
-                background-color: #0a0814;
-                border: 1px solid #231b38;
+                background-color: #0D0E12;
+                border: 1px solid #2A2E37;
                 border-radius: 10px;
             }
         """)
@@ -82,267 +82,6 @@ class TemplateCanvasArea(QFrame):
 
         self.playback_phase = max(0.0, min(1.0, self.playback_phase))
         self.update()
-
-    def _resolve_val(self, val: Any) -> Any:
-        if isinstance(val, str):
-            if val.startswith("param:"):
-                pid = val[6:]
-                if pid in self.params:
-                    return self.params[pid]
-                if self.template and hasattr(self.template, "parameters") and self.template.parameters:
-                    for p in self.template.parameters:
-                        if getattr(p, "id", None) == pid:
-                            return p.default
-                return self.params.get(pid, val)
-            elif val.startswith("$"):
-                pid = val[1:]
-                if pid in self.params:
-                    return self.params[pid]
-                if self.template and hasattr(self.template, "parameters") and self.template.parameters:
-                    for p in self.template.parameters:
-                        if getattr(p, "id", None) == pid:
-                            return p.default
-                return self.params.get(pid, val)
-            elif val.startswith("token:"):
-                tid = val[6:]
-                return self.theme.get(tid, [1.0, 1.0, 1.0, 1.0])
-        return val
-
-    def _layer_center_px(self, layer, w, h, default_x, default_y):
-        props = layer.props if layer else {}
-        try:
-            x = float(self._resolve_val(props.get("center_x", default_x / max(1, w))))
-        except (TypeError, ValueError):
-            x = default_x / max(1, w)
-        try:
-            y_norm = float(self._resolve_val(props.get("center_y", 1.0 - default_y / max(1, h))))
-        except (TypeError, ValueError):
-            y_norm = 1.0 - default_y / max(1, h)
-        try:
-            y_norm += float(self._resolve_val(props.get("offset_y", 0.0)))
-        except (TypeError, ValueError):
-            pass
-        return w * max(0.0, min(1.0, x)), h * (1.0 - max(0.0, min(1.0, y_norm)))
-
-    def _layer_text_rect(self, layer, w, h, default_x, default_y, rect_height):
-        props = layer.props if layer else {}
-        cx, cy = self._layer_center_px(layer, w, h, default_x, default_y)
-        rect_width = w * max(0.15, min(0.95, float(props.get("text_width", 0.9))))
-        alignment = str(props.get("alignment", "center")).lower()
-        if alignment == "left":
-            left = cx
-        elif alignment == "right":
-            left = cx - rect_width
-        else:
-            left = cx - rect_width * 0.5
-        return QRectF(left, cy - rect_height * 0.5, rect_width, rect_height), alignment
-
-    def _layer_color(self, layer, fallback_token):
-        raw = layer.props.get("color", f"token:{fallback_token}") if layer else f"token:{fallback_token}"
-        value = self._resolve_val(raw)
-        if not isinstance(value, (list, tuple)) or len(value) < 3:
-            value = self.theme.get(fallback_token, [0.95, 0.93, 0.90, 1.0])
-        rgba = list(value[:4])
-        while len(rgba) < 4:
-            rgba.append(1.0)
-        return QColor(*(int(max(0.0, min(1.0, float(c))) * 255) for c in rgba[:3]), int(max(0.0, min(1.0, float(rgba[3]))) * 255))
-
-    def _layer_font_name(self, layer, fallback, purpose="display"):
-        from core.font_catalog import resolve_available_font, is_script_font
-        requested = self._resolve_val(layer.props.get("font", fallback)) if layer else fallback
-        if is_script_font(requested):
-            purpose = "script"
-        elif str(requested).lower() in {"baskerville", "didot", "bodoni", "bodoni 72", "georgia", "dm serif display", "instrument serif", "playfair display"}:
-            purpose = "editorial"
-        return resolve_available_font(requested, purpose)
-
-    def _layer_style_color(self, layer, key, default):
-        """Resolve an optional styling color prop (shadow/glow/stroke color)."""
-        raw = layer.props.get(key) if layer else None
-        if raw is None:
-            return QColor(default)
-        value = self._resolve_val(raw)
-        if isinstance(value, str):
-            return QColor(value)
-        if isinstance(value, (list, tuple)) and len(value) >= 3:
-            rgba = list(value[:4])
-            while len(rgba) < 4:
-                rgba.append(1.0)
-            return QColor(*(int(max(0.0, min(1.0, float(c))) * 255) for c in rgba[:3]),
-                          int(max(0.0, min(1.0, float(rgba[3]))) * 255))
-        return QColor(default)
-
-    def _draw_styled_text(self, painter, layer, rect, align_flag, text, base_color, preview_scale=1.0):
-        """
-        Professional WYSIWYG text renderer honoring authored depth props on the layer:
-          - shadow: {"offset_x": px@1080, "offset_y": ..., "blur": ..., "color": [r,g,b,a] or "#hex"}
-          - stroke / outline: {"width": px@1080, "color": ...} or stroke_color prop
-          - glow: {"radius": px@1080, "color": ..., "intensity": 0..1}
-        Falls back to a subtle soft drop shadow so every template renders with depth.
-        """
-        props = layer.props if layer else {}
-        s = max(0.4, preview_scale)
-
-        # --- Glow (drawn first, behind everything) ---
-        glow = props.get("glow")
-        if isinstance(glow, dict) and glow:
-            radius = float(glow.get("radius", glow.get("size", 6.0))) * s
-            intensity = max(0.05, min(1.0, float(glow.get("intensity", 0.55))))
-            glow_color = self._layer_style_color(layer, "glow_color", "#ffffff")
-            steps = max(3, min(8, int(radius // 1.5) + 3))
-            painter.save()
-            for i in range(steps, 0, -1):
-                alpha = int(255 * intensity * (1.0 - i / (steps + 1)) * 0.5)
-                pen = QPen(QColor(glow_color.red(), glow_color.green(), glow_color.blue(), max(8, alpha)))
-                pen.setWidthF(max(1.0, (radius / steps) * i * 1.6))
-                painter.setPen(pen)
-                painter.drawText(rect, align_flag, text)
-            painter.restore()
-
-        # --- Drop shadow (360° ambient diffusion approximation) ---
-        shadow = props.get("shadow")
-        if isinstance(shadow, dict) and shadow:
-            ox = float(shadow.get("offset_x", 0.0)) * s
-            oy = float(shadow.get("offset_y", 2.5)) * s
-            blur = max(0.0, float(shadow.get("blur", 3.0))) * s
-            shadow_color = self._layer_style_color(layer, "shadow_color", "#000000")
-            base_alpha = float(shadow.get("opacity", shadow_color.alpha() / 255.0))
-            steps = max(1, int(round(blur / 1.5)))
-            painter.save()
-            for i in range(steps, -1, -1):
-                frac = i / steps if steps else 0.0
-                alpha = int(max(0.0, min(1.0, base_alpha * (1.0 - frac * 0.75))) * 255)
-                painter.setPen(QColor(shadow_color.red(), shadow_color.green(), shadow_color.blue(), alpha))
-                painter.drawText(QRectF(rect.x() + ox + frac * blur * 0.35,
-                                        rect.y() + oy + frac * blur * 0.35,
-                                        rect.width(), rect.height()), align_flag, text)
-            painter.restore()
-        elif shadow is None:
-            # Default professional soft shadow when nothing authored
-            painter.save()
-            painter.setPen(QColor(0, 0, 0, 120))
-            painter.drawText(QRectF(rect.x() + 1.2 * s, rect.y() + 1.6 * s, rect.width(), rect.height()),
-                             align_flag, text)
-            painter.restore()
-
-        # --- Stroke / outline under fill ---
-        stroke = props.get("stroke") if isinstance(props.get("stroke"), dict) else None
-        stroke_width = float((stroke or {}).get("width", props.get("stroke_width", props.get("outline_width", 0.0))))
-        stroke_raw = (stroke or {}).get("color") or props.get("stroke_color") or props.get("outline_color")
-        if stroke_width > 0.01 and stroke_raw is not None:
-            if isinstance(stroke_raw, dict):
-                stroke_color = QColor(str(stroke_raw.get("color", "#000000")))
-            else:
-                resolved = self._resolve_val(stroke_raw)
-                if isinstance(resolved, str):
-                    stroke_color = QColor(resolved)
-                elif isinstance(resolved, (list, tuple)) and len(resolved) >= 3:
-                    rgba = list(resolved[:4])
-                    while len(rgba) < 4:
-                        rgba.append(1.0)
-                    stroke_color = QColor(*(int(max(0.0, min(1.0, float(c))) * 255) for c in rgba[:3]),
-                                          int(max(0.0, min(1.0, float(rgba[3]))) * 255))
-                else:
-                    stroke_color = QColor("#000000")
-            pen = QPen(stroke_color)
-            pen.setWidthF(max(0.8, stroke_width * s * 2.0))
-            pen.setJoinStyle(Qt.PenJoinStyle.RoundJoin)
-            painter.save()
-            painter.setPen(pen)
-            painter.drawText(rect, align_flag, text)
-            painter.restore()
-
-        # --- Fill pass ---
-        painter.setPen(base_color)
-        painter.drawText(rect, align_flag, text)
-
-    @staticmethod
-    def _sample_keyframes(keyframes, phase_time, default_value=0.0):
-        if not keyframes:
-            return float(default_value)
-        if phase_time <= float(keyframes[0].time):
-            return float(keyframes[0].value)
-        if phase_time >= float(keyframes[-1].time):
-            return float(keyframes[-1].value)
-        for first, second in zip(keyframes, keyframes[1:]):
-            if float(first.time) <= phase_time <= float(second.time):
-                span = float(second.time) - float(first.time)
-                if span <= 0:
-                    return float(second.value)
-                fraction = (phase_time - float(first.time)) / span
-                easing = second.easing.value if hasattr(second.easing, "value") else str(second.easing)
-                fraction = evaluate_easing(easing, fraction)
-                return float(first.value) + (float(second.value) - float(first.value)) * fraction
-        return float(default_value)
-
-    def _layer_motion_state(self, layer):
-        """Evaluate authored motion for one layer at the current preview time."""
-        state = {"opacity": 1.0, "translate_x": 0.0, "translate_y": 0.0,
-                 "scale": 1.0, "scale_x": 1.0, "scale_y": 1.0}
-        if not layer or not getattr(layer, "motion_tracks", None):
-            return state
-
-        in_dur = max(0.01, getattr(self.template, "in_duration", 0.5))
-        out_dur = max(0.01, getattr(self.template, "out_duration", 0.5))
-        total_dur = max(in_dur + out_dur, getattr(self.template, "duration_default", 3.0))
-        out_start = max(in_dur, total_dur - out_dur)
-        t = max(0.0, min(total_dur, self.current_time))
-
-        tracks_by_property = {}
-        for track in layer.motion_tracks:
-            if track.keyframes:
-                tracks_by_property.setdefault(str(track.property).lower(), {})[str(track.phase).lower()] = track.keyframes
-
-        for prop, phases in tracks_by_property.items():
-            in_keys, hold_keys, out_keys = phases.get("in"), phases.get("hold"), phases.get("out")
-            if t < in_dur and in_keys:
-                value = self._sample_keyframes(in_keys, t, state.get(prop, 1.0))
-            elif t >= out_start and out_keys:
-                value = self._sample_keyframes(out_keys, min(out_dur, t - out_start), state.get(prop, 1.0))
-            elif hold_keys:
-                value = self._sample_keyframes(hold_keys, t - in_dur, state.get(prop, 1.0))
-            elif in_keys:
-                value = float(in_keys[-1].value)
-            elif out_keys:
-                value = float(out_keys[0].value)
-            else:
-                continue
-
-            if prop in ("alpha", "opacity"):
-                state["opacity"] = max(0.0, min(1.0, float(value)))
-            elif prop == "size":
-                state["scale"] = float(value)
-            elif prop in state:
-                state[prop] = float(value)
-
-        return state
-
-    @staticmethod
-    def _apply_layer_transform(painter, state, center, width, height):
-        """Apply a layer's own transform around its visual center."""
-        dx = float(state.get("translate_x", 0.0))
-        dy = float(state.get("translate_y", 0.0))
-        dx = dx * width if abs(dx) <= 1.0 else dx
-        dy = dy * height if abs(dy) <= 1.0 else dy
-        sx = float(state.get("scale", 1.0)) * float(state.get("scale_x", 1.0))
-        sy = float(state.get("scale", 1.0)) * float(state.get("scale_y", 1.0))
-        painter.setOpacity(max(0.0, min(1.0, float(state.get("opacity", 1.0)))))
-        painter.translate(center.x() + dx, center.y() - dy)
-        painter.scale(sx, sy)
-        painter.translate(-center.x(), -center.y())
-
-    @staticmethod
-    def _font_weight(layer, fallback=QFont.Weight.Medium):
-        value = str(layer.props.get("weight", "") if layer else "").lower()
-        if value in ("regular", "book", "roman", "normal"):
-            return QFont.Weight.Normal
-        if value in ("medium",):
-            return QFont.Weight.Medium
-        if value in ("demi", "demibold", "semibold"):
-            return QFont.Weight.DemiBold
-        if value in ("bold", "heavy", "extrabold", "black"):
-            return QFont.Weight.Bold
-        return fallback
 
     # ------------------------------------------------------------------
     # WYSIWYG rendering: the preview draws from the SAME scene resolver and
@@ -462,7 +201,10 @@ class TemplateCanvasArea(QFrame):
             painter.setPen(Qt.PenStyle.NoPen)
         if sl.gradient:
             from PyQt6.QtGui import QLinearGradient
-            grad = QLinearGradient(rect.left(), 0, rect.right(), 0)
+            if getattr(sl, "gradient_dir", "horizontal") == "vertical":
+                grad = QLinearGradient(0, rect.top(), 0, rect.bottom())
+            else:
+                grad = QLinearGradient(rect.left(), 0, rect.right(), 0)
             grad.setColorAt(0.0, self._qcolor(sl.gradient[0]))
             grad.setColorAt(1.0, self._qcolor(sl.gradient[1]))
             painter.setBrush(QBrush(grad))
@@ -549,6 +291,13 @@ class TemplateCanvasArea(QFrame):
             sw = max(1.0, em_px * float(sl.stroke.get("width", 0.04)))
             painter.setPen(self._qcolor(sl.stroke["color"]))
             for ox, oy in ((sw, 0), (-sw, 0), (0, sw), (0, -sw)):
+                painter.drawText(rect.translated(ox, oy), int(flag | Qt.AlignmentFlag.AlignVCenter), sl.text)
+        if getattr(sl, "soft_glow", None):
+            gain = max(0.05, min(1.0, float(sl.soft_glow.get("gain", 0.35))))
+            glow_c = self._qcolor(sl.color, opacity=alpha * gain * 0.45)
+            painter.setPen(glow_c)
+            spread = max(1.5, em_px * 0.055)
+            for ox, oy in ((spread, 0), (-spread, 0), (0, spread), (0, -spread), (spread * 0.7, spread * 0.7), (-spread * 0.7, -spread * 0.7)):
                 painter.drawText(rect.translated(ox, oy), int(flag | Qt.AlignmentFlag.AlignVCenter), sl.text)
         painter.setPen(self._qcolor(sl.color))
         painter.drawText(rect, int(flag | Qt.AlignmentFlag.AlignVCenter), sl.text)
