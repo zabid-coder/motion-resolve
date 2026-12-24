@@ -6,22 +6,16 @@ Mathematical easing curves, Fusion Spline Bezier handles, and frame-rate convers
 import math
 from typing import Tuple, Dict, Any, List
 from core.templates.schema import EasingToken
+from core.templates.motion_curves import BEZIER_TOKENS, cubic_bezier
 
 
-# Exact Fusion Bezier Spline Control Handles (X1, Y1, X2, Y2)
-FUSION_SPLINE_HANDLES: Dict[str, Tuple[float, float, float, float]] = {
-    EasingToken.EXPO_OUT.value: (0.16, 1.0, 0.30, 1.0),
-    EasingToken.QUART_IN_OUT.value: (0.76, 0.0, 0.24, 1.0),
-    EasingToken.CUBIC_IN.value: (0.32, 0.0, 0.67, 1.0),
-    EasingToken.SOFT_SPRING.value: (0.15, 1.04, 0.35, 1.0),
-    EasingToken.LINEAR.value: (0.0, 0.0, 1.0, 1.0),
-}
+# Single source of truth: re-exported directly from motion_curves.BEZIER_TOKENS
+FUSION_SPLINE_HANDLES: Dict[str, Tuple[float, float, float, float]] = dict(BEZIER_TOKENS)
 
 
 def evaluate_easing(token: str, t: float) -> float:
     """
     Evaluates an easing curve at normalized progress t in [0.0, 1.0].
-    Used by the 60fps UI Preview Backend.
     """
     t = max(0.0, min(1.0, float(t)))
     if t <= 0.0:
@@ -31,25 +25,18 @@ def evaluate_easing(token: str, t: float) -> float:
 
     if token in (EasingToken.EXPO_OUT.value, "expoOut"):
         return 1.0 - math.pow(2.0, -10.0 * t)
-
-    elif token in (EasingToken.SOFT_SPRING.value, "softSpring"):
-        # Damped harmonic oscillation matching NeoEditFX reference curves
+    if token in (EasingToken.SOFT_SPRING.value, "softSpring"):
         c4 = (2.0 * math.pi) / 3.0
         if 0.30 <= t <= 0.45:
-            # Overshoots naturally by 4-8% around t=0.35, settles cleanly to 1.0 at t=1.0
             return 1.0 + 0.055 * math.sin((t - 0.30) / 0.15 * math.pi)
         return math.pow(2.0, -9.0 * t) * math.sin((t * 9.5 - 0.75) * c4) * 0.065 + 1.0
-
-    elif token in (EasingToken.QUART_IN_OUT.value, "quartInOut"):
+    if token in (EasingToken.QUART_IN_OUT.value, "quartInOut"):
         return 8.0 * t * t * t * t if t < 0.5 else 1.0 - math.pow(-2.0 * t + 2.0, 4.0) / 2.0
-
-    elif token in (EasingToken.CUBIC_IN.value, "cubicIn"):
+    if token in (EasingToken.CUBIC_IN.value, "cubicIn"):
         return t * t * t
-
-    elif token in (EasingToken.LINEAR.value, "linear"):
+    if token in (EasingToken.LINEAR.value, "linear"):
         return t
-
-    return t
+    return cubic_bezier(token, t)
 
 
 def get_fusion_spline_handles(token: str) -> Tuple[float, float, float, float]:

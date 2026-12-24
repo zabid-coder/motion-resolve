@@ -236,6 +236,7 @@ class FusionCompiler:
                 continue  # drawn by its text layer's Text+ background (element 4)
             col += 1
             plan = layer_channel_plan(sl.spec, timing, intensity)
+            self._last_follower_ok = False
             if sl.kind == "text":
                 # Resolve rewrites a title's "Template" tool text when it reloads the
                 # comp, which bypasses a Follower: per-letter layers therefore never
@@ -254,7 +255,7 @@ class FusionCompiler:
             merge = self._add(comp, "Merge", f"MR_Merge_{sl.id}", col, 3)
             merge.Background.ConnectTo(current)
             merge.Foreground.ConnectTo(src)
-            if sl.kind == "text" and sl.stagger and not sl.count:
+            if sl.kind == "text" and sl.stagger and not sl.count and self._last_follower_ok:
                 merge.SetInput("Blend", 1.0)   # opacity lives on each character
             else:
                 self._animate_scalar(merge, "Blend", plan.get("opacity"), rs, 1.0)
@@ -353,8 +354,9 @@ class FusionCompiler:
         # a delay (Text+ Follower, verified in Resolve 21). Counters keep their
         # own text expression, so they never use the Follower.
         if sl.stagger and not getattr(sl, "count", False):
-            self._apply_follower(tp, sl, plan, rs, fit)
-            plan = {k: v for k, v in plan.items() if k in ("tracking", "write_on")}
+            if self._apply_follower(tp, sl, plan, rs, fit):
+                self._last_follower_ok = True
+                plan = {k: v for k, v in plan.items() if k in ("tracking", "write_on")}
 
         # Text-native channels
         if plan.get("tracking"):
@@ -387,7 +389,7 @@ class FusionCompiler:
         self._animate_scalar(xf, "Angle", plan.get("rotation"), rs, 0.0)
         return xf.Output
 
-    def _apply_follower(self, tp, sl, plan, rs, fit):
+    def _apply_follower(self, tp, sl, plan, rs, fit) -> bool:
         from core.templates.motion_curves import stagger_delay, stagger_plan
         timing = getattr(self, "_timing", {})
         delay = stagger_delay(sl.stagger, sl.text, timing)
@@ -397,7 +399,9 @@ class FusionCompiler:
             fol = tp.StyledText.GetConnectedOutput().GetTool()
         except Exception as exc:
             print(f"[Motion Resolve] Follower unavailable: {exc}")
-            return
+            return False
+        if fol is None:
+            return False
         if self._first_follower is None:
             self._first_follower = (fol, sl.text)
         fol.SetInput("Range", 0)
@@ -430,6 +434,7 @@ class FusionCompiler:
             soft = self._map(p["blur"], lambda v: v * 0.9)
             self._animate_scalar(fol, "SoftnessX1", soft, rs, 0.0)
             self._animate_scalar(fol, "SoftnessY1", soft, rs, 0.0)
+        return True
 
     @staticmethod
     def _key_polypath(tool, input_name, x_keys, y_keys, rs):

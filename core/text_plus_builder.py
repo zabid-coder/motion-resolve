@@ -70,6 +70,77 @@ class TextPlusBuilder:
         tool.SetInput(f"Alpha{idx}", 1.0)
         tool.SetInput(f"Opacity{idx}", a)
 
+    def _get_aspect_font_scale(self, frame_w=None, frame_h=None):
+        """Return Text+ Size scaling factor for active timeline aspect ratio."""
+        if frame_w is None or frame_h is None:
+            frame_w, frame_h = (1920, 1080)
+            if self.bridge:
+                try:
+                    frame_w, frame_h = self.bridge.get_timeline_resolution()
+                except Exception:
+                    frame_w, frame_h = (1920, 1080)
+        ar = float(frame_w) / float(frame_h) if frame_h and frame_h > 0 else 1.7778
+        if ar < 0.85:
+            return 1.35
+        if ar < 1.4:
+            return 1.12
+        return 1.0
+
+    @staticmethod
+    def _apply_text_gradient(tool, grad_spec, fallback_color=None):
+        """Apply multi-stop gradient shading to Text+ Shading Element 1."""
+        stops = []
+        angle = 0.0
+        if isinstance(grad_spec, dict):
+            angle = float(grad_spec.get("angle", 0.0) or 0.0)
+            raw_stops = grad_spec.get("stops") or grad_spec.get("colors") or []
+            for idx, item in enumerate(raw_stops):
+                if isinstance(item, dict) and "color" in item:
+                    pos = float(item.get("pos", idx / max(1, len(raw_stops) - 1)))
+                    col = list(item["color"])
+                elif isinstance(item, (list, tuple)):
+                    pos = idx / max(1, len(raw_stops) - 1)
+                    col = list(item)
+                else:
+                    continue
+                while len(col) < 4:
+                    col.append(1.0)
+                stops.append((max(0.0, min(1.0, pos)), [max(0.0, min(1.0, float(v))) for v in col[:4]]))
+        elif isinstance(grad_spec, (list, tuple)):
+            for idx, item in enumerate(grad_spec):
+                if isinstance(item, (list, tuple)):
+                    col = list(item)
+                    while len(col) < 4:
+                        col.append(1.0)
+                    pos = idx / max(1, len(grad_spec) - 1)
+                    stops.append((pos, [max(0.0, min(1.0, float(v))) for v in col[:4]]))
+
+        if len(stops) < 2:
+            c = fallback_color or [1.0, 1.0, 1.0, 1.0]
+            tool.SetInput("Red1", float(c[0]))
+            tool.SetInput("Green1", float(c[1]))
+            tool.SetInput("Blue1", float(c[2]))
+            tool.SetInput("Alpha1", float(c[3]) if len(c) > 3 else 1.0)
+            return
+
+        # Always seed solid channels with first stop so metadata readers get a bright base color
+        first = stops[0][1]
+        tool.SetInput("Red1", first[0])
+        tool.SetInput("Green1", first[1])
+        tool.SetInput("Blue1", first[2])
+        tool.SetInput("Alpha1", first[3])
+
+        colors_table = {}
+        for pos, rgba in stops:
+            colors_table[float(pos)] = {1: rgba[0], 2: rgba[1], 3: rgba[2], 4: rgba[3]}
+        try:
+            tool.SetInput("Type1", 2)  # 2 = Gradient in Fusion TextPlus Shading
+            tool.SetInput("GradientType1", 0)  # 0 = Linear
+            tool.SetInput("MappingAngle1", angle)
+            tool.SetInput("Gradient1", {"__ctor": "Gradient", "Colors": colors_table})
+        except Exception:
+            pass
+
     def get_template_tool(self, timeline_item):
         if not timeline_item:
             return None
@@ -202,21 +273,24 @@ class TextPlusBuilder:
 
             # Text+ Size is relative to frame WIDTH (measured in Resolve 21), so a
             # narrow 9:16 frame needs LARGER sizes for the same on-phone weight.
-            scale_font = 1.35 if is_vertical else (1.12 if is_square else 1.0)
+            scale_font = self._get_aspect_font_scale(frame_w, frame_h)
             scale_h = 1.0
 
             if "size" in style:
                 tool.SetInput("Size", float(style["size"]) * scale_font)
 
             # Line spacing in TextPlus: 1.0 is default standard spacing.
-            # 0.0 collapses lines onto each other.
-            raw_line_spacing = float(style.get("line_spacing", 0.0))
-            if abs(raw_line_spacing) < 0.05:
-                eff_line_spacing = 1.05
-            elif raw_line_spacing > 0.4:
-                eff_line_spacing = raw_line_spacing
+            # Explicit 'line_spacing_multiplier' bypasses legacy offset heuristics.
+            if "line_spacing_multiplier" in style and style["line_spacing_multiplier"] is not None:
+                eff_line_spacing = max(0.4, min(3.0, float(style["line_spacing_multiplier"])))
             else:
-                eff_line_spacing = 1.0 + raw_line_spacing
+                raw_line_spacing = float(style.get("line_spacing", 0.0))
+                if abs(raw_line_spacing) < 0.05:
+                    eff_line_spacing = 1.05
+                elif raw_line_spacing > 0.4:
+                    eff_line_spacing = raw_line_spacing
+                else:
+                    eff_line_spacing = 1.0 + raw_line_spacing
 
             tool.SetInput("CharacterSpacingClone", float(style.get("character_spacing", 1.0)))
             tool.SetInput("LineSpacingClone", float(eff_line_spacing))
@@ -300,7 +374,7 @@ class TextPlusBuilder:
                 media_out = comp.FindTool("MediaOut1")
                 if not media_out:
                     for t in comp.GetToolList().values():
-                        if t.GetAttrs().get("TOOLS_RegID") == "MediaOutput":
+                        if t.GetAttrs().get("TOOLS_RegID") == "MediaOut":
                             media_out = t
                             break
 
@@ -396,7 +470,7 @@ class TextPlusBuilder:
                 media_out = comp.FindTool("MediaOut1")
                 if not media_out:
                     for t in comp.GetToolList().values():
-                        if t.GetAttrs().get("TOOLS_RegID") == "MediaOutput":
+                        if t.GetAttrs().get("TOOLS_RegID") == "MediaOut":
                             media_out = t
                             break
 
@@ -415,12 +489,20 @@ class TextPlusBuilder:
                     hero_tool.Delete()
                 if merge:
                     merge.Delete()
-            # 3. Main Fill Color
+            # 3. Main Fill Color & Optional Multi-Stop Gradient Shading
             c = style.get("color", [1.0, 1.0, 1.0, 1.0])
-            tool.SetInput("Red1", float(c[0]))
-            tool.SetInput("Green1", float(c[1]))
-            tool.SetInput("Blue1", float(c[2]))
-            tool.SetInput("Alpha1", float(c[3]) if len(c) > 3 else 1.0)
+            grad_spec = style.get("gradient_overlay")
+            if grad_spec:
+                self._apply_text_gradient(tool, grad_spec, fallback_color=c)
+            else:
+                try:
+                    tool.SetInput("Type1", 0)
+                except Exception:
+                    pass
+                tool.SetInput("Red1", float(c[0]))
+                tool.SetInput("Green1", float(c[1]))
+                tool.SetInput("Blue1", float(c[2]))
+                tool.SetInput("Alpha1", float(c[3]) if len(c) > 3 else 1.0)
 
             # Glow
             if style.get("glow_enabled", False):
@@ -534,7 +616,8 @@ class TextPlusBuilder:
                 style["style"] = str(s)
             sz = tool.GetInput("Size")
             if sz is not None:
-                style["size"] = float(sz)
+                aspect_scale = self._get_aspect_font_scale()
+                style["size"] = float(sz) / max(0.01, aspect_scale)
 
             cnt = tool.GetInput("Center")
             if cnt and isinstance(cnt, dict):
@@ -706,7 +789,8 @@ class TextPlusBuilder:
                 r4 = tool.GetInput("Red4")
                 g4 = tool.GetInput("Green4")
                 b4 = tool.GetInput("Blue4")
-                a4 = tool.GetInput("Alpha4")
+                op4 = tool.GetInput("Opacity4")
+                a4 = op4 if op4 is not None else tool.GetInput("Alpha4")
                 style["box_color"] = [
                     float(r4) if r4 is not None else 0.95,
                     float(g4) if g4 is not None else 0.25,
@@ -786,8 +870,7 @@ class TextPlusBuilder:
                             if self._clipboard.get("box_enabled"):
                                 box = self._clipboard.get("box_color", [0.95, 0.25, 0.15, 0.85])
                                 tool.SetInput("Enabled4", 1)
-                                for channel, value in zip(("Red4", "Green4", "Blue4", "Alpha4"), box):
-                                    tool.SetInput(channel, float(value))
+                                self._set_element_color(tool, 4, box)
                                 tool.SetInput("ExtendHorizontal4", float(self._clipboard.get("box_extend_x", 0.04)))
                                 tool.SetInput("ExtendVertical4", float(self._clipboard.get("box_extend_y", 0.025)))
                                 tool.SetInput("Round4", float(self._clipboard.get("box_round", 0.25)))

@@ -133,11 +133,13 @@ def fusion_keyframes(keys: List[Key]) -> Dict[float, Dict[Any, Any]]:
             continue
         name = token_name(e0)
         if name == "hold":
-            x1, y1, x2, y2 = (0.33, 0.0, 0.67, 0.0)
+            table[float(f0)]["Flags"] = {"StepIn": True}
+            table[float(f0)]["RH"] = {1: 0.0, 2: 0.0}
+            table[float(f1)]["LH"] = {1: 0.0, 2: -dv}
         else:
             x1, y1, x2, y2 = BEZIER_TOKENS.get(name, BEZIER_TOKENS["expoOut"])
-        table[float(f0)]["RH"] = {1: x1 * df, 2: y1 * dv}
-        table[float(f1)]["LH"] = {1: (x2 - 1.0) * df, 2: (y2 - 1.0) * dv}
+            table[float(f0)]["RH"] = {1: x1 * df, 2: y1 * dv}
+            table[float(f1)]["LH"] = {1: (x2 - 1.0) * df, 2: (y2 - 1.0) * dv}
     return table
 
 

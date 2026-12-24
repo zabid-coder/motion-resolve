@@ -515,6 +515,8 @@ class AnimationEngine:
             print(f"[Motion Resolve] Could not key {inp}: {exc}")
 
     def _apply_char_motion(self, comp, char_in, char_out, opts):
+        from core.templates.bengali_engine import contains_bengali
+
         try:
             attrs = comp.GetAttrs()
             rs = float(attrs.get("COMPN_RenderStart", 0) or 0)
@@ -530,6 +532,15 @@ class AnimationEngine:
                     continue  # a count-up drives this text
             except Exception:
                 pass
+            raw_text = ""
+            if hasattr(tool, "GetInput"):
+                try:
+                    raw_text = str(tool.GetInput("StyledText") or "")
+                except Exception:
+                    raw_text = ""
+            if contains_bengali(raw_text):
+                # Never attach StyledTextFollower to Bengali text — per-character slicing breaks conjuncts/matras.
+                continue
             try:
                 out = tool.StyledText.GetConnectedOutput()
                 fol = out.GetTool() if out else None
@@ -540,7 +551,7 @@ class AnimationEngine:
                     continue
                 tool.AddModifier("StyledText", "StyledTextFollower")
                 fol = tool.StyledText.GetConnectedOutput().GetTool()
-            text = str(tool.GetInput("StyledText") or "")
+            text = raw_text
             n = max(1, len(text.replace("\n", "").strip()))
             if not (char_in or char_out):
                 # neutral: keep the modifier (it holds the text) but no motion
