@@ -86,7 +86,7 @@ class TestFullAppAudit(unittest.TestCase):
         self.assertGreaterEqual(len(preset_files), 21, f"Expected at least 21 presets, found {len(preset_files)}")
 
         for p_path in preset_files:
-            with open(p_path) as f:
+            with open(p_path, encoding="utf-8") as f:
                 data = json.load(f)
             name = data.get("name", os.path.basename(p_path))
             self.assertEqual(
@@ -283,7 +283,7 @@ class TestFullAppAudit(unittest.TestCase):
         for sf in style_files:
             if os.path.basename(sf).startswith("."):
                 continue
-            with open(sf, "r") as f:
+            with open(sf, "r", encoding="utf-8") as f:
                 d = json.load(f)
             cat = d.get("category", "").lower()
             match = False

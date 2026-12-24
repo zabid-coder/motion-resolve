@@ -1,10 +1,12 @@
 """
 Non-blocking background worker for DaVinci Resolve diagnostics (port conflicts & process checks).
-Keeps pgrep / lsof / tasklist subprocesses strictly off the PyQt6 GUI thread.
+Uses a lightweight daemon Python thread emitting a queued Qt signal so subprocesses never block
+the GUI thread AND window destruction/GC can never abort with 'QThread: Destroyed while running'.
 """
 
 import platform
 import subprocess
+import threading
 from PyQt6.QtCore import QObject, pyqtSignal
 
 
@@ -57,22 +59,55 @@ def detect_resolve_process_running() -> bool:
         return False
 
 
+def build_disconnected_status_message() -> str:
+    conflict = detect_resolve_port_conflict()
+    if conflict:
+        return (
+            f"Resolve's scripting port {conflict[0]} is taken by '{conflict[1]}'. "
+            f"Quit and reopen {conflict[1]} — Motion Resolve reconnects automatically."
+        )
+    if detect_resolve_process_running():
+        return (
+            "Resolve is open but refuses scripts: Preferences > System > General > "
+            "External scripting using = Local (needs DaVinci Resolve Studio), then restart Resolve."
+        )
+    return "DaVinci Resolve is not running. Running in preview mode."
+
+
 class ResolveDiagnosticsWorker(QObject):
-    """Runs slow OS process/port diagnostics on a background QThread."""
+    """Runs slow OS process/port diagnostics on a daemon thread and emits queued Qt signals."""
 
     diagnosticsReady = pyqtSignal(str)
 
-    def run_check(self):
-        conflict = detect_resolve_port_conflict()
-        if conflict:
-            self.diagnosticsReady.emit(
-                f"Resolve's scripting port {conflict[0]} is taken by '{conflict[1]}'. "
-                f"Quit and reopen {conflict[1]} — Motion Resolve reconnects automatically."
-            )
-        elif detect_resolve_process_running():
-            self.diagnosticsReady.emit(
-                "Resolve is open but refuses scripts: Preferences > System > General > "
-                "External scripting using = Local (needs DaVinci Resolve Studio), then restart Resolve."
-            )
-        else:
-            self.diagnosticsReady.emit("DaVinci Resolve is not running. Running in preview mode.")
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self._running = False
+        self._closed = False
+        self._lock = threading.Lock()
+
+    def stop(self):
+        with self._lock:
+            self._closed = True
+
+    def trigger_async(self):
+        with self._lock:
+            if self._running or self._closed:
+                return
+            self._running = True
+
+        def _worker():
+            try:
+                msg = build_disconnected_status_message()
+            except Exception:
+                msg = "DaVinci Resolve is not running. Running in preview mode."
+            with self._lock:
+                self._running = False
+                if self._closed:
+                    return
+            try:
+                self.diagnosticsReady.emit(msg)
+            except RuntimeError:
+                pass
+
+        t = threading.Thread(target=_worker, name="resolve-diagnostics", daemon=True)
+        t.start()

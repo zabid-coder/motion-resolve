@@ -11,7 +11,7 @@ from PyQt6.QtWidgets import (
     QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QLabel,
     QPushButton, QTabBar, QStackedWidget, QMenu, QMessageBox
 )
-from PyQt6.QtCore import Qt, QPoint, QThread
+from PyQt6.QtCore import Qt, QPoint
 from PyQt6.QtGui import QAction, QFont, QIcon
 
 import config
@@ -51,8 +51,8 @@ class MainWindow(QMainWindow):
         # Apply Global Dark Purple/Neon Orange Theme
         self.setStyleSheet(GLOBAL_QSS)
 
-        self._diag_thread = None
-        self._diag_worker = None
+        self._diag_worker = ResolveDiagnosticsWorker(self)
+        self._diag_worker.diagnosticsReady.connect(self._on_diagnostics_ready)
         self._build_ui()
         self._wire_signals()
         self._check_resolve_connection()
@@ -317,30 +317,9 @@ class MainWindow(QMainWindow):
             self._run_async_diagnostics()
 
     def _run_async_diagnostics(self):
-        """Run pgrep / lsof / tasklist off the GUI thread so the window never freezes."""
-        if self._diag_thread is not None:
-            try:
-                if self._diag_thread.isRunning():
-                    return
-            except RuntimeError:
-                self._diag_thread = None
-
-        thread = QThread(self)
-        worker = ResolveDiagnosticsWorker()
-        worker.moveToThread(thread)
-        thread.started.connect(worker.run_check)
-        worker.diagnosticsReady.connect(self._on_diagnostics_ready)
-        worker.diagnosticsReady.connect(thread.quit)
-        thread.finished.connect(worker.deleteLater)
-        thread.finished.connect(thread.deleteLater)
-        thread.finished.connect(self._clear_diag_thread)
-        self._diag_thread = thread
-        self._diag_worker = worker
-        thread.start()
-
-    def _clear_diag_thread(self):
-        self._diag_thread = None
-        self._diag_worker = None
+        """Run pgrep / lsof / tasklist off the GUI thread via a safe daemon worker."""
+        if self._diag_worker is not None:
+            self._diag_worker.trigger_async()
 
     def _on_diagnostics_ready(self, message):
         if not self.bridge.is_connected():
@@ -352,13 +331,8 @@ class MainWindow(QMainWindow):
             self.conn_timer.stop()
         except Exception:
             pass
-        if self._diag_thread is not None:
-            try:
-                if self._diag_thread.isRunning():
-                    self._diag_thread.quit()
-                    self._diag_thread.wait(1500)
-            except RuntimeError:
-                pass
+        if self._diag_worker is not None:
+            self._diag_worker.stop()
         super().closeEvent(event)
 
     @staticmethod
