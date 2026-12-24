@@ -89,7 +89,7 @@ class TestUI(unittest.TestCase):
 
     def test_template_canvas_mask_clipping(self):
         """Verifies TemplateCanvasArea renders with mask clipping at t=0, t=1.0, and t=total_dur."""
-        from ui_qt.widgets.template_preview_canvas import TemplateCanvasArea
+        from ui_qt.widgets.template_canvas_area import TemplateCanvasArea
         from core.templates.registry import TemplateRegistry
 
         canvas = TemplateCanvasArea()

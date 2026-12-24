@@ -17,6 +17,7 @@ import glob
 import os
 import platform
 import shutil
+import subprocess
 from typing import List
 
 from core.paths import get_app_dir
@@ -71,7 +72,10 @@ def install_bundled_fonts() -> List[str]:
         except Exception as exc:
             print(f"[Motion Resolve] Could not install font {src}: {exc}")
     if installed and platform.system() == "Linux":
-        os.system("fc-cache -f >/dev/null 2>&1")
+        try:
+            subprocess.run(["fc-cache", "-f"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False, timeout=15)
+        except Exception:
+            pass
     return installed
 
 
